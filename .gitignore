@@ -1,0 +1,8 @@
+.DS_Store
+
+# Third-party models: download them yourself (see THIRD_PARTY.md)
+Models/third_party/*
+!Models/third_party/README.md
+
+# Personal results
+Results/
