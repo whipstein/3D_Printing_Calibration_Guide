@@ -21,14 +21,17 @@ Every step has three levels: an overview (what to do, pass criterion, what to sa
 Built-in tools:
 
 - **B2 blob test (CNC Kitchen method):** generates a ready-to-print `.gcode.3mf` from your own sliced base-cube template, then turns blob weights into a max volumetric speed.
-- **B4A overlap plate** and **B6 retraction plate:** multi-copy test plates with each value engraved on the part, plus a post-processor that applies a different retraction length to each copy.
+- **B4A overlap plate** and **B6 retraction plate:** multi-copy test plates with each value engraved on the part. The B6 plate has the retraction square built in and prints by object; its post-processor applies a different retraction length to each copy and marks every change in the G-code.
 - **A7A band tower:** VFA / ringing by speed, written as vase-mode G-code.
+- **B5 tower builder:** stacks 10 mm floors of gaaZolee's Smart compact temperature calibration tower (CC BY-SA, built in), one per value, each value engraved on the front, with or without the 1.4 mm stand.
+- **B5 fan band applier:** gives each floor (or another tower's bands) its own part-fan speed in your sliced file, and holds the X2D auxiliary fan fixed.
+- **B3 adaptive PA builder:** turns an OrcaSlicer PA grid (several accelerations × speeds) into the adaptive pressure advance measurement lines for the filament profile.
 - **Calculators** for flow ratio, shrinkage, elephant foot, hole and contour compensation.
-- **Calibration tracker** and **Import / Export** of all entered values as a JSON file (nothing is stored in the browser).
+- **Calibration tracker**, with a Track box on each step page to mark it complete or skip it for a chosen printer, filament or color, and **Import / Export** of all entered values as a JSON file. Everything you enter is also kept in the browser's storage and restored when you open the guide; a red "Latest results not exported" marker in the header shows when entries have changed since the last export or import, and importing asks before replacing the local copy.
 
 ## Third-party models
 
-Some tests use models by other designers (the CN3D shrinkage bar, the retraction square, several Printables/Thingiverse tests). They are **not redistributed here**. [THIRD_PARTY.md](THIRD_PARTY.md) lists each one with its source link; download them into `Models/third_party/` so the guide's links work offline.
+Some tests use models by other designers. Those whose licenses allow it are included with credit under their own licenses: the CN3D shrinkage bars, the retraction square (Nir Dobovizki), the variable retraction test (Viet Nguyen), the Smart compact temperature calibration tower floors (gaaZolee), the surface finish test (ordnerino), the ironing calibration (Tree Fiddy), the overhang test (tomi3d), the bridge test (DanZbo) and the support removal test (Uncle Jessy). A few others are linked from the steps and **not redistributed here**. [THIRD_PARTY.md](THIRD_PARTY.md) lists each one with its source link and license; download those into `Models/third_party/` so the guide's links work offline.
 
 ## Repository layout
 
@@ -37,7 +40,7 @@ A1_X2D_Calibration_Guide.html   the guide (single self-contained file)
 START_HERE.html                 opens the guide
 Models/                         test models made for this guide
 Models/third_party/             your downloads of third-party models (not tracked)
-Claude outputs/                 is_band_tower.py, a standalone generator script for the A7A tower
+Claude outputs/                 is_band_tower.py (A7A tower), standalone generator script
 THIRD_PARTY.md                  third-party models, sources and licenses
 CHANGELOG.md                    revision history
 LICENSE                         CC BY-NC 4.0
