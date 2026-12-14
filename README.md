@@ -27,7 +27,7 @@ Built-in tools:
 - **B5 fan band applier:** gives each floor (or another tower's bands) its own part-fan speed in your sliced file, and holds the X2D auxiliary fan fixed.
 - **B3 adaptive PA builder:** turns an OrcaSlicer PA grid (several accelerations × speeds) into the adaptive pressure advance measurement lines for the filament profile.
 - **Calculators** for flow ratio, shrinkage, elephant foot, hole and contour compensation.
-- **Calibration tracker**, with a Track box on each step page to mark it complete or skip it for a chosen printer, filament or color, and **Import / Export** of all entered values as a JSON file. Everything you enter is also kept in the browser's storage and restored when you open the guide; a red "Latest results not exported" marker in the header shows when entries have changed since the last export or import, and importing asks before replacing the local copy.
+- **Calibration tracker:** what's calibrated per printer, per filament (manufacturer, material, product) on each nozzle (size, flow type, X2D left and right) and per color. Nozzles and filaments are read from the OrcaSlicer files you load, calculator results record themselves, and a Track box on each step page marks the rest complete or skipped. **Import / Export** of all entered values as a JSON file. Everything you enter is also kept in the browser's storage and restored when you open the guide; a red "Latest results not exported" marker in the header shows when entries have changed since the last export or import, and importing asks before replacing the local copy.
 
 ## Third-party models
 
