@@ -11,7 +11,7 @@ First_Layer_Patch_30x30x0p20_mm.stl        Set A: A2, A5
   don't adjust the gap to make a caliper read 0.20.
 
 Measurement_Cross_40mm.stl
-Measurement_Cross_150mm.stl                 Set B: B7 size (shrinkage + outline offset), C5, E3
+Measurement_Cross_150mm.stl                 Set B: B7 without a CaliLantern, C5, E3
   Plus-shaped, arms 10 mm wide, 6 mm tall; X and Y engraved on top.
   Outside jaws fully seated on the two flat end faces of each arm, X and Y
   separately, 3-5 readings each. The 0.6 mm chamfer at the bottom of each
@@ -19,20 +19,11 @@ Measurement_Cross_150mm.stl                 Set B: B7 size (shrinkage + outline 
   Aligned back) so seams go into the four inner corners; check in Preview.
   40 + 150 mm along the same axis separate scale from outline offset.
 
-Flare_Block_30x30x10_mm.stl                 Set B: B7 base flare
-  30 x 30 x 10 with 3 mm corner notches: seams sit in the notches, the flat
-  faces between them are for the jaws. B = jaws flat on the first layer,
-  W = 3-5 mm up. X and Y.
-
-Verification_Block_30x30x10_mm.stl         (previous flare block, replaced by Flare_Block)
-  Measure X and Y. Base width B (jaws on the bottom lip) vs wall width W
-  3-5 mm up, above the flare. Three readings each, away from the seam.
-  Elephant-foot trial ~ current + (B - W) / 2 per side.
-
-Verification_Ring_OD30_ID20_H10_mm.stl     Set B: B7 holes / outer diameter
-  Measure OD and ID in X and Y above the base.
-  Hole/contour offset ~ old + (nominal - measured) / 2 per side.
-  Also check the real hole sizes your parts use.
+Flare_Block_30x30x10_mm.stl
+Verification_Block_30x30x10_mm.stl
+Verification_Ring_OD30_ID20_H10_mm.stl      (no longer used in B7)
+  B7 now takes contour and holes from the CaliLantern and the Orca Tolerance
+  Test, and elephant foot from the gauge plate that the guide's B7 builder makes.
 
 Verification_Z_Pillar_10x10x20_mm.stl
 Verification_Z_Pillar_10x10x80_mm.stl      Set A: A8 (optional)
