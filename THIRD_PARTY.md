@@ -6,7 +6,7 @@ Models by other designers keep their own licenses. Where the license allows shar
 
 | Item | Designer and source | License |
 |---|---|---|
-| `Models/Retraction_Test.stl` and the square built into the B6 plate builder | Nir Dobovizki, Fast over/under retraction test, <https://www.printables.com/model/548788-fast-overunder-retraction-test> | CC BY-NC 4.0. Plates made with the builder are modified copies (engraved values) |
+| `Models/Retraction_Test.stl`, `Models/Retraction_Test_Short.stl` and the same squares built into the B6 plate builder | Nir Dobovizki, Fast over/under retraction test, <https://www.printables.com/model/548788-fast-overunder-retraction-test> | CC BY-NC 4.0. The short square is a modified copy (pillars 10 mm instead of 18 mm). Plates made with the builder are modified copies (engraved values) |
 | `Models/Variable_Retraction_Test_vietquocnguyen.stl` (B6, the 170 mm strip) | Viet Nguyen (vietquocnguyen), Variable Retraction Test, <https://www.thingiverse.com/thing:3318756> | CC BY. The designer's `Retraction_Test_v2.stl`, renamed |
 | `Models/Support_Removal_Test_UncleJessy.3mf` (B9) | Uncle Jessy, Support Removal Test, <https://www.printables.com/model/1038477-support-removal-test-no-more-stuck-supports> | Public domain. The designer's `Test All Options.3mf`, renamed |
 | `Models/Ironing_Flow_Calibration_TreeFiddy_60mms.3mf` (B8) | Tree Fiddy, Orca Slicer basic ironing calibration, <https://www.printables.com/model/1356734-orca-slicer-basic-ironing-calibration> | CC BY 4.0. The designer's `ironing-flow-calibration-universal-60mms.3mf`, renamed |

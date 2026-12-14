@@ -79,6 +79,11 @@ Retraction_Test.stl                         Set B: B6 retraction (CC BY-NC 4.0, 
   20 x 20 x 20, 2 mm base, four 5 x 5 corner pillars; built into the B6 plate
   builder (copies engraved with their values, plate prints by object).
 
+Retraction_Test_Short.stl                   Set B: B6 retraction (CC BY-NC 4.0, modified from
+                                            Nir Dobovizki's square above)
+  The same square, 20 x 20 x 12 with 10 mm pillars, for a quicker print. Also
+  built in: pick Short under Square in the B6 plate builder.
+
 Variable_Retraction_Test_vietquocnguyen.stl Set B: B6 (CC BY, Viet Nguyen)
   Variable Retraction Test, https://www.thingiverse.com/thing:3318756 (the
   designer's Retraction_Test_v2.stl). 20 x 170 x 15.4, five pillars with
