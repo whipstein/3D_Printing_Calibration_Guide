@@ -1136,7 +1136,8 @@ const DIMS={boxes:[],mem:{},N:5,
     if(isFinite(j.existingSizeFactor))s.cl_s=String(j.existingSizeFactor);
     this.save(s);return String(j.notes||'').split('\n').map(x=>x.trim()).filter(Boolean).join(' · ')},
   // Elephant foot from gauges sliced with different compensation values. Sides A and B are equally wide; only A is full width at the bed, so (A - B) / 2 is the lip per side.
-  // Each gauge that still has a lip says how much is needed: its own value plus its lip. A gauge without a lip only says "enough" (an undercut can't be felt by the jaws).
+  // A gauge printed with value v keeps a lip of (needed - v) if v is below what is needed, and none if it is at or above it (an
+  // undercut can't be felt by the jaws).
   flare(G,now){
     const sg=v=>(v<0?'−':'')+Math.abs(v).toFixed(3),half=G.filter(x=>!x.A!==!x.B||((x.A||x.B)&&!isFinite(x.v))),
       P=G.filter(x=>isFinite(x.v)&&x.A&&x.B).map(x=>({v:x.v,lip:(x.A.m-x.B.m)/2,th:Math.max(0.03,(x.A.sp+x.B.sp)/4),sp:Math.max(x.A.sp,x.B.sp)})).sort((a,b)=>a.v-b.v);
@@ -1145,18 +1146,18 @@ const DIMS={boxes:[],mem:{},N:5,
     let h='Lip per side: '+P.map(p=>`${p.v} → ${sg(p.lip)}`).join(' · ')+' mm<br>',w=miss,ef=null;
     if(P.some(p=>p.lip<-p.th))return{ef:null,html:h+'<div class="warnline">Side A can’t be narrower than side B. Check that the two aren’t swapped (A has the number, B the beveled bottom edge), then measure again.</div>'+miss};
     if(P.some(p=>p.sp>0.06))w+='<div class="warnline">Some readings spread by more than ±0.03 mm. Measure those again: middle of the side, light pressure, no strings or blobs on the edge.</div>';
-    const need=P.filter(p=>p.lip>p.th),free=P.filter(p=>p.lip<=p.th);
-    if(!need.length){
-      if(P[0].v>0.001)return{ef:null,html:h+`No gauge has a lip, so the smallest one (${P[0].v}) is enough, but less may do, and too much leaves an undercut the jaws can’t feel. <b>Print a plate that includes 0.</b>`+w};
-      ef=0;h+='<b>No lip even without compensation: set elephant foot compensation to 0.</b>'}
-    else{
-      const est=need.map(p=>p.v+p.lip),m=est.reduce((a,b)=>a+b,0)/est.length,ok=free.find(p=>p.v>=m-0.025),odd=free.find(p=>p.v<m-p.th-0.03);
-      if(Math.max(...est)-Math.min(...est)>0.06)return{ef:null,html:h+'<b>No value yet: the lip doesn’t shrink as much as the compensation grows.</b> Measure the gauges again. If it stays, more than the first layer bulges: lower the bed temperature a little or recheck the first layer (<a href="#a5">A5</a>), then print the plate again.'+w};
-      ef=Math.round(m*100)/100;const keep=isFinite(now)&&Math.abs(now-m)<=0.03;if(keep)ef=now;
-      h+=keep?`Needed: ${f(m,2)} mm. <b>Keep elephant foot compensation at ${now} mm</b> (within what this can measure).`:`<b>Elephant foot compensation → ${f(ef,2)} mm</b>${isFinite(now)?` (from ${now})`:''}`;
-      h+=ok?`<br>Confirmed: the ${ok.v} gauge has no lip.`:`<br>Not confirmed yet: no gauge on this plate is free of a lip. Print one at ${f(m,2)} and one at ${f(m+0.05,2)}.`;
-      if(odd)w+=`<div class="warnline">The ${odd.v} gauge has no lip although the others say it should. Measure it again.</div>`;
-      if(m>0.3)w+='<div class="warnline">More than 0.3 mm is a first-layer problem: gap too small or bed too hot. Fix that first (<a href="#a5">A5</a>).</div>'}
+    if(P[0].v>0.001&&P[0].lip<=0.01)return{ef:null,html:h+`No gauge has a lip, so the smallest one (${P[0].v}) is enough, but less may do, and too much leaves an undercut the jaws can’t feel. <b>Print a plate that includes 0.</b>`+w};
+    // clear lips: average of what each says. Only small ones: least squares over 0 to 0.6 mm, so a small lip on the 0 gauge still counts.
+    const clear=P.filter(p=>p.lip>p.th),est=clear.map(p=>p.v+p.lip),err=c=>P.reduce((a,p)=>a+(p.lip-Math.max(0,c-p.v))**2,0);
+    let m=0;if(est.length)m=est.reduce((a,b)=>a+b,0)/est.length;else for(let c=0.001;c<=0.6;c+=0.001)if(err(c)<err(m))m=c;
+    const need=P.filter(p=>p.v<m-0.005),ok=P.find(p=>!need.includes(p)&&p.v>=m-0.025&&p.lip<=p.th),odd=P.find(p=>p.v<m-p.th-0.03&&p.lip<=p.th);
+    if(est.length>1&&Math.max(...est)-Math.min(...est)>0.06)return{ef:null,html:h+'<b>No value yet: the lip doesn’t shrink as much as the compensation grows.</b> Measure the gauges again. If it stays, more than the first layer bulges: lower the bed temperature a little or recheck the first layer (<a href="#a5">A5</a>), then print the plate again.'+w};
+    ef=Math.round(m*100)/100;const keep=isFinite(now)&&Math.abs(now-m)<=0.03;if(keep)ef=now;
+    h+=keep?`Needed: ${f(m,2)} mm. <b>Keep elephant foot compensation at ${now} mm</b> (within what this can measure).`:`<b>Elephant foot compensation → ${f(ef,2)} mm</b>${isFinite(now)?` (from ${now})`:''}`;
+    if(!keep&&m<0.035)h+=ef?`<br>Small: about what calipers can resolve, so anything from 0 to ${f(ef+0.03,2)} prints the same within measuring. Don’t go higher: that leaves an undercut.`:'<br>No lip even without compensation.';
+    if(m>=0.005)h+=ok?`<br>Confirmed: the ${ok.v} gauge has no lip.`:`<br>Not confirmed yet: no gauge on this plate is free of a lip. Print one at ${f(m,2)} and one at ${f(m+0.05,2)}.`;
+    if(odd)w+=`<div class="warnline">The ${odd.v} gauge has no lip although the others say it should. Measure it again.</div>`;
+    if(m>0.3)w+='<div class="warnline">More than 0.3 mm is a first-layer problem: gap too small or bed too hot. Fix that first (<a href="#a5">A5</a>).</div>';
     return{ef,html:h+w}},
   render(box){
     const st=this.load(),hd=`<tr><th></th>${Array.from({length:this.N},(_,i)=>`<th>${i+1}</th>`).join('')}<th>Mean · spread</th></tr>`;
