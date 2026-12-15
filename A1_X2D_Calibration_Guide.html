@@ -153,6 +153,18 @@ button.tk.o{border-style:dashed}button.tk.s-done{background:#e8f5ec;color:#2e8b5
 button.tk.s-na{background:#f3f5f7;color:#7d8b96}button.tk.s-redo{background:#fbeaea;color:#b03030;border-color:#e0a0a0;font-weight:700}
 span.tk{display:inline-block;text-align:center;border:1px solid #c3ced6;border-radius:4px;background:#fff;color:#9aa9b4}
 span.tk.s-done{background:#e8f5ec;color:#2e8b57;border-color:#9cc9a8}span.tk.s-na{background:#f3f5f7;color:#7d8b96}span.tk.s-redo{background:#fbeaea;color:#b03030;border-color:#e0a0a0}
+button.tk.s-wip,span.tk.s-wip{background:#fff6e0;color:#a86a00;border-color:#e3c27a;font-weight:700}
+.bar .bench{display:flex;align-items:center;gap:4px;font-size:13px;color:#567;white-space:nowrap}
+.bar .bench button{width:auto;height:28px;font-size:13px;padding:0 9px;font-weight:600;color:#355}
+.bar .bench button.on{background:#0b6a8a;color:#fff;border-color:#0b6a8a}
+.bar .bench .bw{font-size:11px;margin-left:4px;color:#a86a00}.bar .bench button.on .bw{color:#ffe2a0}
+.bar .bench .bwarn{font-size:12px;color:#b03030;margin-left:4px}
+@media (max-width:760px){.bar .bench .bl,.bar .bench .bwarn{display:none}}
+@media (max-width:520px){.bar{gap:6px}.bar .rev{display:none}.bar .brand{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bar .lstat:not(.bad){display:none}.bar .bench button{padding:0 6px}}
+.ts-notes{display:block;margin:6px 0}.ts-notes textarea{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:13px;min-height:44px;margin-top:3px}
+.ts-other{color:#a86a00}
+.tk-wip button.ts-link{border:0;background:none;padding:0;margin-left:6px;font:inherit;font-size:13px;color:#0b6a8a;text-decoration:underline;cursor:pointer}
+.tk-wip{border:1px solid #e3c27a;background:#fffaf0;border-radius:8px;padding:6px 14px 8px;margin:10px 0}.tk-wip h2{margin:6px 0}.tk-wip ul{margin:4px 0 8px;padding-left:20px}.tk-wip .tnote{white-space:pre-wrap}
 .trk .ok{color:#2e8b57;font-weight:600}.trk .bad{color:#b03030;font-weight:600}.trk .tk-p,.trk .tk-b{text-align:center}
 .trk .tk-v{font-size:11px;line-height:1.2;max-width:86px;white-space:normal;color:#345;margin-top:2px}.trk .tk-v span{display:block;color:var(--mut);font-size:10.5px}
 .trk table.tk-t td.c{vertical-align:top}
@@ -208,10 +220,10 @@ h2.optr{border-top:1px solid var(--line);padding-top:22px;margin-top:30px}
 .tp{font-size:.88em;color:#6b6b6b}
 </style></head>
 <body>
-<header class="bar"><button id="navbtn" aria-label="Toggle contents">☰</button><a href="#home" class="brand">A1 / X2D calibration guide</a><span class="rev">RevH · 28 Nov 2026</span><span class="io"><button type="button" id="unexp" class="unexp" hidden title="Your latest entries differ from your last export. Click to export them.">Latest results not exported</button><span id="localstat" class="lstat"></span><button type="button" id="btnimport" title="Load measurements and settings from a JSON file">Import</button><button type="button" id="btnexport" title="Save measurements and settings to a JSON file">Export</button><input type="file" id="importfile" accept=".json,application/json" hidden></span></header>
+<header class="bar"><button id="navbtn" aria-label="Toggle contents">☰</button><a href="#home" class="brand">A1 / X2D calibration guide</a><span class="rev">RevH · 28 Nov 2026</span><span id="bench" class="bench" role="group" aria-label="Printer you are working on"></span><span class="io"><button type="button" id="unexp" class="unexp" hidden title="Your latest entries differ from your last export. Click to export them.">Latest results not exported</button><span id="localstat" class="lstat"></span><button type="button" id="btnimport" title="Load measurements and settings from a JSON file">Import</button><button type="button" id="btnexport" title="Save measurements and settings to a JSON file">Export</button><input type="file" id="importfile" accept=".json,application/json" hidden></span></header>
 <div id="entryinfo" hidden></div>
 <dialog id="trackdlg"><form><h3>Step status</h3><p class="td-what"></p>
-<div class="td-st"><label><input type="radio" name="tds" value=""> not done</label><label><input type="radio" name="tds" value="done"> ✓ done</label><label><input type="radio" name="tds" value="na"> – not needed</label><label><input type="radio" name="tds" value="redo"> ↻ redo</label></div>
+<div class="td-st"><label><input type="radio" name="tds" value=""> not done</label><label><input type="radio" name="tds" value="wip"> ◐ in progress</label><label><input type="radio" name="tds" value="done"> ✓ done</label><label><input type="radio" name="tds" value="na"> – not needed</label><label><input type="radio" name="tds" value="redo"> ↻ redo</label></div>
 <div class="td-row"><label>Date <input type="date" name="tdd"></label><button type="button" class="td-today">Today</button></div>
 <div class="td-row"><label for="tdv">Key value</label><input id="tdv" name="tdv"></div>
 <div class="dlgbtns"><button type="button" class="td-clear">Clear</button><button type="button" class="cancel">Cancel</button><button class="go">Save</button></div></form></dialog>
@@ -272,7 +284,7 @@ h2.optr{border-top:1px solid var(--line);padding-top:22px;margin-top:30px}
 <li>Put a label with the test value next to each sample in the photo.</li></ul>
 <div class="pn"><a class="prev" href="#c5">← C5 · Only when needed</a><a class="next" href="#E">Set E · Other printer →</a></div></section><section class="page" id="p-track" data-page="track"><h1>Calibration tracker</h1>
 <p class="lead">What has been calibrated, on which printer and with which filament. The summary is worked out from the steps below it: one row per printer (Set A), per filament on a nozzle (Set B), per color (Set C) and per filament moved to the other printer (Set E). Click a cell to set a step to done, not needed or redo; column headings open the step.</p>
-<div class="callout">Entries are kept in this browser and restored when you open the guide. <b>Export</b> (top right) saves a copy as a file, together with your measurements.</div>
+<div class="callout">Entries are kept in this browser and restored when you open the guide. <b>Export</b> (top right) saves a copy as a file, together with your measurements. Calibrating both printers at once? Use the <b>A1 / X2D</b> switch in the header: each printer keeps its own calculator and builder entries.</div>
 <div id="trackbox" class="trk"></div>
 <h2>How to use it</h2>
 <ul><li><b>Printer calibration</b> (Set A) is recorded once per printer, whatever nozzle size, flow type or X2D side is in use. The A1 starts with A3 and A4 marked not needed. If a value differs per nozzle, e.g. the A7 speed, write both in the key value.</li>
@@ -282,6 +294,8 @@ h2.optr{border-top:1px solid var(--line);padding-top:22px;margin-top:30px}
 <li><b>▾ and ▸</b> collapse or expand a printer's nozzles and the nozzles of a filament or color; a collapsed filament or color shows how many are calibrated. <b>Collapse all</b> does it for the whole table, and the guide remembers it. New entries and <i>What's calibrated</i> start collapsed.</li>
 <li><b>Results record themselves:</b> the calculators in B2, B4, B7, C3 and C3A and the adaptive PA builder in B3 mark their step done for the filament shown above them once the result is complete. Something you set by hand is never replaced.</li>
 <li><b>Other steps:</b> press <b>✓ Complete</b> or <b>– Skip</b> in the <i>Track</i> box at the end of the step. Nothing has to be typed; the box remembers the printer and filament for the next step.</li>
+<li><b>Part way through a step:</b> press <b>◐ In progress</b> in the <i>Track</i> box. Its <b>Notes so far</b> field is kept as you type (what you've printed or measured, what's left), and the key value is kept with it. Typing notes on a step not started yet marks it in progress too. Steps in progress are listed at the top of this page, and each printer's count shows in the header.</li>
+<li><b>Both printers at once:</b> the <b>A1 / X2D</b> switch in the header is the printer you're working on. Each printer keeps its own copy of everything typed into the calculators and builders, its loaded OrcaSlicer settings and the rows picked in the <i>Track</i> boxes. Switching puts the other printer's entries back as you left them; the tracker itself is shared. Files loaded into a tool are cleared when you switch: load them again on the printer they belong to. Both copies are kept in this browser and in Export.</li>
 <li><b>Key value</b> (optional): the number you'd write in Records (Q95 / MVS for B2, flow ratio for B4 …). It shows when you hover a cell.</li>
 <li><b>Progress and Next</b> count required steps only; optional steps (italic headings, dashed cells) never block <i>complete</i>. Not needed counts as done.</li>
 <li><b>Colors:</b> the <i>Set B</i> column shows the progress of the filament the color belongs to.</li>
@@ -1327,7 +1341,7 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
   HINT:{a1:'firmware, date',a3:'encoder state',a4:'result',a5:'plate, gap result',a6:'skew old → new',a7:'speed / accel',a7a:'VFA ranges, A/B',a8:'Z shrinkage',
     b0:'preset name',b1:'°C',b2:'Q95 / MVS',b3:'K, auto or adaptive',b4:'flow ratio',b4a:'overlap %',b5:'fan, layer time',b6:'retraction mm',b7:'XY %, EF, hole',b8:'top / ironing',b8a:'speeds, bridge flow',b9:'supports, 2nd nozzle',b10:'part, result',
     c1:'preset name',c2:'K',c3:'flow ratio',c3a:'XY shrinkage %',c4:'result',c5:'what changed',e1:'preset name',e2:'temp, bed, flow',e3:'what was redone',e4:'result'},
-  ST:{'':['·','not done'],done:['✓','done'],na:['–','not needed'],redo:['↻','redo']},
+  ST:{'':['·','not done'],wip:['◐','in progress'],done:['✓','done'],na:['–','not needed'],redo:['↻','redo']},
   NOZ:['0.2','0.4','0.6','0.8'],
   FLOWS:['Standard','High Flow','E3D High Flow'],
   MFRS:['Bambu Lab','Polymaker','Prusament','Sunlu','eSun','Overture','Elegoo','Hatchbox','Creality','Anycubic','Jayo','Kingroon','Inland','MatterHackers','Fillamentum','ColorFabb','Fiberlogy','Spectrum','Siraya Tech','NinjaTek','SainSmart','Amolen','Eryone','Geeetech','3DXTech','Generic'],
@@ -1448,7 +1462,7 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
   progress(r){const K=this.KINDS[r.kind],req=K.steps.filter(s=>!K.opt.includes(s));
     const ok=s=>{const x=r.st[s];return x&&(x.s==='done'||x.s==='na')};
     const redo=K.steps.filter(s=>r.st[s]&&r.st[s].s==='redo');
-    return{done:req.filter(ok).length,n:req.length,redo,next:req.find(s=>!ok(s)),started:K.steps.some(s=>r.st[s]&&(r.st[s].s==='done'||r.st[s].s==='redo'||r.st[s].auto))}},
+    return{done:req.filter(ok).length,n:req.length,redo,next:req.find(s=>!ok(s)),started:K.steps.some(s=>r.st[s]&&(r.st[s].s==='done'||r.st[s].s==='redo'||r.st[s].s==='wip'||r.st[s].auto))}},
   badge(r){const p=this.progress(r);
     return p.redo.length?`<span class="tk-bd redo" title="Redo ${p.redo.map(s=>s.toUpperCase()).join(', ')}">↻ redo ${p.redo.map(s=>s.toUpperCase()).join(', ')}</span>`:
       p.done===p.n?'<span class="tk-bd ok">✓ calibrated</span>':p.started?`<span class="tk-bd part">${p.done}/${p.n} steps</span>`:'<span class="tk-bd">not started</span>'},
@@ -1469,7 +1483,7 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
   autoApply(r,step,res){delete this.pending[step];const x=r.st[step]||{};this.cur[r.kind]=r.id;
     // never replace what was set by hand, nor a finished record by a half-entered one
     if(x.s==='na'||(x.s==='done'&&!x.auto)||(x.s==='done'&&!res.done)){this.renderPanels();return}
-    const n={s:res.done?'done':(x.s||''),d:res.done?this.today():(x.d||''),v:res.v,auto:1};
+    const n={s:res.done?'done':(x.s||''),d:res.done?this.today():(x.d||''),v:res.v,auto:1,...(x.n?{n:x.n}:{})};
     if(x.s===n.s&&x.v===n.v&&x.d===n.d)return;
     this.record(r,step,n);this.touch()},
   // ---- printer, nozzle, flow type and filament read from an OrcaSlicer file loaded in the guide
@@ -1481,6 +1495,7 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
       if(t)this.cur.type=t.id;
       else{if(g)Object.assign(d,{mfr:g.mfr,mat:g.mat,fil:g.fil,off:(g.off||[]).filter(id=>id!==nz.id)});this.draft.type=d;this.cur.type='+new'}   // new, or excluded from this nozzle so far
       const c=t&&i.color&&this.of('color').find(x=>x.tid===t.id&&this.low(x.color)===this.low(i.color));if(c)this.cur.color=c.id}
+    if(window.Bench)Bench.loaded(i.printer);
     if(this.mem.rows.length!==n0)this.touch();else{LOCAL.soon();this.render()}},
   // ---- add form, shared by the tracker page and the step panels
   draftOf(key){const only=this.ONLY[key.split(':')[1]];
@@ -1545,8 +1560,8 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
     const q=fm&&a.dataset.tf?`.tk-form[data-key="${fm.dataset.key}"] [data-tf="${a.dataset.tf}"]`:ts&&a.dataset.ts?`.tk-step[data-step="${ts.dataset.step}"] [data-ts="${a.dataset.ts}"]`:null;
     const root=a&&a.closest&&(a.closest('.tk-step')||a.closest('.trk')),sel=root&&root.classList.contains('tk-step')?`[data-step="${root.dataset.step}"]`:'.trk';
     fn();if(q){const n=document.querySelector(fm?`${sel} ${q}`:q);if(n&&n!==document.activeElement)n.focus()}},
-  render(){
-    this.lists();this.renderPanels();
+  render(np){   // np: leave the step Track boxes as they are (someone is typing in one)
+    this.lists();if(!np)this.renderPanels();if(window.Bench)Bench.render();
     const box=this.box;if(!box)return;
     const P=this.filt.p,Q=this.low(this.filt.q),rows=this.mem.rows;
     const vis=r=>(!P||r.printer===P)&&(!Q||[r.mfr,r.mat,r.fil,r.color,r.note,r.flow].join(' ').toLowerCase().includes(Q));
@@ -1560,7 +1575,7 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
       type:(r,n,only)=>(n?`<td rowspan="${n}" class="tk-fc">${this.foldBtn('g:'+r.gid,'nozzles')}${txt(r,'mfr','w-mfr','manufacturer','tk-mfrs')}</td><td rowspan="${n}">${txt(r,'mat','w-mat','material','tk-mats')}</td><td rowspan="${n}">${txt(r,'fil','w-fil','optional','tk-fils')}<br><button type="button" class="tk-nz" data-nz="${r.gid}">${this.open['nz:'+r.gid]?'Close nozzles':'Nozzles…'}</button></td>`:'')+(only?'':`<td>${esc(this.nzLabel(r))}</td>`),
       color:(r,n,only)=>{const t=this.typeRow(r),tp=t&&this.progress(t);return(n?`<td rowspan="${n}">${this.foldBtn('c:'+r.cid,'nozzles')} ${esc(this.filLabel(r))}</td><td rowspan="${n}">${txt(r,'color','w-col','color')}</td>`:'')+(only?'':`<td>${esc(this.nzLabel(r))}</td><td class="tk-b">${t?(tp.done===tp.n?'<span class="ok">done</span>':`${tp.done}/${tp.n}`):'<span class="bad" title="This filament has no Set B row">none</span>'}</td>`)},
       port:r=>`<td>${gSel(r)}</td><td>${nzSel(r)}</td>`},DEL={machine:'Delete printer',printer:'Delete nozzle',type:'Not used with this nozzle',color:'Remove from this nozzle',port:'Delete row'};
-    let h=`<h2>${this.of('machine').length?`<button type="button" class="tk-fold" data-ov="1" aria-expanded="${!!this.cur.ov}" title="${this.cur.ov?'Hide':'Show'} the details">${this.cur.ov?'▾':'▸'}</button>`:''}What's calibrated</h2><div class="tk-ovw">${this.overview(P)}</div>`;
+    let h=(window.Bench?Bench.listHTML():'')+`<h2>${this.of('machine').length?`<button type="button" class="tk-fold" data-ov="1" aria-expanded="${!!this.cur.ov}" title="${this.cur.ov?'Hide':'Show'} the details">${this.cur.ov?'▾':'▸'}</button>`:''}What's calibrated</h2><div class="tk-ovw">${this.overview(P)}</div>`;
     h+=`<div class="tk-bar"><label>Printer <select data-filt="p">${this.opts([['','All'],'A1','X2D'],P)}</select></label>
       <label>Find <input data-filt="q" value="${esc(this.filt.q)}" placeholder="filament, color, note"></label><label><input type="checkbox" data-filt="v"${this.filt.v?' checked':''}> Show values</label>
       <span class="tk-key">${Object.entries(this.ST).map(([k,[g,t]])=>`<span class="tk s-${k||'none'}">${g}</span> ${t}`).join(' &nbsp; ')} · <i>italic</i> = optional step</span></div>`;
@@ -1582,7 +1597,7 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
         if(shut){if(first&&kind!=='printer')h+=`<tr data-r="${r.id}" class="gf">${CELLS[kind](r,1,true)}<td colspan="${cols-(kind==='type'?3:2)}"><span class="tk-n">${count}</span> ${this.summary(G)}</td></tr>`+nzEdit();continue}
         h+=`<tr data-r="${r.id}"${g&&first&&kind!=='printer'?' class="gf"':''}>`+CELLS[kind](r,G.length)+
           K.steps.map(s=>{const x=r.st[s]||{s:''},g=this.ST[x.s||''];
-            const tip=`${s.toUpperCase()} · ${this.title(s).replace(/^[A-Z0-9]+ · /,'')}: ${g[1]}${x.d?' · '+x.d:''}${x.v?' · '+x.v:''}${x.auto?' · from the calculator':''}`;
+            const tip=`${s.toUpperCase()} · ${this.title(s).replace(/^[A-Z0-9]+ · /,'')}: ${g[1]}${x.d?' · '+x.d:''}${x.v?' · '+x.v:''}${x.auto?' · from the calculator':''}${x.n?'\nNotes: '+x.n:''}`;
             return`<td class="c"><button type="button" class="tk s-${x.s||'none'}${K.opt.includes(s)?' o':''}" data-step="${s}" title="${esc(tip)}">${g[0]}</button>${this.filt.v&&(x.v||x.d)?`<div class="tk-v">${esc(x.v||'')}${x.d?`<span>${esc(x.d.slice(2))}</span>`:''}</div>`:''}</td>`}).join('')+
           (K.steps.length?`<td class="tk-p">${pr.done}/${pr.n}</td><td>${pr.redo.length?`<a class="bad" href="#${pr.redo[0]}">↻ ${pr.redo[0].toUpperCase()}</a>`:pr.next?`<a href="#${pr.next}">${pr.next.toUpperCase()}</a>`:'<span class="ok">complete</span>'}</td>`:'')+
           `<td><input data-f="note" value="${esc(r.note||'')}" class="w-note"></td><td><button type="button" class="tk-del" data-del="1" title="${DEL[kind]}">×</button></td></tr>`;
@@ -1606,7 +1621,7 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
     const s=(f.querySelector('input[name=tds]:checked')||{}).value||'';let d=f.querySelector('[name=tdd]').value;const v=f.querySelector('[name=tdv]').value.trim();
     if(s==='done'&&!d)d=this.today();
     const x=r.st[step]||{};if((x.s||'')===s&&(x.d||'')===d&&(x.v||'')===v)return;   // saved without a change
-    this.record(r,step,!s&&!d&&!v?null:{s,d,v});this.touch();
+    this.record(r,step,!s&&!d&&!v&&!x.n?null:{s,d,v,...(x.n?{n:x.n}:{})});this.touch();
   },
   used(rs){return rs.reduce((n,r)=>n+Object.values(r.st).filter(x=>x.s==='done'||x.s==='redo'||x.v).length,0)},
   drop(ids){this.mem.rows=this.mem.rows.filter(x=>!ids.has(x.id));this.of('type').forEach(r=>{if(r.off)r.off=r.off.filter(id=>this.row(id))})},
@@ -1633,7 +1648,9 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
     if(!rs.length||(c==='+new'&&(kind!=='machine'||this.unlisted(step).length)))return null;
     const keep=rs.find(r=>r.id===c);if(keep)return keep;
     const open=s=>!s||(s.s!=='done'&&s.s!=='na');
-    return rs.find(r=>open(r.st[step]))||rs[0]},
+    // nothing picked yet: the nozzle in use, else the printer you're working on
+    const nz=rs.filter(r=>r.nid&&r.nid===this.cur.printer),mine=window.Bench?rs.filter(r=>r.printer===Bench.cur):[],pool=nz.length?nz:mine.length?mine:rs;
+    return pool.find(r=>open(r.st[step]))||pool[0]},
   rowSelect(step,r){const nm=this.ROWNAME[this.kindOf(step)],rs=this.stepRows(step);
     return`<select data-ts="row">`+rs.map(x=>{const g=this.ST[(x.st[step]&&x.st[step].s)||''][0];return`<option value="${x.id}"${r&&x.id===r.id?' selected':''}>${g} ${esc(this.label(x))}</option>`}).join('')+
       (this.kindOf(step)==='machine'&&!this.unlisted(step).length?'':`<option value="+new"${r?'':' selected'}>+ New ${nm.toLowerCase()}…</option>`)+'</select>'},
@@ -1651,14 +1668,17 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
       const x=r.st[step]||{},hint=this.HINT[step]||'key value';
       // Set A needs nothing typed: the date is filled in, and a value can be added under Edit
       if(kind!=='machine')h+=`<div class="ts-row"><label>Key value (optional) <input data-ts="v" value="${esc(x.v||'')}" placeholder="${esc(hint)}"></label><label>Date <input type="date" data-ts="d" value="${esc(x.d||this.today())}"></label></div>`;
+      h+=`<label class="ts-notes">Notes so far (optional) <textarea data-ts="n" rows="2" placeholder="What you've printed or measured, what's left to do">${esc(x.n||'')}</textarea></label>`;
       const pr=this.progress(r),nx=pr.redo.find(s=>s!==step)||K.steps.filter(s=>!K.opt.includes(s)).find(s=>s!==step&&!(r.st[s]&&(r.st[s].s==='done'||r.st[s].s==='na')));
       const L=esc(this.label(r));
       h+=`<div class="ts-btns"><button type="button" class="ts-done${x.s==='done'?' on':''}" title="Mark ${step.toUpperCase()} done for ${L}">✓ Complete</button>`+
+        `<button type="button" class="ts-wip${x.s==='wip'?' on':''}" title="Mark ${step.toUpperCase()} in progress for ${L}: the key value and notes stay until you complete it">◐ In progress</button>`+
         `<button type="button" class="ts-skip${x.s==='na'?' on':''}" title="Mark ${step.toUpperCase()} not needed for ${L}">– Skip</button>`+
-        (x.s||x.d||x.v?`<button type="button" class="ts-link ts-clear">Clear</button>`:'')+
+        (x.s||x.d||x.v||x.n?`<button type="button" class="ts-link ts-clear">Clear</button>`:'')+
         `<button type="button" class="ts-link ts-more" title="Set redo, or edit the value and date">Redo / edit…</button>`+
         `<span class="ts-next">${nx?`Next for this ${nm.split(' ')[0].toLowerCase()}: <a href="#${nx}">${esc(this.title(nx))}</a>`:'<span class="ok">All required steps recorded</span>'}</span></div>`;
       if(this.AUTO[step])h+='<p class="ts-msg">The calculator on this page records its result here by itself.</p>';
+      if(window.Bench)h+=Bench.otherHTML(step);
       if(only&&this.mem.rows.some(t=>t.kind===kind&&t.printer!==only[0]))h+=`<p class="ts-msg">${only[1]}</p>`;
     }
     if(this.dirty&&!LOCAL.ok)h+=`<p class="ts-msg ts-dirty">Not saved: this browser blocks local storage. Use <b>Export</b> (top right) to keep tracker changes.</p>`;
@@ -1666,6 +1686,11 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
   // line above a calculator: which row its result goes to
   forHTML(step){const r=this.explicit(step),p=this.pending[step],nm=this.ROWNAME[this.kindOf(step)].toLowerCase();
     return`<label>Record the result for ${this.rowSelect(step,r)}</label>${p&&!r?`<b class="bad">Result ready (${esc(p.v)}): choose the ${nm} to record it.</b>`:r&&r.st[step]&&r.st[step].auto?`<span class="ts-cur">${r.st[step].s==='done'?'<span class="ok">recorded</span>':'in progress'}: ${esc(r.st[step].v)}</span>`:''}`},
+  // notes in a Track box are kept as they are typed: no button needed
+  saveNotes(el,t){const step=el.dataset.step,r=this.pick(step);if(!r)return;
+    const x=r.st[step]||{s:'',d:'',v:''},n=t.value.trim();if((x.n||'')===n)return;const y={...x};if(n)y.n=n;else delete y.n;
+    if(n&&!y.s){y.s='wip';if(!y.d)y.d=this.today()}   // notes on a step not started yet: it's in progress
+    this.record(r,step,y.s||y.d||y.v||y.n?y:null);this.cur[this.kindOf(step)]=r.id;this.markDirty();clearTimeout(this.nt);this.nt=setTimeout(()=>this.render(true),400)},
   renderPanels(){this.keepFocus(()=>{
     document.querySelectorAll('.tk-step[data-step]').forEach(el=>{el.innerHTML=this.panelHTML(el.dataset.step)});
     document.querySelectorAll('.tk-for[data-step]').forEach(el=>{el.innerHTML=this.forHTML(el.dataset.step)})})},
@@ -1698,22 +1723,25 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
       const step=el.dataset.step,kind=this.kindOf(step),r=this.pick(step);if(!r)return;
       if(t.classList.contains('ts-more')){this.openEdit(r.id,step);return}
       if(t.classList.contains('ts-clear')){this.record(r,step,null);this.cur[kind]=r.id;this.touch();return}
-      const s=t.classList.contains('ts-done')?'done':t.classList.contains('ts-skip')?'na':null;if(!s)return;
+      const s=t.classList.contains('ts-done')?'done':t.classList.contains('ts-skip')?'na':t.classList.contains('ts-wip')?'wip':null;if(!s)return;
       const x=r.st[step]||{},vi=el.querySelector('[data-ts=v]'),di=el.querySelector('[data-ts=d]');
-      const v=vi?vi.value.trim():(x.v||'');let d=di?di.value:(x.s===s&&x.d)||'';if(s==='done'&&!d)d=this.today();
+      const v=vi?vi.value.trim():(x.v||'');let d=di?di.value:(x.s===s&&x.d)||'';if((s==='done'||s==='wip')&&!d)d=this.today();
       this.cur[kind]=r.id;if(x.s===s&&x.v===v&&x.d===d){this.renderPanels();return}
-      this.record(r,step,{s,d,v});this.touch();
+      this.record(r,step,{s,d,v,...(x.n?{n:x.n}:{})});this.touch();
     });
     document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.tagName==='INPUT'&&form(ev.target)){ev.preventDefault();addFrom(form(ev.target))}});
     document.addEventListener('change',ev=>{
       const t=ev.target,fm=form(t);
       if(fm&&t.dataset.off){const oe=t.closest('.tk-offs');this.offPick(oe,this.offOf(oe));return}
       if(fm&&t.dataset.tf){const d=this.draftOf(fm.dataset.key);d[t.dataset.tf]=t.value;if(t.tagName==='SELECT')this.render();return}
-      const el=t.closest&&t.closest('.tk-step[data-step],.tk-for[data-step]');if(!el||t.dataset.ts!=='row')return;
+      const el=t.closest&&t.closest('.tk-step[data-step],.tk-for[data-step]');
+      if(el&&t.dataset.ts==='n'){this.saveNotes(el,t);return}
+      if(!el||t.dataset.ts!=='row')return;
       this.choose(el.dataset.step,t.value);
       if(t.value==='+new'&&el.classList.contains('tk-for')){const p=document.querySelector(`.tk-step[data-step="${el.dataset.step}"]`);if(p)p.scrollIntoView({block:'center'})}
     });
-    document.addEventListener('input',ev=>{const t=ev.target,fm=form(t);if(fm&&t.dataset.tf){this.draftOf(fm.dataset.key)[t.dataset.tf]=t.value;t.classList.remove('need')}});
+    document.addEventListener('input',ev=>{const t=ev.target,fm=form(t);if(fm&&t.dataset.tf){this.draftOf(fm.dataset.key)[t.dataset.tf]=t.value;t.classList.remove('need')}
+      if(t.dataset.ts==='n'&&panel(t))this.saveNotes(panel(t),t)});
     this.lists();this.renderPanels();
   },
   init(box){
@@ -1840,17 +1868,23 @@ addEventListener('beforeunload',ev=>{LOCAL.flush();if(TRACK.dirty&&!LOCAL.ok){ev
 const IO={info:null,
   tools(){const o={};document.querySelectorAll('.toolbox[data-tool]').forEach(tb=>{const t={};tb.querySelectorAll('[data-k]').forEach(el=>{if(el.type!=='file')t[el.dataset.k]=el.value});o[tb.dataset.tool]=t});return o},
   collect(comments){return{format:'a1x2d-calibration-entries',version:1,exported:new Date().toISOString(),guide:document.querySelector('.bar .rev').textContent,comments,
-    data:{blob:MVS.mem,dims:DIMS.mem,flow:FLOW.mem,tools:this.tools(),tracker:TRACK.mem,orca:window.OrcaSettings?window.OrcaSettings.saved():null}}},
+    data:{blob:MVS.mem,dims:DIMS.mem,flow:FLOW.mem,tools:this.tools(),tracker:TRACK.mem,orca:window.OrcaSettings?window.OrcaSettings.saved():null,bench:{cur:BENCH.cur,slots:BENCH.mem.slots}}}},
   stamp(d){const p=n=>String(n).padStart(2,'0');return`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}_${p(d.getHours())}-${p(d.getMinutes())}-${p(d.getSeconds())}`},
   apply(j){
     if(!j||j.format!=='a1x2d-calibration-entries'||!j.data)throw new Error('not an export from this guide');
     const d=j.data;
+    this.work(d,false,()=>{
+      TRACK.mem={rows:(d.tracker&&Array.isArray(d.tracker.rows)?JSON.parse(JSON.stringify(d.tracker.rows)):[]).map(r=>Object.assign({st:{}},r)),cur:Object.assign({},d.tracker&&d.tracker.cur)};TRACK.pending={};TRACK.migrate();TRACK.saved()});
+    const b=d.bench||{};BENCH.mem={cur:TRACK.PRINTERS.includes(b.cur)?b.cur:'',slots:JSON.parse(JSON.stringify(b.slots||{}))};delete BENCH.mem.slots[BENCH.cur];BENCH.note='';BENCH.render();
+  },
+  // calculator and builder entries; full: fields missing from d go back to their defaults (switching printers)
+  work(d,full,mid){
     MVS.mem=d.blob?JSON.parse(JSON.stringify(d.blob)):null;MVS.boxes.forEach(b=>MVS.render(b));
     DIMS.mem=Object.assign({},d.dims||{});DIMS.boxes.forEach(b=>DIMS.render(b));SHR.boxes.forEach(b=>SHR.render(b));
     FLOW.mem=Object.assign({},d.flow||{});FLOW.boxes.forEach(b=>FLOW.render(b));
     if(window.OrcaSettings)window.OrcaSettings.set(d.orca||null);
-    TRACK.mem={rows:(d.tracker&&Array.isArray(d.tracker.rows)?JSON.parse(JSON.stringify(d.tracker.rows)):[]).map(r=>Object.assign({st:{}},r)),cur:Object.assign({},d.tracker&&d.tracker.cur)};TRACK.pending={};TRACK.migrate();TRACK.saved();
-    const T=d.tools||{};document.querySelectorAll('.toolbox[data-tool]').forEach(tb=>{const t=T[tb.dataset.tool];if(!t)return;
+    if(mid)mid();
+    const T=d.tools||{};document.querySelectorAll('.toolbox[data-tool]').forEach(tb=>{const k=tb.dataset.tool,t=full?Object.assign({},this.defaults&&this.defaults[k],T[k]):T[k];if(!t)return;
       tb.querySelectorAll('[data-k]').forEach(el=>{if(el.type==='file'||!(el.dataset.k in t))return;el.value=t[el.dataset.k];el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))})});
   },
   show(kind,name,when,comments){
@@ -1896,7 +1930,14 @@ const LOCAL={key:'a1x2d-entries-v1',timer:null,ready:false,ok:true,when:null,bas
   clean(x){if(Array.isArray(x)){const a=x.map(v=>this.clean(v));return a.length?a:undefined}
     if(x&&typeof x==='object'){const o={};for(const k of Object.keys(x).sort()){const v=this.clean(x[k]);if(v!==undefined)o[k]=v}return Object.keys(o).length?o:undefined}
     return x===''||x===null||x===undefined?undefined:x},
-  print(d){const c=Object.assign({},d,{tracker:{rows:d.tracker&&d.tracker.rows}});return JSON.stringify(this.clean(c)||{})},
+  // Each printer's entries are compared on their own, and builder fields only where they differ from the defaults:
+  // switching printers, or a printer nothing has been typed for yet, isn't a change.
+  print(d){const D=IO.defaults||{},W={},b=d.bench||{},S=Object.assign({},b.slots||{});
+    S[b.cur||BENCH.cur]={blob:d.blob,dims:d.dims,flow:d.flow,tools:d.tools,orca:d.orca};
+    for(const [p,w] of Object.entries(S)){if(!w)continue;const T={};
+      for(const [k,t] of Object.entries(w.tools||{})){const o={};for(const [f,v] of Object.entries(t||{}))if(!D[k]||D[k][f]!==v)o[f]=v;T[k]=o}
+      W[p]={blob:w.blob,dims:w.dims,flow:w.flow,tools:T,orca:w.orca}}
+    return JSON.stringify(this.clean({tracker:{rows:d.tracker&&d.tracker.rows},work:W})||{})},
   read(){try{return JSON.parse(localStorage.getItem(this.key)||'null')}catch(e){return null}},
   current(){return IO.collect(IO.info?IO.info.comments||'':'')},
   save(){clearTimeout(this.timer);this.timer=null;if(!this.ready)return;
@@ -1921,9 +1962,10 @@ const LOCAL={key:'a1x2d-entries-v1',timer:null,ready:false,ok:true,when:null,bas
     if(j.exportedHash&&h(JSON.stringify(d))===j.exportedHash)return false;
     const has=o=>this.clean(o)!==undefined;
     return has(d.tracker&&d.tracker.rows)||Object.keys(d.dims||{}).some(k=>/\.\d+$/.test(k)&&String(d.dims[k]).trim())||((d.blob||{}).groups||[]).some(g=>g.rows.some(r=>String(r.m||'').trim()))||has(d.flow)},
-  restore(){const j=this.read();
+  restore(){IO.defaults=IO.tools();const j=this.read();
     if(j){try{IO.apply(j);if(j.lastFile)IO.info={...j.lastFile,comments:j.comments||''};this.when=j.savedLocal||null}catch(e){}
       this.changed=j.changed===undefined?this.oldChanged(j):!!j.changed}
+    BENCH.init();
     this.base=this.changed?null:this.print(this.current().data);
     this.ready=true;this.status();
     const edit=ev=>{if(this.ready&&!(ev.target.closest&&ev.target.closest('dialog')))this.touch()};
@@ -1935,6 +1977,55 @@ const LOCAL={key:'a1x2d-entries-v1',timer:null,ready:false,ok:true,when:null,bas
     const u=document.getElementById('unexp');if(u)u.onclick=()=>document.getElementById('btnexport').click()}
 };
 window.EntryLocal=LOCAL;
+
+// ---------------- working on both printers at once. Each printer keeps its own copy of every calculator and builder entry
+// and of the rows picked in the Track boxes; the switch in the header stores one and puts the other back. Tracker rows are shared.
+const BENCH={mem:{cur:'',slots:{}},note:'',SEL:['machine','printer','type','color','port'],
+  get cur(){if(!this.mem.cur){const m=TRACK.row(TRACK.cur.machine),n=TRACK.row(TRACK.cur.printer);this.mem.cur=(m&&m.printer)||(n&&n.printer)||'X2D'}return this.mem.cur},
+  other(){return TRACK.PRINTERS.find(p=>p!==this.cur)},
+  snap(){const s={blob:MVS.mem,dims:DIMS.mem,flow:FLOW.mem,tools:IO.tools(),orca:window.OrcaSettings?window.OrcaSettings.saved():null,sel:{}};
+    this.SEL.forEach(k=>{if(TRACK.cur[k])s.sel[k]=TRACK.cur[k]});return JSON.parse(JSON.stringify(s))},
+  // steps in progress on a printer: marked by hand, or a calculator with a result not complete yet
+  wip(p){const out=[];for(const r of TRACK.mem.rows){if(p&&r.printer!==p)continue;
+      for(const [s,x] of Object.entries(r.st||{}))if(x&&(x.s==='wip'||(x.auto&&!x.s)))out.push({r,s,x})}
+    return out},
+  switchTo(p){if(!TRACK.PRINTERS.includes(p)||p===this.cur)return;LOCAL.flush();
+    const was=this.cur,s=this.mem.slots[p],ready=LOCAL.ready;
+    this.mem.slots[was]=this.snap();delete this.mem.slots[p];this.mem.cur=p;this.note='';LOCAL.ready=false;
+    try{
+      // a file loaded into a tool belongs to the printer it was loaded for
+      document.querySelectorAll('.toolbox input[type=file]').forEach(el=>{if(el.files&&el.files.length){el.value='';el.dispatchEvent(new Event('change',{bubbles:true}))}});
+      this.SEL.forEach(k=>delete TRACK.cur[k]);if(s&&s.sel)Object.assign(TRACK.cur,s.sel);
+      ['type','color','port'].forEach(k=>{const r=TRACK.row(TRACK.cur[k]);if(r&&r.printer!==p)delete TRACK.cur[k]});
+      const m=TRACK.of('machine').find(r=>r.printer===p);if(m)TRACK.cur.machine=m.id;
+      // the nozzle: as you left it on this printer, else the same size and flow type as the one you were using
+      const n=TRACK.row(TRACK.cur.printer);if(!n||n.printer!==p){const was_n=TRACK.row(this.mem.slots[was].sel.printer),N=TRACK.sortRows(TRACK.of('printer')).filter(x=>x.printer===p);
+        const f=(was_n&&N.find(x=>x.nozzle===was_n.nozzle&&(x.flow||'Standard')===(was_n.flow||'Standard')&&x.side!=='R'))||N[0];if(f)TRACK.cur.printer=f.id;else delete TRACK.cur.printer}
+      // first time on this printer: the same filament, if it's listed on this nozzle
+      if(!s){const t=TRACK.row(this.mem.slots[was].sel.type),x=t&&TRACK.of('type').find(r=>r.gid===t.gid&&r.nid===TRACK.cur.printer);if(x)TRACK.cur.type=x.id}
+      IO.work(s||{},true);TRACK.pending={};TRACK.render()}
+    finally{LOCAL.ready=ready}
+    LOCAL.save();this.render()},
+  // an OrcaSlicer file for the other printer was loaded while working on this one
+  loaded(p){if(p&&TRACK.PRINTERS.includes(p)&&p!==this.cur){this.note=p;this.render()}},
+  render(){const el=document.getElementById('bench');if(!el)return;
+    el.innerHTML='<span class="bl">Working on</span>'+TRACK.PRINTERS.map(p=>{const w=this.wip(p),on=p===this.cur;
+      const t=(on?`Working on the ${p}. `:`Switch to the ${p}: its calculator and builder entries come back as you left them. `)+
+        (w.length?`In progress: ${w.map(o=>o.s.toUpperCase()).join(', ')}`:'Nothing marked in progress');
+      return`<button type="button" data-bench="${p}" class="${on?'on':''}" aria-pressed="${on}" title="${esc(t)}">${p}${w.length?`<span class="bw">◐ ${w.length}</span>`:''}</button>`}).join('')+
+      (this.note?`<span class="bwarn" title="${esc(`You're working on the ${this.cur}. To keep this file's entries with the ${this.note}, switch to the ${this.note} and load the file again.`)}">File is for the ${esc(this.note)}</span>`:'')},
+  // Track box: the same step on the other printer
+  otherHTML(step){const o=this.other(),w=this.wip(o).filter(x=>x.s===step);if(!w.length)return'';
+    return`<p class="ts-msg ts-other">◐ Also in progress on the ${o}: ${w.map(x=>esc(TRACK.label(x.r))+(x.x.v?' · '+esc(x.x.v):'')).join('; ')}. <button type="button" class="ts-link" data-bench-go="${o}">Switch to the ${o}</button></p>`},
+  // tracker page: everything in progress, per printer
+  listHTML(){const P=TRACK.PRINTERS.map(p=>[p,this.wip(p)]).filter(([,w])=>w.length);if(!P.length)return'';
+    return'<div class="tk-wip"><h2>In progress</h2>'+P.map(([p,w])=>`<div><b>${p}</b> ${p===this.cur?'<span class="tnote">(working on)</span>':`<button type="button" class="ts-link" data-bench-go="${p}">Switch to the ${p}</button>`}<ul>`+
+      TRACK.sortRows(w.map(o=>o.r)).filter((r,i,a)=>a.indexOf(r)===i).flatMap(r=>w.filter(o=>o.r===r)).map(o=>`<li><a href="#${o.s}" data-bench-go="${p}">${esc(TRACK.title(o.s))}</a> · ${esc(TRACK.label(o.r))}${o.x.v?' · '+esc(o.x.v):''}${o.x.n?`<div class="tnote">${esc(o.x.n)}</div>`:''}</li>`).join('')+'</ul></div>').join('')+'</div>'},
+  init(){this.cur;this.render();
+    document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[data-bench],[data-bench-go]');if(!t)return;
+      const p=t.dataset.bench||t.dataset.benchGo;if(t.tagName==='BUTTON')ev.preventDefault();this.switchTo(p)})}
+};
+window.Bench=BENCH;
 addEventListener('DOMContentLoaded',()=>LOCAL.restore());
 })();
 </script>
