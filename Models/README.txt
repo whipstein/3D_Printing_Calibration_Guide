@@ -86,7 +86,7 @@ Support_Removal_Test_UncleJessy.3mf         Set B: B9 supports (public domain, U
   0.20-0.40 mm per object. Holds the designer's Elegoo presets: use the geometry
   with your own presets and check each copy keeps its override.
 
-Ironing_Flow_Calibration_TreeFiddy_60mms.3mf No longer used: flow only; the B8 tile builder tests speed and flow (CC BY 4.0, Tree Fiddy)
+Ironing_Flow_Calibration_TreeFiddy_60mms.3mf No longer used: flow only; the B8 plate builder tests speed and flow (CC BY 4.0, Tree Fiddy)
   https://www.printables.com/model/1356734-orca-slicer-basic-ironing-calibration
   (the designer's ironing-flow-calibration-universal-60mms.3mf). Five copies,
   ironing flow 5/10/15/20/25% at 60 mm/s per object.
