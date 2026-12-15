@@ -21,9 +21,9 @@ Every step has three levels: an overview (what to do, pass criterion, what to sa
 Built-in tools:
 
 - **B2 blob test (CNC Kitchen method):** generates a ready-to-print `.gcode.3mf` from your own sliced base-cube template, then turns blob weights into a max volumetric speed.
-- **B4A overlap plate** and **B6 retraction plate:** multi-copy test plates with each value engraved on the part. The B6 plate has the retraction square built in and prints by object; its post-processor applies a different retraction length to each copy and marks every change in the G-code.
+- **B4A overlap plate** and **B6 retraction plate:** multi-copy test plates with each value raised on the part. The B6 plate has the retraction square built in and prints by object; its post-processor applies a different retraction length to each copy and marks every change in the G-code.
 - **A7A band tower:** VFA / ringing by speed, written as vase-mode G-code.
-- **B5 tower builder:** stacks 10 mm floors of gaaZolee's Smart compact temperature calibration tower (CC BY-SA, built in), one per value, each value engraved on the front, with or without the 1.4 mm stand.
+- **B5 tower builder:** stacks 10 mm floors of gaaZolee's Smart compact temperature calibration tower (CC BY-SA, built in), one per value, each value raised on the front, with or without the 1.4 mm stand.
 - **B5 fan band applier:** gives each floor (or another tower's bands) its own part-fan speed in your sliced file, and holds the X2D auxiliary fan fixed.
 - **B3 adaptive PA builder:** turns an OrcaSlicer PA grid (several accelerations × speeds) into the adaptive pressure advance measurement lines for the filament profile.
 - **Calculators** for flow ratio, shrinkage, elephant foot, hole and contour compensation.

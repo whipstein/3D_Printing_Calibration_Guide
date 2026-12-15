@@ -43,7 +43,7 @@ PRINT SETUP (block, ring, pillars)
 
 Orca Tolerance Test (built in): Prepare > right-click plate > Add Handy Model.
 
-Overlap_Test_TopBottom_10-40pct.3mf  B4A: six overlap specimens (10/15/20/25/30/40% top/bottom infill/wall overlap as per-object settings, value engraved on the front). Geometry only; other values: use the B4A plate builder in the guide.
+Overlap_Test_TopBottom_10-40pct.3mf  B4A: six overlap specimens (10/15/20/25/30/40% top/bottom infill/wall overlap as per-object settings, value raised on the front). Geometry only; other values: use the B4A plate builder in the guide.
 
 CN3D_Shrinkage_Bar_150mm.stl
 CN3D_Shrinkage_Bar_200mm.stl
@@ -68,7 +68,7 @@ Retraction_Test.stl                         Set B: B6 retraction (CC BY-NC 4.0, 
   20 mm square from the Fast over/under retraction test,
   https://www.printables.com/model/548788-fast-overunder-retraction-test.
   20 x 20 x 20, 2 mm base, four 5 x 5 corner pillars; built into the B6 plate
-  builder (copies engraved with their values, plate prints by object).
+  builder (copies labeled with raised values, plate prints by object).
 
 Retraction_Test_Short.stl                   Set B: B6 retraction (CC BY-NC 4.0, modified from
                                             Nir Dobovizki's square above)
@@ -98,7 +98,7 @@ SmartTempTower_Stand_1p4mm.stl              Set B: B5 cooling (CC BY-SA, gaaZole
   licensed CC BY-SA. Floor converted to STL from the designer's TempFloor_base.step.
   Each floor: stepped overhang 60/45/30/25 deg, bridge, stringing cone, rounded
   overhang. The B5 tower builder has both built in and stacks one floor per value
-  with the value engraved on the front (left as sliced: the stand).
+  with the value raised on the front (left as sliced: the stand).
 
 Input_shaping_Frequency_test.stl             Set A: A7A (reference only; OrcaSlicer model, AGPL-3.0)
   OrcaSlicer input-shaping tower: L-shaped, 120 x 120 x 60, twelve 5 mm
