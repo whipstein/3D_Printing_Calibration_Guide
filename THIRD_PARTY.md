@@ -26,7 +26,7 @@ Download these from their pages if you want them.
 |---|---|---|---|---|
 | Efficient Tuning Tower | TrocheHole | B5 (alternative) | CC BY-NC-SA 4.0 | <https://www.printables.com/model/551764-efficient-tuning-tower-for-temperature-fan-etc> |
 | Square XY test (skew) | CN3D | Reference (sources) | CC BY-NC-SA 4.0 | <https://docs.cn3d.eu/en/calibration/skew> |
-| CaliLantern Mk2 (paid) / Mk1 | Vector 3D | A6, B7A | Shop terms (Mk2) | <https://vector3d.shop/products/calilantern-calibration-tool-mk2> · <https://www.printables.com/model/900441-calilantern-calibration-stl-calculator-mk1> |
+| CaliLantern Mk2 (paid) / Mk1 | Vector 3D | A6, B7 | Shop terms (Mk2) | <https://vector3d.shop/products/calilantern-calibration-tool-mk2> · <https://www.printables.com/model/900441-calilantern-calibration-stl-calculator-mk1> |
 
 Your own projects that combine these models with your settings (for example a `Dimensional Test.3mf` holding the CN3D bar, the Orca Tolerance Test and the models from `Models/`) also belong in `Models/third_party/`.
 
