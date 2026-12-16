@@ -16,6 +16,7 @@ Models by other designers keep their own licenses. Where the license allows shar
 | `Models/Overhang_Test_tomi3d.3mf` (B8A) | tomi3d, Overhang Test, <https://www.printables.com/model/126029-overhang-test> | CC BY-NC 4.0. The designer's `Overhang Test.3mf`, renamed |
 | `Models/Bridge_Test_0.5-10_DanZbo.stl` and its parts `Bridge_Test_Beginner_0.5-3_DanZbo.stl`, `Bridge_Test_Pro_3.5-6.5_DanZbo.stl`, `Bridge_Test_Expert_7-10_DanZbo.stl` (B8A) | DanZbo, Bridge test - fast & low cost, <https://www.printables.com/model/109216-bridge-test-fast-low-cost-ender-3> | CC BY 4.0 |
 | `Models/Input_shaping_Frequency_test.stl` and the tower geometry built into the A7A generator | OrcaSlicer calibration models, <https://github.com/OrcaSlicer/OrcaSlicer> | AGPL-3.0 |
+| Letter and digit shapes of the raised labels on built models (embedded in the guide as meshes) | DejaVu Sans Bold, DejaVu fonts, <https://dejavu-fonts.github.io/> | Bitstream Vera Fonts license (copyright © 2003 Bitstream, Inc.; Bitstream Vera is a trademark of Bitstream, Inc.); DejaVu changes are in the public domain. Outlines converted to flat meshes, narrowed to 90% width, the slashes of % and / widened so they print |
 | Two ringing photos embedded in the guide (`ringing-test.jpg`, `ringing-benchy.jpg`) | Klipper documentation, <https://www.klipper3d.org/Resonance_Compensation.html> | GPL-3.0 |
 
 ## Linked, not included
