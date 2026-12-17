@@ -1538,6 +1538,8 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
     const m=/\b(PLA-CF|PETG-CF|ASA-CF|PA6-GF|PA-CF|PET-CF|PPS-CF|PETG|PCTG|PLA|ABS|ASA|TPU|HIPS|PVA|BVOH|PC|PA)(?![A-Za-z])/i.exec(s.replace(/\+/g,' '));if(m)mat=m[1].toUpperCase();
     return{mfr,mat,fil:this.low(s)===this.low(mat)?'':s}},
   migrate(){const R=this.mem.rows;
+    // product names read from a preset kept in a folder (_local/spoolio/…) before the folder was dropped
+    R.forEach(r=>{if(typeof r.fil==='string'&&/^_[^/]*\//.test(r.fil))r.fil=r.fil.replace(/^(?:[^/]*\/)+/,'').trim()});
     R.forEach(r=>{r.st=r.st||{};if(r.kind==='machine')return;if(!r.flow&&r.printer)r.flow='Standard';if(r.kind!=='printer'&&r.mfr===undefined&&r.mat===undefined)Object.assign(r,this.splitName(r.fil))});
     // X2D: left and right share one flow type. Where a single pair differs, the one that isn't the default wins.
     const X=this.of('printer').filter(r=>r.printer==='X2D');X.forEach(r=>{if(!r.side)r.side='L'});
@@ -1748,7 +1750,8 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
     dep.forEach(x=>ids.add(x.id));this.drop(ids);this.touch()},
   // ---- per-step panel: pick the row this step applies to, then Complete or Skip
   kindOf(step){return Object.keys(this.KINDS).find(k=>this.KINDS[k].steps.includes(step))},
-  stepRows(step){const kind=this.kindOf(step),only=this.ONLY[step],rs=this.of(kind).filter(r=>!only||r.printer===only[0]);
+  stepPrinter(step){const only=this.ONLY[step];return only?only[0]:window.Bench?Bench.cur:''},
+  stepRows(step){const kind=this.kindOf(step),p=this.stepPrinter(step),rs=this.of(kind).filter(r=>!p||r.printer===p);
     return this.sortRows(rs)},
   pick(step){const kind=this.kindOf(step),rs=this.stepRows(step),c=this.cur[kind];
     if(!rs.length||(c==='+new'&&(kind!=='machine'||this.unlisted(step).length)))return null;
@@ -1769,7 +1772,7 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
     h+='</div>';
     if(!r){
       h+=this.formHTML(kind,only?kind+':'+step:kind);
-      h+=`<p class="ts-msg">${rs.length?'':`No ${only?only[0]+' ':''}${nm.toLowerCase()} rows yet. `}Add one, then mark this step complete or skip it.${only?' '+only[1]:''}</p>`;
+      h+=`<p class="ts-msg">${rs.length?'':`No ${this.stepPrinter(step)?this.stepPrinter(step)+' ':''}${nm.toLowerCase()} rows yet. `}Add one, then mark this step complete or skip it.${only?' '+only[1]:''}${!rs.length&&!only&&window.Bench&&this.of(kind).some(x=>x.printer===Bench.other())?` The ${Bench.other()} has ${nm.toLowerCase()} entries: <button type="button" class="ts-link" data-bench-go="${Bench.other()}">Switch to the ${Bench.other()}</button>`:''}</p>`;
     }else{
       const x=r.st[step]||{},hint=this.HINT[step]||'key value';
       // Set A needs nothing typed: the date is filled in, and a value can be added under Edit
@@ -1982,6 +1985,7 @@ const IO={info:null,
     this.work(d,false,()=>{
       TRACK.mem={rows:(d.tracker&&Array.isArray(d.tracker.rows)?JSON.parse(JSON.stringify(d.tracker.rows)):[]).map(r=>Object.assign({st:{}},r)),cur:Object.assign({},d.tracker&&d.tracker.cur)};TRACK.pending={};TRACK.migrate();TRACK.saved()});
     const b=d.bench||{};BENCH.mem={cur:TRACK.PRINTERS.includes(b.cur)?b.cur:'',slots:JSON.parse(JSON.stringify(b.slots||{}))};delete BENCH.mem.slots[BENCH.cur];BENCH.note='';BENCH.render();
+    TRACK.renderPanels();   // the Track boxes list the rows of the printer you're working on, known only now
   },
   // calculator and builder entries; full: fields missing from d go back to their defaults (switching printers)
   work(d,full,mid){
@@ -3584,7 +3588,8 @@ async function trackInfo(bytes) {
   const g = ents.find(e => /^Metadata\/plate_\d+\.gcode$/.test(e.name)), gm = g && configValue(txt(g), 'filament_map');
   if (o.side && String(gm ? gm.split(',')[k] : A('filament_map')[k]).trim() === '2') o.side = 'R';   // 1 = left, 2 = right
   o.mat = String(A('filament_type')[k] || ''); o.mfr = String(A('filament_vendor')[k] || '').replace(/^"|"$/g, '');
-  let t = String(A('filament_settings_id')[k] || '').replace(/[™®]/g, '').replace(/^\(#\d+\)\s*/, '').replace(/\s+-\s+PipSpool$/i, '').replace(/\s*@.*$/, '').trim();
+  // a preset kept in a folder of the user presets (e.g. _local/spoolio/ from the Spoolio plugin) has the folder in its name
+  let t = String(A('filament_settings_id')[k] || '').replace(/^.*\//, '').replace(/[™®]/g, '').replace(/^\(#\d+\)\s*/, '').replace(/\s+-\s+PipSpool$/i, '').replace(/\s*@.*$/, '').trim();
   const low = x => x.toLowerCase(), cut = x => { if (x && low(t).startsWith(low(x) + ' ')) t = t.slice(x.length + 1).trim(); };
   if (o.mfr && low(t).endsWith(' - ' + low(o.mfr))) t = t.slice(0, -(o.mfr.length + 3)).trim();
   cut(o.mat); cut(o.mfr);
