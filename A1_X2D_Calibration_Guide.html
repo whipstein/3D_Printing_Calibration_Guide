@@ -207,7 +207,7 @@ h2.optr{border-top:1px solid var(--line);padding-top:22px;margin-top:30px}
 .tk-step .ts-head .ts-sub{color:var(--mut);font-size:13px}.tk-step .ts-head a{margin-left:auto;font-size:13px}
 .tk-step .ts-row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:7px 0}
 .tk-step select,.tk-step input{font:inherit;font-size:13.5px;padding:3px 6px;border:1px solid #c3ced6;border-radius:4px}
-.tk-step select[data-ts=row]{max-width:100%}.tk-step input[data-ts=v]{width:210px}.tk-step input[data-ts=fil]{width:170px}.tk-step input[data-ts=color]{width:110px}
+.tk-step select[data-ts=row]{max-width:100%}.ts-pick{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:100%}.ts-pick select{max-width:calc(100vw - 60px)}.ts-pick select.one{color:var(--mut)}.tk-step input[data-ts=v]{width:210px}.tk-step input[data-ts=fil]{width:170px}.tk-step input[data-ts=color]{width:110px}
 .tk-step .ts-cur{color:#345;font-size:13.5px}.tk-step span.tk{width:20px;height:18px;line-height:16px;font-size:12px;margin-right:4px}
 .tk-step .ts-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
 .tk-step button{font:inherit;font-size:14px;padding:5px 14px;border-radius:6px;border:1px solid var(--line);background:#fff;cursor:pointer}
@@ -1762,7 +1762,39 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
     // nothing picked yet: the nozzle in use, else the printer you're working on
     const nz=rs.filter(r=>r.nid&&r.nid===this.cur.printer),mine=window.Bench?rs.filter(r=>r.printer===Bench.cur):[],pool=nz.length?nz:mine.length?mine:rs;
     return pool.find(r=>open(r.st[step]))||pool[0]},
-  rowSelect(step,r){const nm=this.ROWNAME[this.kindOf(step)],rs=this.stepRows(step);
+  // filament, color and port rows: four short lists (filament, side, size, flow), each showing only what the lists before it leave
+  CASC:[['side','Nozzle side'],['noz','Nozzle size'],['flow','Flow']],
+  grpKey(r){return r.kind==='color'?r.cid||this.filKey(r)+'|'+this.low(r.color):r.gid||this.filKey(r)},
+  grpLabel(r){return r.kind==='color'?`${this.filLabel(r)} · ${r.color||'?'}`:this.filLabel(r)},
+  cascVal(r,k){return k==='side'?r.side||'':k==='noz'?r.nozzle:r.flow||'Standard'},
+  cascText(k,v){return k==='side'?v==='L'?'Left':v==='R'?'Right':'Single':k==='noz'?v+' mm':v},
+  cascSort(k,vs){return k==='noz'?vs.sort((a,b)=>parseFloat(a)-parseFloat(b)):k==='flow'?vs.sort((a,b)=>(b==='Standard')-(a==='Standard')||a.localeCompare(b)):vs.sort()},
+  // status mark for a choice that covers several rows: ✓ when all are done, ◐ when some are started
+  aggGlyph(rs,step){const s=rs.map(x=>(x.st[step]&&x.st[step].s)||'');
+    return this.ST[s.every(v=>v==='na')?'na':s.every(v=>v==='done'||v==='na')?'done':s.every(v=>v==='')?'':s.includes('redo')?'redo':'wip'][0]},
+  // the levels in force for a choice of filament: side only when the printer has two nozzles
+  cascLevels(gr){return this.CASC.map(x=>x[0]).filter(k=>k!=='side'||gr.some(x=>x.side))},
+  // the row these choices name; a choice no longer on offer falls back to the first open one
+  cascResolve(step,g,want){const rs=this.stepRows(step);let c=rs.filter(x=>this.grpKey(x)===g);if(!c.length)return null;
+    const open=x=>!x.st[step]||(x.st[step].s!=='done'&&x.st[step].s!=='na'),nz=this.row(this.cur.printer);
+    for(const k of this.cascLevels(c)){const m=c.filter(x=>this.cascVal(x,k)===want[k]);
+      if(m.length){c=m;continue}
+      // not on offer: the nozzle in use, else the first with this step still open
+      const vs=this.cascSort(k,[...new Set(c.map(x=>this.cascVal(x,k)))]),u=nz&&nz.printer===c[0].printer&&this.cascVal(nz,k);
+      const v=vs.includes(u)?u:vs.find(v=>c.some(x=>this.cascVal(x,k)===v&&open(x)))||vs[0];c=c.filter(x=>this.cascVal(x,k)===v)}
+    return c[0]},
+  rowSelect(step,r){const kind=this.kindOf(step),nm=this.ROWNAME[kind],rs=this.stepRows(step);
+    if(kind!=='machine'&&kind!=='printer'&&rs.length){
+      const keys=[...new Set(rs.map(x=>this.grpKey(x)))],g=r&&this.grpKey(r),
+        nmg=kind==='color'?'Filament and color':'Filament';
+      let h=`<span class="ts-pick"><select data-ts="g" aria-label="${nmg}">`+keys.map(k=>{const gr=rs.filter(x=>this.grpKey(x)===k);
+        return`<option value="${esc(k)}"${k===g?' selected':''}>${this.aggGlyph(gr,step)} ${esc(this.grpLabel(gr[0]))}</option>`}).join('')+
+        `<option value="+new"${r?'':' selected'}>+ New ${kind==='color'?'color':'filament'}…</option></select>`;
+      if(r){let c=rs.filter(x=>this.grpKey(x)===g);
+        for(const k of this.cascLevels(c)){const vs=this.cascSort(k,[...new Set(c.map(x=>this.cascVal(x,k)))]),cur=this.cascVal(r,k),lab=this.CASC.find(x=>x[0]===k)[1];
+          h+=`<select data-ts="${k}" aria-label="${lab}"${vs.length<2?' class="one"':''}>`+vs.map(v=>`<option value="${esc(v)}"${v===cur?' selected':''}>${this.aggGlyph(c.filter(x=>this.cascVal(x,k)===v),step)} ${esc(this.cascText(k,v))}</option>`).join('')+'</select>';
+          c=c.filter(x=>this.cascVal(x,k)===cur)}}
+      return h+'</span>'}
     return`<select data-ts="row">`+rs.map(x=>{const g=this.ST[(x.st[step]&&x.st[step].s)||''][0];return`<option value="${x.id}"${r&&x.id===r.id?' selected':''}>${g} ${esc(this.label(x))}</option>`}).join('')+
       (this.kindOf(step)==='machine'&&!this.unlisted(step).length?'':`<option value="+new"${r?'':' selected'}>+ New ${nm.toLowerCase()}…</option>`)+'</select>'},
   panelHTML(step){
@@ -1847,6 +1879,12 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
       if(fm&&t.dataset.tf){const d=this.draftOf(fm.dataset.key);d[t.dataset.tf]=t.value;if(t.tagName==='SELECT')this.render();return}
       const el=t.closest&&t.closest('.tk-step[data-step],.tk-for[data-step]');
       if(el&&t.dataset.ts==='n'){this.saveNotes(el,t);return}
+      if(el&&t.closest('.ts-pick')){const pk=t.closest('.ts-pick'),step=el.dataset.step,v=k=>{const s=pk.querySelector(`[data-ts="${k}"]`);return s?s.value:null};
+        const g=v('g');if(g==='+new')this.choose(step,'+new');else{const want={};this.CASC.forEach(([k])=>want[k]=v(k));
+          // a new filament keeps the side, size and flow you had where it has them
+          const x=this.cascResolve(step,g,want);if(x)this.choose(step,x.id)}
+        if(g==='+new'&&el.classList.contains('tk-for')){const p=document.querySelector(`.tk-step[data-step="${step}"]`);if(p)p.scrollIntoView({block:'center'})}
+        return}
       if(!el||t.dataset.ts!=='row')return;
       this.choose(el.dataset.step,t.value);
       if(t.value==='+new'&&el.classList.contains('tk-for')){const p=document.querySelector(`.tk-step[data-step="${el.dataset.step}"]`);if(p)p.scrollIntoView({block:'center'})}
