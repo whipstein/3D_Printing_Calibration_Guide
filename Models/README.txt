@@ -51,9 +51,9 @@ CN3D_Shrinkage_Bar_270mm.stl                Set B: B7, C3A shrinkage (CC BY-NC-S
   https://docs.cn3d.eu/en/calibration/shrinkage. 150 x 25, 200 x 30, 270 x 35, all
   4 mm thick. Measure the straight end faces at mid-height.
 
-Surface_Finish_Speed_Test_ordnerino.stl     Set A: A7 (CC BY-NC 4.0, ordnerino)
+Surface_Finish_Speed_Test_ordnerino.stl     Set F: F1 (CC BY-NC 4.0, ordnerino)
   https://www.printables.com/model/749906-surface-finish-speed-test. 107 x 56 x 30.
-  Geometry only: set the speeds as A7 describes.
+  Geometry only: set the speeds as F1 describes.
 
 Overhang_Test_tomi3d.3mf                    Set B: B8A overhangs (CC BY-NC 4.0, tomi3d)
   https://www.printables.com/model/126029-overhang-test, as downloaded. 103 x 103 x 55, four sides,
@@ -100,9 +100,9 @@ SmartTempTower_Stand_1p4mm.stl              Set B: B5 cooling (CC BY-SA, gaaZole
   overhang. The B5 tower builder has both built in and stacks one floor per value
   with the value raised on the front (left as sliced: the stand).
 
-Input_shaping_Frequency_test.stl             Set A: A7A (reference only; OrcaSlicer model, AGPL-3.0)
+Input_shaping_Frequency_test.stl             Set F: F1A (reference only; OrcaSlicer model, AGPL-3.0)
   OrcaSlicer input-shaping tower: L-shaped, 120 x 120 x 60, twelve 5 mm
-  scallops, vertical V-grooves. The A7A band tower generator in the guide has
+  scallops, vertical V-grooves. The F1A band tower generator in the guide has
   this geometry built in and writes the G-code itself (vase mode, one
   outer-wall speed per scallop). Slicing this STL in Orca for a Bambu printer
-  is not the A7A test.
+  is not the F1A test.

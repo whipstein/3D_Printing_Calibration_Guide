@@ -15,6 +15,8 @@ The guide is split into sets you run at different times:
 | **C · New color** | A new color of a product that already passed Set B |
 | **D · Which color to test with** | Which colors make each test easy to read |
 | **E · Other printer** | Moving a calibrated filament between the A1 and the X2D: what carries over, what to redo |
+| **F · Process tuning** | Speed and acceleration, then a final process validation: per printer and nozzle, after the filament is calibrated |
+| **G · Additional nozzle** | Another nozzle size, a High Flow nozzle or the X2D right nozzle, once the primary nozzle is done: what carries over, what to redo |
 
 Every step has three levels: an overview (what to do, pass criterion, what to save), a step-by-step page (model, test settings, what to measure, settings to update) and a background page (how it works, how to read the result, pitfalls, sources).
 
@@ -22,7 +24,7 @@ Built-in tools:
 
 - **B2 blob test (CNC Kitchen method):** generates a ready-to-print `.gcode.3mf` from your own sliced base-cube template, then turns blob weights into a max volumetric speed.
 - **B4A overlap plate** and **B6 retraction plate:** multi-copy test plates with each value raised on the part. The B6 plate has the retraction square built in and prints by object; its post-processor applies a different retraction length to each copy and marks every change in the G-code.
-- **A7A band tower:** VFA / ringing by speed, written as vase-mode G-code.
+- **F1A band tower:** VFA / ringing by speed, written as vase-mode G-code.
 - **B5 tower builder:** stacks 10 mm floors of gaaZolee's Smart compact temperature calibration tower (CC BY-SA, built in), one per value, each value raised on the front, with or without the 1.4 mm stand.
 - **B5 fan band applier:** gives each floor (or another tower's bands) its own part-fan speed in your sliced file, and holds the X2D auxiliary fan fixed.
 - **B3 adaptive PA builder:** turns an OrcaSlicer PA grid (several accelerations × speeds) into the adaptive pressure advance measurement lines for the filament profile.
@@ -40,7 +42,7 @@ A1_X2D_Calibration_Guide.html   the guide (single self-contained file)
 START_HERE.html                 opens the guide
 Models/                         test models made for this guide
 Models/third_party/             your downloads of third-party models (not tracked)
-Claude outputs/                 is_band_tower.py (A7A tower), standalone generator script
+Claude outputs/                 is_band_tower.py (F1A tower), standalone generator script
 THIRD_PARTY.md                  third-party models, sources and licenses
 CHANGELOG.md                    revision history
 LICENSE                         CC BY-NC 4.0
