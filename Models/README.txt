@@ -43,8 +43,6 @@ PRINT SETUP (block, ring, pillars)
 
 Orca Tolerance Test (built in): Prepare > right-click plate > Add Handy Model.
 
-Overlap_Test_TopBottom_10-40pct.3mf  B4A: six overlap specimens (10/15/20/25/30/40% top/bottom infill/wall overlap as per-object settings, value raised on the front). Geometry only; other values: use the B4A plate builder in the guide.
-
 CN3D_Shrinkage_Bar_150mm.stl
 CN3D_Shrinkage_Bar_200mm.stl
 CN3D_Shrinkage_Bar_270mm.stl                Set B: B7, C3A shrinkage (CC BY-NC-SA 4.0, CN3D)
