@@ -157,6 +157,8 @@ button.tk.s-na{background:#f3f5f7;color:#7d8b96}button.tk.s-redo{background:#fbe
 span.tk{display:inline-block;text-align:center;border:1px solid #c3ced6;border-radius:4px;background:#fff;color:#9aa9b4}
 span.tk.s-done{background:#e8f5ec;color:#2e8b57;border-color:#9cc9a8}span.tk.s-na{background:#f3f5f7;color:#7d8b96}span.tk.s-redo{background:#fbeaea;color:#b03030;border-color:#e0a0a0}
 button.tk.s-wip,span.tk.s-wip{background:#fff6e0;color:#a86a00;border-color:#e3c27a;font-weight:700}
+button.tk.s-done.drv,span.tk.s-done.drv{background:#f4faf6;border-style:dotted;font-weight:400}.tk-w{color:#a86a00}
+#toc .tmk{float:right;margin-left:6px;font-size:12px;font-weight:700;color:#9aa9b4}#toc .tmk.s-done{color:#2e8b57}#toc .tmk.s-wip{color:#a86a00}#toc .tmk.s-redo{color:#b03030}#toc .tmk.s-na{color:#7d8b96;font-weight:400}
 .bar .bench{display:flex;align-items:center;gap:4px;font-size:13px;color:#567;white-space:nowrap}
 .bar .bench button{width:auto;height:28px;font-size:13px;padding:0 9px;font-weight:600;color:#355}
 .bar .bench button.on{background:#0b6a8a;color:#fff;border-color:#0b6a8a}
@@ -267,7 +269,7 @@ h2.optr{border-top:1px solid var(--line);padding-top:22px;margin-top:30px}
 <ul><li><b>Your entries are kept in this browser</b> (tracker, calculators, tool fields) and restored when you open the guide; the header shows when they were last saved. That copy lives in the browser's storage, not in the guide folder: <b>Export</b> saves a file you can keep with the guide (e.g. in <code>Results/</code>). A red <b>Latest results not exported</b> marker in the header shows when your entries have changed since the last export or import; click it to export. <b>Import</b> asks before replacing the local copy.</li>
 <li>Left panel: click a set to expand it; click a step for its procedure. <b>☰</b> hides the panel.</li>
 <li>Browser back/forward and the Previous/Next buttons move between pages.</li>
-<li><a href="#track"><b>Calibration tracker</b></a>: which steps are done on which printer, nozzle, filament and color. Saved with Export, like your measurements.</li>
+<li><a href="#track"><b>Calibration tracker</b></a>: which steps are done on which printer, plate, nozzle, filament and color. Saved with Export, like your measurements.</li>
 <li>Model links open files in the <code>Models</code> folder next to this file. Depending on your browser they open or download; you can also drag the file from Finder into OrcaSlicer.</li></ul>
 <div class="pn"><span></span><a class="next" href="#A">Set A · Printer calibration →</a></div></section><section class="page" id="p-D" data-page="D">
 <h1><span class="tag tD">D</span> Which color to test with</h1>
@@ -286,18 +288,21 @@ h2.optr{border-top:1px solid var(--line);padding-top:22px;margin-top:30px}
 <li>Light from the side, almost parallel to the surface.</li>
 <li>Put a label with the test value next to each sample in the photo.</li></ul>
 <div class="pn"><a class="prev" href="#c5">← C5 · Only when needed</a><a class="next" href="#E">Set E · Other printer →</a></div></section><section class="page" id="p-track" data-page="track"><h1>Calibration tracker</h1>
-<p class="lead">What has been calibrated, on which printer and with which filament. The summary is worked out from the steps below it: one row per printer (Set A), per filament on a nozzle (Set B), per color (Set C) and per filament moved to the other printer (Set E). Click a cell to set a step to done, not needed or redo; column headings open the step.</p>
+<p class="lead">What has been calibrated, on which printer, plate and nozzle, and with which filament. The summary is worked out from the steps below it: one row per printer (Set A), per plate on a printer (A5), per nozzle (Sets F and G), per filament on a nozzle (Set B), per color (Set C) and per filament moved to the other printer (Set E). Click a cell to set a step to done, not needed or redo; column headings open the step.</p>
 <div class="callout">Entries are kept in this browser and restored when you open the guide. <b>Export</b> (top right) saves a copy as a file, together with your measurements. Calibrating both printers at once? Use the <b>A1 / X2D</b> switch in the header: each printer keeps its own calculator and builder entries.</div>
 <div id="trackbox" class="trk"></div>
 <h2>How to use it</h2>
-<ul><li><b>Printer calibration</b> (Set A) is recorded once per printer, whatever nozzle size, flow type or X2D side is in use. The A1 starts with A3 and A4 marked not needed. If a value differs per nozzle, e.g. the F1 speed, write both in the key value.</li>
+<ul><li><b>Printer calibration</b> (Set A) is recorded once per printer, whatever nozzle size, flow type or X2D side is in use, except the first-layer gap (A5), which is recorded per plate. The A1 starts with A3 and A4 marked not needed.</li>
+<li><b>Plates:</b> one row per plate type on a printer (Textured PEI, Smooth PEI, Cool Plate …). A5 is recorded per plate, and so are B4B and B4C for each filament. Loading an OrcaSlicer file adds the plate type it is sliced for and makes it the plate in use; the <i>Track</i> box of A5, B4B and B4C has a <b>Plate</b> list with <b>+ New plate</b>. The plate in use is kept per printer. With more than one, the bar above the tables picks the plate the B4B and B4C columns show.</li>
+<li><b>Each status is for one setup:</b> the printer in the header, the nozzle and plate in use, and the filament and color picked. A step recorded on another nozzle or plate doesn't count for this one: its <i>Track</i> box lists it as a starting point. The table of contents marks each step ✓ done, ◐ in progress, ↻ redo or – not needed for that setup.</li>
+<li><b>Spool color:</b> a Set B <i>Track</i> box asks which color the spool was. B3, B4 and B7 done with a spool of one color count for that color's C2, C3 and C3A, and C2, C3 or C3A done for a color count for the filament's B3, B4 and B7 on the same nozzle. Those cells show a dotted ✓; a step recorded on its own row always comes first.</li>
 <li><b>Printers and nozzles add themselves:</b> load an OrcaSlicer file in any tool (settings file, B2 template, B5 or B6 sliced file …) and its printer, nozzle size and flow type appear here; for B2, B5 and B6 its filament is picked too, or filled in ready to add. Or use <b>+ Add nozzle</b>. One flow type (Standard, High Flow, E3D High Flow) is enough: an X2D nozzle adds left and right with the same one.</li>
 <li><b>Filaments</b> are entered once: manufacturer, material and an optional product name. Tick the printer / nozzle combinations the filament can't be used with (the buttons toggle all of them, one printer, or the X2D's left or right side); it's added to all the others, and to nozzles you add later. <b>Nozzles…</b> next to a filament changes that at any time, and × on a row takes the filament off that nozzle.</li>
 <li><b>Colors</b> are added to every nozzle their filament is used with.</li>
 <li><b>▾ and ▸</b> collapse or expand a printer's nozzles and the nozzles of a filament or color; a collapsed filament or color shows how many are calibrated. <b>Collapse all</b> does it for the whole table, and the guide remembers it. New entries and <i>What's calibrated</i> start collapsed.</li>
 <li><b>Results record themselves:</b> the calculators in B2, B4, B7, C3 and C3A and the adaptive PA builder in B3 mark their step done for the filament shown above them once the result is complete. Something you set by hand is never replaced.</li>
 <li><b>Other steps:</b> press <b>✓ Complete</b> or <b>– Skip</b> in the <i>Track</i> box at the end of the step. Nothing has to be typed; the box remembers the printer and filament for the next step.</li>
-<li><b>Part way through a step:</b> press <b>◐ In progress</b> in the <i>Track</i> box. Its <b>Notes so far</b> field is kept as you type (what you've printed or measured, what's left), and the key value is kept with it. Typing notes on a step not started yet marks it in progress too. Steps in progress are listed at the top of this page, and each printer's count shows in the header.</li>
+<li><b>Part way through a step:</b> press <b>◐ In progress</b> in the <i>Track</i> box. Its <b>Notes so far</b> field is kept as you type (what you've printed or measured, what's left), and the key value is kept with it. Typing notes on a step not started yet marks it in progress too. Steps in progress are listed at the top of this page, and each printer's count shows in the header. Only these count as in progress (with a calculator result not complete yet): a filament with some steps done and none in progress shows as partly done.</li>
 <li><b>Both printers at once:</b> the <b>A1 / X2D</b> switch in the header is the printer you're working on. Each printer keeps its own copy of everything typed into the calculators and builders, its loaded OrcaSlicer settings and the rows picked in the <i>Track</i> boxes. Switching puts the other printer's entries back as you left them; the tracker itself is shared. Files loaded into a tool are cleared when you switch: load them again on the printer they belong to. Both copies are kept in this browser and in Export.</li>
 <li><b>Key value</b> (optional): the number you'd write in Records (Q95 / MVS for B2, flow ratio for B4 …). It shows when you hover a cell.</li>
 <li><b>Progress and Next</b> count required steps only; optional steps (italic headings, dashed cells) never block <i>complete</i>. Not needed counts as done.</li>
@@ -1452,12 +1457,13 @@ document.querySelectorAll('.calcbox').forEach(b=>C[b.dataset.calc]&&C[b.dataset.
 // ---------------- calibration tracker (kept in this browser like every other entry; Export / Import too)
 const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:'',v:false},draft:{},open:{},nzd:{},pending:{},
   KINDS:{
-    machine:{title:'Printers',set:'A',add:'Add printer',steps:['a1','a2','a3','a4','a5','a6','a8'],opt:['a8']},
+    machine:{title:'Printers',set:'A',add:'Add printer',steps:['a1','a2','a3','a4','a6','a8'],opt:['a8']},
+    plate:{title:'Plates',set:'A',add:'Add plate',steps:['a5'],opt:[]},   // one per plate type on a printer: the first-layer gap (A5) belongs to the printer and plate
     printer:{title:'Nozzles',set:'F · G',add:'Add nozzle',steps:['g1','g2','f1','f1a','f2'],opt:['g1','g2','f1a']},   // what the filaments are used with; the process (Set F) and an added nozzle (Set G) are per nozzle
     type:{title:'Filament types',set:'B',add:'Add filament',steps:['b0','b1','b2','b3','b4','b4b','b4c','b5','b6','b7','b8','b8a','b9','b10'],opt:['b4c','b8a']},
     color:{title:'Colors',set:'C',add:'Add color',steps:['c1','c2','c3','c3a','c4','c5'],opt:['c5']},
     port:{title:'Same filament on the other printer',set:'E',add:'Add port',steps:['e1','e2','e3','e4'],opt:[]}},
-  HINT:{a1:'firmware, date',a3:'encoder state',a4:'result',a5:'plate, gap result',a6:'skew old → new',a8:'Z shrinkage',f1:'speed / accel',f1a:'VFA ranges, A/B',f2:'parts, result, time',g1:'routines, first layer',g2:'process preset',
+  HINT:{a1:'firmware, date',a3:'encoder state',a4:'result',a5:'gap result',a6:'skew old → new',a8:'Z shrinkage',f1:'speed / accel',f1a:'VFA ranges, A/B',f2:'parts, result, time',g1:'routines, first layer',g2:'process preset',
     b0:'preset name',b1:'°C',b2:'Q95 / MVS',b3:'K, auto or adaptive',b4:'flow ratio',b4b:'bottom surface flow',b4c:'first layer flow and speed, process',b5:'fan, layer time',b6:'retraction mm',b7:'XY %, EF, hole, contour',b8:'top / ironing',b8a:'speeds, bridge flow',b9:'supports, 2nd nozzle',b10:'part, result',
     c1:'preset name',c2:'K',c3:'flow ratio',c3a:'XY shrinkage %',c4:'result',c5:'what changed',e1:'preset name',e2:'temp, bed, flow',e3:'what was redone',e4:'result'},
   ST:{'':['·','not done'],wip:['◐','in progress'],done:['✓','done'],na:['–','not needed'],redo:['↻','redo']},
@@ -1468,8 +1474,14 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
   // steps that only apply to one printer: the step panel offers only those rows
   ONLY:{a3:['X2D','The A1 has no Vision Encoder; A3 is marked not needed there.'],a4:['X2D','The A1 has one nozzle; A4 is marked not needed there.']},
   PRINTERS:['A1','X2D'],
-  ROWNAME:{machine:'Printer',printer:'Nozzle',type:'Filament',color:'Color',port:'Filament on the other printer'},
+  ROWNAME:{machine:'Printer',plate:'Plate',printer:'Nozzle',type:'Filament',color:'Color',port:'Filament on the other printer'},
   AUTO:{b2:1,b3:1,b4:1,b7:1,c3:1,c3a:1},
+  // filament steps recorded per plate as well as per nozzle: kept in st under 'step@plate id'
+  PLATED:{b4b:1,b4c:1},
+  // a filament step done with a spool of one color counts for that color's matching step, and the other way round
+  LINK:{b3:'c2',b4:'c3',b7:'c3a'},LINKR:{c2:'b3',c3:'b4',c3a:'b7'},
+  PLATES:['Textured PEI Plate','Smooth PEI Plate','Cool Plate','Supertack Plate','Textured Cool Plate','Engineering Plate'],
+  PLATE_ALIAS:{'high temp plate':'Smooth PEI Plate','smooth high temp plate':'Smooth PEI Plate'},
   OPTNOTE:{g1:'only for an added nozzle',g2:'only for an added nozzle'},   // in place of 'optional step'   // steps whose calculator or builder records its result here
   get cur(){return this.mem.cur||(this.mem.cur={})},
   today(){const d=new Date(),p=n=>String(n).padStart(2,'0');return`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`},
@@ -1484,12 +1496,45 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
   filLabel(r){const f=(r.mfr||'').trim(),m=(r.mat||'').trim();let p=(r.fil||'').trim();
     if(f&&this.low(p).startsWith(this.low(f)+' '))p=p.slice(f.length).trim();else if(f&&this.low(p)===this.low(f))p='';   // "Overture PETG" by Overture: Overture PETG, not Overture Overture PETG
     return[f,p?(m&&!this.low(p).includes(this.low(m))?m+' '+p:p):m].filter(Boolean).join(' ')||'?'},
-  label(r){if(r.kind==='machine')return r.printer;const n=this.nzLabel(r);
+  label(r){if(r.kind==='machine')return r.printer;if(r.kind==='plate')return`${r.printer} · ${r.name||'Plate'}`;const n=this.nzLabel(r);
     return r.kind==='printer'?n:r.kind==='type'?`${this.filLabel(r)} · ${n}`:r.kind==='color'?`${this.filLabel(r)} · ${r.color||'?'} · ${n}`:`${this.filLabel(r)} → ${n}`},
   title(s){return(typeof TITLES!=='undefined'&&TITLES[s])||s.toUpperCase()},
   filKey(r){return[r.mfr,r.mat,r.fil].map(x=>this.low(x)).join('|')},
   nzKey(r){return[r.printer,r.nozzle,r.side||'',r.flow||'Standard'].join('|')},
   typeRow(r){return this.row(r.tid)},
+  // ---- plates: one row per plate type on each printer; the one in use is remembered per printer
+  plates(p){return this.sortRows(this.of('plate').filter(r=>r.printer===p))},
+  // the plate picked for a printer, else the one its first-layer gap (A5) was set on, else the first that isn't a pattern plate
+  curPlate(p){const P=this.cur.plates||{},r=this.row(P[p]);if(r&&r.kind==='plate'&&r.printer===p)return r;const L=this.plates(p),pat=x=>/pattern/i.test(x.name);
+    return L.find(x=>x.st.a5&&!pat(x))||L.find(x=>!pat(x))||L[0]||null},
+  setPlate(r){if(!r||r.kind!=='plate')return;(this.cur.plates||(this.cur.plates={}))[r.printer]=r.id;this.cur.plate=r.id},
+  plateName(n){const t=String(n||'').replace(/\s+/g,' ').trim(),a=this.PLATE_ALIAS[this.low(t)];return a||this.PLATES.find(x=>this.low(x)===this.low(t))||t},
+  plateRow(printer,name){this.machine(printer);const nm=this.plateName(name)||'Plate';let r=this.of('plate').find(x=>x.printer===printer&&this.low(x.name)===this.low(nm));if(r)return r;
+    r={id:this.id(),kind:'plate',printer,name:nm,note:'',st:{}};this.mem.rows.push(r);return r},
+  // a plate named in an older record's text
+  guessPlate(t){const v=String(t||'');return/textured\s*pei/i.test(v)?'Textured PEI Plate':/smooth|high\s*temp/i.test(v)?'Smooth PEI Plate':/supertack/i.test(v)?'Supertack Plate':/textured\s*cool/i.test(v)?'Textured Cool Plate':
+    /engineering/i.test(v)?'Engineering Plate':/cool|glacier/i.test(v)?'Cool Plate':/pattern/i.test(v)?'Pattern plate':''},
+  // ---- where a step's record is kept, and its status counting a matching record of the filament or color
+  sk(r,step,pl){if(!this.PLATED[step]||r.kind==='plate')return step;const p=pl||this.curPlate(r.printer);return p?step+'@'+p.id:null},
+  base(k){return String(k).split('@')[0]},
+  get(r,step,pl){const k=this.sk(r,step,pl);return k?r.st[k]:undefined},
+  eff(r,step,pl){const x=this.get(r,step,pl);if(x&&x.s)return x;
+    if(r.kind==='color'&&this.LINKR[step]){const b=this.LINKR[step],t=this.row(r.tid),y=t&&t.st[b];if(y&&y.s==='done'&&y.c===r.cid)return{...y,drv:b,col:r.color}}
+    if(r.kind==='type'&&this.LINK[step]){const c=this.LINK[step];for(const z of this.sortRows(this.of('color').filter(z=>z.tid===r.id))){const y=z.st[c];if(y&&y.s==='done')return{...y,drv:c,col:z.color}}}
+    return x},
+  state(r,step,pl){const x=this.eff(r,step,pl);return(x&&x.s)||''},
+  isWip(r,step){const x=this.get(r,step);return!!x&&(x.s==='wip'||(x.auto&&!x.s))},
+  // the spool color picked for the filament being calibrated, if it is one of this filament's colors
+  curColorCid(r){if(!r||r.kind!=='type')return'';const c=this.row(this.cur.color);return c&&c.kind==='color'&&this.group(r.gid).some(t=>t.id===c.tid)?c.cid:''},
+  colorsOf(gid){const T=new Set(this.group(gid).map(t=>t.id)),m=new Map();this.sortRows(this.of('color').filter(c=>T.has(c.tid))).forEach(c=>{if(!m.has(c.cid))m.set(c.cid,c.color)});return[...m]},
+  where(o){return o.kind==='plate'?`${o.printer} · ${o.name}`:o.kind==='machine'?o.printer:this.nzLabel(o)},
+  // the same step recorded for this filament, color or nozzle on another setup
+  elsewhere(r,step){const out=[],add=(x,lab)=>{if(x&&(x.s==='done'||x.s==='wip'))out.push({x,lab})},cp=this.PLATED[step]?this.curPlate(r.printer):null;
+    const sib=r.kind==='type'?this.group(r.gid):r.kind==='color'?this.of('color').filter(c=>c.cid===r.cid):r.kind==='printer'?this.of('printer').filter(n=>n.printer===r.printer):r.kind==='plate'?this.plates(r.printer):[];
+    for(const o of this.sortRows(sib)){
+      if(this.PLATED[step]&&r.kind!=='plate'){for(const pl of this.plates(o.printer)){if(o===r&&cp&&pl.id===cp.id)continue;add(o.st[step+'@'+pl.id],this.where(o)+' · '+pl.name)}}
+      else if(o!==r)add(this.eff(o,step),this.where(o))}
+    return out},
   // a filament is one entry (gid) with a row on every nozzle it's used with; off lists the nozzles it isn't
   group(gid){return this.of('type').filter(r=>r.gid===gid)},
   groups(){const m=new Map();this.sortRows(this.of('type')).forEach(r=>{if(!m.has(r.gid))m.set(r.gid,r)});return[...m.values()]},
@@ -1531,6 +1576,7 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
     return this.nearest(out)},
   add(kind,d){let r;const known=d.gid&&d.gid!=='+'&&this.group(d.gid)[0];
     if(kind==='machine')r=this.machine(d.printer);
+    else if(kind==='plate'){r=this.plateRow(d.printer,d.name);this.setPlate(r);this.plNew={}}
     else if(kind==='printer')r=this.addNozzle(d);
     else if(kind==='type')r=this.addType(d);
     else if(kind==='color'){r=this.addColor((known||this.addType(d)).gid,d.color);this.cur.type=r.tid}
@@ -1539,6 +1585,7 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
     this.sync();this.cur[kind]=r.id;if(kind==='type'||kind==='color')this.useNozzle(r.nid);else if(kind==='printer')this.useNozzle(r.id);const fk=this.foldKey(r);if(fk)this.shut[fk]=1;return r},
   missing(kind,d){const known=d.gid&&d.gid!=='+'&&this.group(d.gid).length,nz=this.of('printer');
     const fil=()=>!(d.mfr||'').trim()?'mfr':!(d.mat||'').trim()?'mat':'',all=()=>nz.length&&nz.every(n=>(d.off||[]).includes(n.id))?'off':'';
+    if(kind==='plate')return(d.name||'').trim()?'':'name';
     if(kind==='type')return fil()||all();
     if(kind==='color')return(known?'':fil()||all())||(!(d.color||'').trim()?'color':'');
     if(kind==='port')return known?'':fil();return''},
@@ -1556,13 +1603,13 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
   migrate(){const R=this.mem.rows;
     // product names read from a preset kept in a folder (_local/spoolio/…) before the folder was dropped
     R.forEach(r=>{if(typeof r.fil==='string'&&/^_[^/]*\//.test(r.fil))r.fil=r.fil.replace(/^(?:[^/]*\/)+/,'').trim()});
-    R.forEach(r=>{r.st=r.st||{};if(r.kind==='machine')return;if(!r.flow&&r.printer)r.flow='Standard';if(r.kind!=='printer'&&r.mfr===undefined&&r.mat===undefined)Object.assign(r,this.splitName(r.fil))});
+    R.forEach(r=>{r.st=r.st||{};if(r.kind==='machine'||r.kind==='plate')return;if(!r.flow&&r.printer)r.flow='Standard';if(r.kind!=='printer'&&r.mfr===undefined&&r.mat===undefined)Object.assign(r,this.splitName(r.fil))});
     // X2D: left and right share one flow type. Where a single pair differs, the one that isn't the default wins.
     const X=this.of('printer').filter(r=>r.printer==='X2D');X.forEach(r=>{if(!r.side)r.side='L'});
     [...new Set(X.map(r=>r.nozzle))].forEach(n=>{const L=X.filter(r=>r.nozzle===n&&r.side==='L'),Rt=X.filter(r=>r.nozzle===n&&r.side==='R');
       if(L.length===1&&Rt.length===1&&L[0].flow!==Rt[0].flow)L[0].flow=Rt[0].flow=L[0].flow!=='Standard'?L[0].flow:Rt[0].flow});
     X.forEach(r=>{if(!this.sides(r).length)this.nozzleRow('X2D',r.nozzle,r.side==='L'?'R':'L',r.flow)});
-    R.filter(r=>r.kind!=='printer'&&r.kind!=='machine'&&!this.row(r.nid)&&r.printer).forEach(r=>{
+    R.filter(r=>r.kind!=='printer'&&r.kind!=='machine'&&r.kind!=='plate'&&!this.row(r.nid)&&r.printer).forEach(r=>{
       const P=this.of('printer'),n=P.find(x=>this.nzKey(x)===this.nzKey(r));if(n){r.nid=n.id;return}
       const a=this.nozzleRow(r.printer,r.nozzle,r.printer==='X2D'?(r.side||'L'):'',r.flow);if(r.printer==='X2D')this.nozzleRow('X2D',r.nozzle,a.side==='L'?'R':'L',r.flow);r.nid=a.id});
     // A7 and A7A are now F1 and F1A, per nozzle: a nozzle's own records move across, a printer's go to its main nozzle (0.4 Standard, left)
@@ -1573,7 +1620,13 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
       Object.entries(MV).forEach(([a,f])=>{if(!m.st[a])return;if(!main.st[f])main.st[f]={...m.st[a],n:[m.st[a].n,`Moved from ${a.toUpperCase()} on the ${m.printer}`].filter(Boolean).join(' · ')};delete m.st[a]})});
     // Set A used to be recorded per nozzle: bring those records together on the printer
     [...new Set(this.of('printer').map(n=>n.printer))].forEach(p=>{const m=this.machine(p),N=this.sortRows(this.of('printer').filter(n=>n.printer===p));
-      this.KINDS.machine.steps.forEach(s=>this.merge(m,s,N));N.forEach(n=>this.KINDS.machine.steps.forEach(s=>delete n.st[s]))});
+      [...this.KINDS.machine.steps,'a5'].forEach(s=>this.merge(m,s,N));N.forEach(n=>[...this.KINDS.machine.steps,'a5'].forEach(s=>delete n.st[s]))});
+    // A5 was one record per printer: it moves to a plate, named from its text where it gives one
+    this.of('machine').forEach(m=>{const x=m.st.a5;if(!x)return;const pl=this.plateRow(m.printer,this.guessPlate(x.v)||'Plate');if(!pl.st.a5)pl.st.a5=x;delete m.st.a5});
+    // B4B and B4C were one record per filament and nozzle: they move to the plate in use (B4C to a pattern plate)
+    this.of('type').forEach(r=>Object.keys(this.PLATED).forEach(b=>{const x=r.st[b];if(!x)return;
+      const pl=b==='b4c'?(this.plates(r.printer).find(p=>/pattern/i.test(p.name))||this.plateRow(r.printer,'Pattern plate')):(this.curPlate(r.printer)||this.plateRow(r.printer,'Plate'));
+      const k=b+'@'+pl.id;if(!r.st[k])r.st[k]=x;delete r.st[b]}));
     if(!this.row(this.cur.machine)&&this.row(this.cur.printer))this.useNozzle(this.cur.printer);
     // one entry per filament; nozzles an older entry wasn't listed on stay unticked
     const by=new Map();this.of('type').forEach(r=>{const k=this.filKey(r);if(r.gid)by.set(k,by.get(k)||r.gid)});
@@ -1589,36 +1642,39 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
     all.forEach(n=>{const x=n.st[step],v=(x.v||'').trim();if(v&&(x.s!=='na'||best.s==='na'))vs.set(v,[...(vs.get(v)||[]),n===m?'':`${n.nozzle} ${n.flow||'Standard'}${n.side?n.side==='R'?' right':' left':''}`])});
     m.st[step]={s:best.s||'',d:best.d||'',v:vs.size>1?[...vs].map(([v,l])=>{const t=l.filter(Boolean).join(', ');return t?`${t}: ${v}`:v}).join('; '):[...vs.keys()][0]||''}},
   // ---- status
-  progress(r){const K=this.KINDS[r.kind],req=K.steps.filter(s=>!K.opt.includes(s));
-    const ok=s=>{const x=r.st[s];return x&&(x.s==='done'||x.s==='na')};
-    const redo=K.steps.filter(s=>r.st[s]&&r.st[s].s==='redo');
-    return{done:req.filter(ok).length,n:req.length,redo,next:req.find(s=>!ok(s)),started:K.steps.some(s=>r.st[s]&&(r.st[s].s==='done'||r.st[s].s==='redo'||r.st[s].s==='wip'||r.st[s].auto))}},
-  badge(r){const p=this.progress(r);
-    return p.redo.length?`<span class="tk-bd redo" title="Redo ${p.redo.map(s=>s.toUpperCase()).join(', ')}">↻ redo ${p.redo.map(s=>s.toUpperCase()).join(', ')}</span>`:
-      p.done===p.n?'<span class="tk-bd ok">✓ calibrated</span>':p.started?`<span class="tk-bd part">${p.done}/${p.n} steps</span>`:'<span class="tk-bd">not started</span>'},
+  // in progress means a step marked ◐ (or a calculator result not complete yet), not just some steps done
+  progress(r){const K=this.KINDS[r.kind],req=K.steps.filter(s=>!K.opt.includes(s)),st=s=>this.state(r,s);
+    const ok=s=>st(s)==='done'||st(s)==='na',redo=K.steps.filter(s=>st(s)==='redo'),wip=K.steps.filter(s=>this.isWip(r,s));
+    return{done:req.filter(ok).length,n:req.length,redo,wip,next:req.find(s=>!ok(s))}},
+  bucket(p){return p.redo.length?'redo':p.done===p.n?'done':p.wip.length?'wip':p.done?'part':'none'},
+  badge(r){const p=this.progress(r),b=this.bucket(p);
+    return b==='redo'?`<span class="tk-bd redo" title="Redo ${p.redo.map(s=>s.toUpperCase()).join(', ')}">↻ redo ${p.redo.map(s=>s.toUpperCase()).join(', ')}</span>`:
+      b==='done'?'<span class="tk-bd ok">✓ calibrated</span>':b==='wip'?`<span class="tk-bd part" title="In progress: ${p.wip.map(s=>s.toUpperCase()).join(', ')}">◐ ${p.wip.map(s=>s.toUpperCase()).join(', ')} · ${p.done}/${p.n}</span>`:
+      b==='part'?`<span class="tk-bd">${p.done}/${p.n} steps</span>`:'<span class="tk-bd">not started</span>'},
   // ---- collapsed groups: one printer's nozzles, one filament's or color's nozzles
   foldKey(r){return!r?null:r.kind==='printer'?'p:'+r.printer:r.kind==='type'?'g:'+r.gid:r.kind==='color'?'c:'+r.cid:null},
   get shut(){return this.cur.shut||(this.cur.shut={})},
   fold(keys,on){keys.forEach(k=>{if(on)this.shut[k]=1;else delete this.shut[k]});LOCAL.soon();this.render()},
-  summary(rs){const c={done:0,redo:0,part:0,none:0};rs.forEach(r=>{const p=this.progress(r);c[p.redo.length?'redo':p.done===p.n?'done':p.started?'part':'none']++});
-    return[['done','ok','calibrated'],['redo','redo','to redo'],['part','part','in progress'],['none','','not started']].filter(([k])=>c[k]).map(([k,cl,t])=>`<span class="tk-bd ${cl}">${c[k]} ${t}</span>`).join(' ')},
+  summary(rs){const c={done:0,redo:0,wip:0,part:0,none:0};rs.forEach(r=>{c[this.bucket(this.progress(r))]++});
+    return[['done','ok','calibrated'],['redo','redo','to redo'],['wip','part','in progress'],['part','','partly done'],['none','','not started']].filter(([k])=>c[k]).map(([k,cl,t])=>`<span class="tk-bd ${cl}">${c[k]} ${t}</span>`).join(' ')},
   foldBtn(key,what){const x=!!this.shut[key];return`<button type="button" class="tk-fold" data-fold="${key}" aria-expanded="${!x}" title="${x?'Show':'Hide'} ${what}">${x?'▸':'▾'}</button>`},
-  record(r,step,x){if(x)r.st[step]={...x};else delete r.st[step]},
+  record(r,step,x,pl){const k=this.sk(r,step,pl);if(!k)return;if(x)r.st[k]={...x};else delete r.st[k]},
   // ---- automatic records: a calculator on a step page reports its result
   explicit(step){const c=this.cur[this.kindOf(step)],rs=this.stepRows(step);return rs.find(r=>r.id===c)||(rs.length===1&&c!=='+new'?rs[0]:null)},
   auto(step,res){if(!LOCAL.ready||!res||!res.v)return;const kind=this.kindOf(step);let r=this.explicit(step);
     if(!r&&kind==='type'&&this.draft.type&&this.draft.type.from&&!this.missing('type',this.draft.type)){r=this.add('type',this.draft.type);delete this.draft.type}
     if(!r){this.pending[step]=res;this.renderPanels();return}
     this.autoApply(r,step,res)},
-  autoApply(r,step,res){delete this.pending[step];const x=r.st[step]||{};this.cur[r.kind]=r.id;
+  autoApply(r,step,res){delete this.pending[step];const x=this.get(r,step)||{};this.cur[r.kind]=r.id;
     // never replace what was set by hand, nor a finished record by a half-entered one
     if(x.s==='na'||(x.s==='done'&&!x.auto)||(x.s==='done'&&!res.done)){this.renderPanels();return}
-    const n={s:res.done?'done':(x.s||''),d:res.done?this.today():(x.d||''),v:res.v,auto:1,...(x.n?{n:x.n}:{})};
+    const c=x.c||this.curColorCid(r),n={s:res.done?'done':(x.s||''),d:res.done?this.today():(x.d||''),v:res.v,auto:1,...(x.n?{n:x.n}:{}),...(c?{c}:{})};
     if(x.s===n.s&&x.v===n.v&&x.d===n.d)return;
     this.record(r,step,n);this.touch()},
   // ---- printer, nozzle, flow type and filament read from an OrcaSlicer file loaded in the guide
   detect(i){if(!i||!i.printer)return;const n0=this.mem.rows.length;
     const nz=this.addNozzle({printer:i.printer,nozzle:i.nozzle,side:i.side,flow:i.flows[i.side==='R'?1:0]});this.useNozzle(nz.id);this.sync();
+    if(i.plate)this.setPlate(this.plateRow(i.printer,i.plate));
     if(i.mfr||i.mat){const d={nid:nz.id,mfr:i.mfr||'',mat:i.mat||'',fil:i.fil||'',off:[],from:i.file},a=this.low(d.fil),same=this.groups().filter(x=>this.low(x.mfr)===this.low(d.mfr)&&this.low(x.mat)===this.low(d.mat));
       // exact product first, else the only one whose name overlaps ("PLA Pro" and "PolyLite PLA Pro")
       const near=same.filter(x=>{const b=this.low(x.fil);return!a||!b||a.includes(b)||b.includes(a)}),g=same.find(x=>this.low(x.fil)===a)||(near.length===1?near[0]:null),t=g&&this.group(g.gid).find(x=>x.nid===nz.id);
@@ -1629,7 +1685,7 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
     if(this.mem.rows.length!==n0)this.touch();else{LOCAL.soon();this.render()}},
   // ---- add form, shared by the tracker page and the step panels
   draftOf(key){const only=this.ONLY[key.split(':')[1]];
-    return this.draft[key]||(this.draft[key]={printer:only?only[0]:(this.filt.p||'X2D'),nozzle:'0.4',flow:'Standard',mfr:'',mat:'',fil:'',color:'',off:[]})},
+    return this.draft[key]||(this.draft[key]={printer:only?only[0]:(this.filt.p||(window.Bench?Bench.cur:'X2D')),nozzle:'0.4',flow:'Standard',mfr:'',mat:'',fil:'',color:'',name:'',off:[]})},
   opts(a,v){return a.map(o=>{const[k,t]=Array.isArray(o)?o:[o,o];return`<option value="${esc(k)}"${String(k)===String(v??'')?' selected':''}>${esc(t)}</option>`}).join('')},
   flowOpts(v){return this.opts(v&&!this.FLOWS.includes(v)?[...this.FLOWS,v]:this.FLOWS,v||'Standard')},
   formHTML(kind,key){const d=this.draftOf(key),only=this.ONLY[key.split(':')[1]],nzs=this.sortRows(this.of('printer')),types=this.groups();
@@ -1646,6 +1702,7 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
       return sel('gid',lab,this.opts([...types.map(t=>[t.gid,this.filLabel(t)]),['+','Other filament…']],d.gid))};
     let h='';
     if(kind==='machine'){const u=this.unlisted(key.split(':')[1]);if(!u.includes(d.printer))d.printer=u[0];h=sel('printer','Printer',this.opts(u,d.printer))}
+    else if(kind==='plate')h=(key.includes(':')?`<span class="tf-note">${esc(d.printer)}</span>`:sel('printer','Printer',this.opts(this.PRINTERS,d.printer)))+inp('name','Plate','e.g. Textured PEI Plate','tk-plates');   // in a Track box: the printer of the row shown
     else if(kind==='printer')h=nzNew();
     else if(kind==='type')h=filIn()+offs();
     else if(kind==='color'){h=tPick('Filament')+(newT()?filIn():'')+inp('color','Color','e.g. Grey')+(newT()?offs():'')}
@@ -1672,19 +1729,20 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
     else{this.open['nz:'+gid]=false;this.render()}},
   lists(){const u=(a,f)=>[...new Set([...a,...this.mem.rows.map(r=>(r[f]||'').trim()).filter(Boolean)])].sort((x,y)=>x.localeCompare(y));
     let el=document.getElementById('tk-lists');if(!el){el=document.createElement('div');el.id='tk-lists';el.hidden=true;document.body.appendChild(el)}
-    el.innerHTML=[['tk-mfrs',u(this.MFRS,'mfr')],['tk-mats',u(this.MATS,'mat')],['tk-fils',u([],'fil')]].map(([id,a])=>`<datalist id="${id}">${a.map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`).join('')},
-  sortRows(rs){const key=a=>{if(a.kind==='machine')return a.printer;const n=[a.printer,a.nozzle,a.flow||'',a.side||''];return(a.kind==='printer'?n:[this.low(this.filLabel(a)),a.gid||'',this.low(a.color),a.cid||'',...n]).join('|')};return rs.slice().sort((a,b)=>key(a).localeCompare(key(b)))},
+    el.innerHTML=[['tk-mfrs',u(this.MFRS,'mfr')],['tk-mats',u(this.MATS,'mat')],['tk-fils',u([],'fil')],['tk-plates',u(this.PLATES,'name')]].map(([id,a])=>`<datalist id="${id}">${a.map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`).join('')},
+  sortRows(rs){const key=a=>{if(a.kind==='machine')return a.printer;if(a.kind==='plate')return a.printer+'|'+this.low(a.name);const n=[a.printer,a.nozzle,a.flow||'',a.side||''];return(a.kind==='printer'?n:[this.low(this.filLabel(a)),a.gid||'',this.low(a.color),a.cid||'',...n]).join('|')};return rs.slice().sort((a,b)=>key(a).localeCompare(key(b)))},
   // ---- what's calibrated: printers, and the filaments on each of their nozzles, worked out from the rows
   overview(P){const ms=this.sortRows(this.of('machine')).filter(r=>!P||r.printer===P),ts0=this.of('type').filter(r=>!P||r.printer===P);
     if(!ms.length)return'<p class="tnote">Nothing tracked yet. Load an OrcaSlicer file in any tool (its printer, nozzle and flow type are added here by themselves), or use <b>+ Add printer</b> or <b>+ Add nozzle</b> below.</p>';
-    if(!this.cur.ov)return`<p class="tk-ovs"><span>Printers</span> ${this.summary(ms)}${ts0.length?` <span>Filaments on their nozzles</span> ${this.summary(ts0)}`:''}</p>`;
+    const pls=this.of('plate').filter(r=>!P||r.printer===P);
+    if(!this.cur.ov)return`<p class="tk-ovs"><span>Printers</span> ${this.summary(ms)}${pls.length?` <span>Plates</span> ${this.summary(pls)}`:''}${ts0.length?` <span>Filaments on their nozzles</span> ${this.summary(ts0)}`:''}</p>`;
     const line=(r,name,extra='')=>`<div>${esc(name)} ${this.badge(r)}${extra}</div>`;
     const fils=n=>{const ts=this.sortRows(this.of('type').filter(t=>t.nid===n.id)),ps=this.sortRows(this.of('port').filter(t=>t.nid===n.id));
       return ts.map(t=>{const cs=this.of('color').filter(c=>c.tid===t.id);
         return line(t,this.filLabel(t),cs.length?`<span class="tk-cs">${cs.map(c=>`${esc(c.color||'?')} ${this.progress(c).done===this.progress(c).n?'✓':this.progress(c).done+'/'+this.progress(c).n}`).join(' · ')}</span>`:'')}).join('')+
         ps.map(t=>line(t,this.filLabel(t)+' (moved here, E)')).join('')||'<span class="tnote">no filament yet</span>'};
-    return`<div class="tk-scroll"><table class="tk-ov"><tr><th>Printer calibration (A)</th><th>Nozzle, process (F)</th><th>Filaments (B) and colors (C)</th></tr>`+ms.map(m=>{
-      const N=this.sortRows(this.of('printer').filter(n=>n.printer===m.printer)),head=`<td rowspan="${N.length||1}"><b>${m.printer}</b> ${this.badge(m)}</td>`;
+    return`<div class="tk-scroll"><table class="tk-ov"><tr><th>Printer calibration (A) and plates (A5)</th><th>Nozzle, process (F)</th><th>Filaments (B) and colors (C)</th></tr>`+ms.map(m=>{
+      const N=this.sortRows(this.of('printer').filter(n=>n.printer===m.printer)),PL=this.plates(m.printer),cp=this.curPlate(m.printer),head=`<td rowspan="${N.length||1}"><b>${m.printer}</b> ${this.badge(m)}${PL.length?`<span class="tk-cs">${PL.map(p=>`${esc(p.name)}${p===cp&&PL.length>1?' (in use)':''}${this.state(p,'a5')?' '+this.ST[this.state(p,'a5')][0]:''}`).join(' · ')}</span>`:''}</td>`;
       return N.length?N.map((n,i)=>`<tr>${i?'':head}<td>${esc(this.nzLabel(n))} ${this.badge(n)}</td><td>${fils(n)}</td></tr>`).join(''):`<tr>${head}<td colspan="2"><span class="tnote">no nozzle yet</span></td></tr>`}).join('')+'</table></div>'},
   keepFocus(fn){const a=document.activeElement,fm=a&&a.closest&&a.closest('.tk-form'),ts=a&&a.closest&&a.closest('.tk-step[data-step]');
     const q=fm&&a.dataset.tf?`.tk-form[data-key="${fm.dataset.key}"] [data-tf="${a.dataset.tf}"]`:ts&&a.dataset.ts?`.tk-step[data-step="${ts.dataset.step}"] [data-ts="${a.dataset.ts}"]`:null;
@@ -1694,21 +1752,22 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
     this.lists();if(!np)this.renderPanels();if(window.Bench)Bench.render();
     const box=this.box;if(!box)return;
     const P=this.filt.p,Q=this.low(this.filt.q),rows=this.mem.rows;
-    const vis=r=>(!P||r.printer===P)&&(!Q||[r.mfr,r.mat,r.fil,r.color,r.note,r.flow].join(' ').toLowerCase().includes(Q));
+    const vis=r=>(!P||r.printer===P)&&(!Q||[r.mfr,r.mat,r.fil,r.color,r.note,r.flow,r.name].join(' ').toLowerCase().includes(Q));
     const redoAll=rows.filter(r=>this.progress(r).redo.length).length,nzs=this.sortRows(this.of('printer')),types=this.groups();
     const nzSel=r=>`<select data-f="nid">${this.opts(nzs.map(n=>[n.id,this.nzLabel(n)]),r.nid)}</select>`;
     const gSel=r=>`<select data-f="gid">${this.group(r.gid).length?'':`<option value="" selected>${esc(this.filLabel(r))}</option>`}${this.opts(types.map(t=>[t.gid,this.filLabel(t)]),r.gid)}</select>`;
     const txt=(r,f,c,ph,list)=>`<input data-f="${f}" value="${esc(r[f]||'')}" class="${c}" placeholder="${ph}"${list?` list="${list}"`:''} autocomplete="off">`;
-    const HEAD={machine:'<th>Printer</th>',printer:'<th>Printer</th><th>Nozzle</th><th>Flow type</th>',type:'<th>Manufacturer</th><th>Material</th><th>Product</th><th>Nozzle</th>',color:'<th>Filament</th><th>Color</th><th>Nozzle</th><th>Set B</th>',port:'<th>Filament</th><th>To nozzle</th>'};
+    const HEAD={machine:'<th>Printer</th>',plate:'<th>Printer</th><th>Plate</th>',printer:'<th>Printer</th><th>Nozzle</th><th>Flow type</th>',type:'<th>Manufacturer</th><th>Material</th><th>Product</th><th>Nozzle</th>',color:'<th>Filament</th><th>Color</th><th>Nozzle</th><th>Set B</th>',port:'<th>Filament</th><th>To nozzle</th>'};
     // n = rows of the same filament or color shown together: its name is entered once
-    const CELLS={machine:r=>`<td><b>${r.printer}</b></td>`,printer:r=>`<td>${r.printer}${r.printer==='X2D'?(r.side==='R'?' right':' left'):''}</td><td>${r.nozzle} mm</td><td>${r.side==='R'?`<span title="Same as the left side">${esc(r.flow)}</span>`:`<select data-f="flow">${this.flowOpts(r.flow)}</select>`}</td>`,
+    const CELLS={machine:r=>`<td><b>${r.printer}</b></td>`,plate:r=>`<td>${r.printer}</td><td>${txt(r,'name','w-col','plate','tk-plates')}</td>`,printer:r=>`<td>${r.printer}${r.printer==='X2D'?(r.side==='R'?' right':' left'):''}</td><td>${r.nozzle} mm</td><td>${r.side==='R'?`<span title="Same as the left side">${esc(r.flow)}</span>`:`<select data-f="flow">${this.flowOpts(r.flow)}</select>`}</td>`,
       type:(r,n,only)=>(n?`<td rowspan="${n}" class="tk-fc">${this.foldBtn('g:'+r.gid,'nozzles')}${txt(r,'mfr','w-mfr','manufacturer','tk-mfrs')}</td><td rowspan="${n}">${txt(r,'mat','w-mat','material','tk-mats')}</td><td rowspan="${n}">${txt(r,'fil','w-fil','optional','tk-fils')}<br><button type="button" class="tk-nz" data-nz="${r.gid}">${this.open['nz:'+r.gid]?'Close nozzles':'Nozzles…'}</button></td>`:'')+(only?'':`<td>${esc(this.nzLabel(r))}</td>`),
       color:(r,n,only)=>{const t=this.typeRow(r),tp=t&&this.progress(t);return(n?`<td rowspan="${n}">${this.foldBtn('c:'+r.cid,'nozzles')} ${esc(this.filLabel(r))}</td><td rowspan="${n}">${txt(r,'color','w-col','color')}</td>`:'')+(only?'':`<td>${esc(this.nzLabel(r))}</td><td class="tk-b">${t?(tp.done===tp.n?'<span class="ok">done</span>':`${tp.done}/${tp.n}`):'<span class="bad" title="This filament has no Set B row">none</span>'}</td>`)},
-      port:r=>`<td>${gSel(r)}</td><td>${nzSel(r)}</td>`},DEL={machine:'Delete printer',printer:'Delete nozzle',type:'Not used with this nozzle',color:'Remove from this nozzle',port:'Delete row'};
+      port:r=>`<td>${gSel(r)}</td><td>${nzSel(r)}</td>`},DEL={machine:'Delete printer',plate:'Delete plate',printer:'Delete nozzle',type:'Not used with this nozzle',color:'Remove from this nozzle',port:'Delete row'};
     let h=(window.Bench?Bench.listHTML():'')+`<h2>${this.of('machine').length?`<button type="button" class="tk-fold" data-ov="1" aria-expanded="${!!this.cur.ov}" title="${this.cur.ov?'Hide':'Show'} the details">${this.cur.ov?'▾':'▸'}</button>`:''}What's calibrated</h2><div class="tk-ovw">${this.overview(P)}</div>`;
     h+=`<div class="tk-bar"><label>Printer <select data-filt="p">${this.opts([['','All'],'A1','X2D'],P)}</select></label>
-      <label>Find <input data-filt="q" value="${esc(this.filt.q)}" placeholder="filament, color, note"></label><label><input type="checkbox" data-filt="v"${this.filt.v?' checked':''}> Show values</label>
-      <span class="tk-key">${Object.entries(this.ST).map(([k,[g,t]])=>`<span class="tk s-${k||'none'}">${g}</span> ${t}`).join(' &nbsp; ')} · <i>italic</i> = optional step</span></div>`;
+      ${this.PRINTERS.filter(p=>(!P||p===P)&&this.plates(p).length>1).map(p=>`<label>${p} plate <select data-filt="pl" data-pp="${p}" title="B4B and B4C below are shown for this plate">${this.opts(this.plates(p).map(x=>[x.id,x.name]),(this.curPlate(p)||{}).id)}</select></label>`).join('')}
+      <label>Find <input data-filt="q" value="${esc(this.filt.q)}" placeholder="filament, color, plate, note"></label><label><input type="checkbox" data-filt="v"${this.filt.v?' checked':''}> Show values</label>
+      <span class="tk-key">${Object.entries(this.ST).map(([k,[g,t]])=>`<span class="tk s-${k||'none'}">${g}</span> ${t}`).join(' &nbsp; ')} · <span class="tk s-done drv">✓</span> done through the filament or color · <i>italic</i> = optional step</span></div>`;
     if(this.dirty&&!LOCAL.ok)h+=`<div class="warn tk-dirty">Not saved: this browser blocks local storage. Use <b>Export</b> (top right) to keep your changes.</div>`;
     if(redoAll)h+=`<div class="tk-redo">${redoAll} row${redoAll>1?'s':''} with steps to redo (↻).</div>`;
     for(const [kind,K] of Object.entries(this.KINDS)){
@@ -1717,8 +1776,8 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
       if(this.open[kind]&&(kind!=='machine'||this.unlisted().length))h+=this.formHTML(kind,kind);
       if(!rs.length){h+=`<p class="tnote">${this.of(kind).length?'No rows match the filter.':'None yet.'}</p>`;continue}
       h+=`<div class="tk-scroll"><table class="tk-t"><tr>${HEAD[kind]}`+
-        K.steps.map(s=>`<th class="${K.opt.includes(s)?'opt':''}"><a href="#${s}" title="${esc(this.title(s))}">${s.toUpperCase()}</a></th>`).join('')+(K.steps.length?'<th>Progress</th><th>Next</th>':'')+`<th>Notes</th><th></th></tr>`;
-      const gk=r=>this.foldKey(r),cols={machine:1,printer:3,type:4,color:4,port:2}[kind]+(K.steps.length?K.steps.length+4:2);
+        K.steps.map(s=>`<th class="${K.opt.includes(s)?'opt':''}"><a href="#${s}" title="${esc(this.title(s))}${this.PLATED[s]?' · on the plate in use':''}">${s.toUpperCase()}</a></th>`).join('')+(K.steps.length?'<th>Progress</th><th>Next</th>':'')+`<th>Notes</th><th></th></tr>`;
+      const gk=r=>this.foldKey(r),cols={machine:1,plate:2,printer:3,type:4,color:4,port:2}[kind]+(K.steps.length?K.steps.length+4:2);
       for(const [i,r] of rs.entries()){
         const pr=this.progress(r),g=gk(r),first=!g||!i||gk(rs[i-1])!==g,last=!g||i===rs.length-1||gk(rs[i+1])!==g;
         const G=g&&first?rs.filter(x=>gk(x)===g):[],shut=g&&this.shut[g],nzEdit=()=>kind==='type'&&this.open['nz:'+r.gid]?`<tr class="tk-nzr"><td colspan="${cols}">${this.offHTML(this.nzd[r.gid]||r.off||[],r.gid)}<button type="button" class="tk-nzok" data-nzok="${r.gid}">Apply</button><button type="button" class="tk-delf" data-delf="${r.gid}">Delete this filament</button></td></tr>`:'';
@@ -1726,10 +1785,10 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
         if(kind==='printer'&&first)h+=`<tr class="tk-gh"><td colspan="${cols}">${this.foldBtn(g,r.printer+' nozzles')} <b>${r.printer}</b> <span class="tk-n">${count}</span> ${shut?`<span class="tk-n">${esc([...new Set(G.map(x=>`${x.nozzle} ${x.flow}`))].join(', '))}</span>`:''}</td></tr>`;
         if(shut){if(first&&kind!=='printer')h+=`<tr data-r="${r.id}" class="gf">${CELLS[kind](r,1,true)}<td colspan="${cols-(kind==='type'?3:2)}"><span class="tk-n">${count}</span> ${this.summary(G)}</td></tr>`+nzEdit();continue}
         h+=`<tr data-r="${r.id}"${g&&first&&kind!=='printer'?' class="gf"':''}>`+CELLS[kind](r,G.length)+
-          K.steps.map(s=>{const x=r.st[s]||{s:''},g=this.ST[x.s||''];
-            const tip=`${s.toUpperCase()} · ${this.title(s).replace(/^[A-Z0-9]+ · /,'')}: ${g[1]}${x.d?' · '+x.d:''}${x.v?' · '+x.v:''}${x.auto?' · from the calculator':''}${x.n?'\nNotes: '+x.n:''}`;
-            return`<td class="c"><button type="button" class="tk s-${x.s||'none'}${K.opt.includes(s)?' o':''}" data-step="${s}" title="${esc(tip)}">${g[0]}</button>${this.filt.v&&(x.v||x.d)?`<div class="tk-v">${esc(x.v||'')}${x.d?`<span>${esc(x.d.slice(2))}</span>`:''}</div>`:''}</td>`}).join('')+
-          (K.steps.length?`<td class="tk-p">${pr.done}/${pr.n}</td><td>${pr.redo.length?`<a class="bad" href="#${pr.redo[0]}">↻ ${pr.redo[0].toUpperCase()}</a>`:pr.next?`<a href="#${pr.next}">${pr.next.toUpperCase()}</a>`:'<span class="ok">complete</span>'}</td>`:'')+
+          K.steps.map(s=>{const x=this.eff(r,s)||{s:''},g=this.ST[x.s||''],pl=this.PLATED[s]&&this.curPlate(r.printer);
+            const tip=`${s.toUpperCase()} · ${this.title(s).replace(/^[A-Z0-9]+ · /,'')}${this.PLATED[s]?pl?' on the '+pl.name:' (add a plate for the '+r.printer+' first)':''}: ${g[1]}${x.drv?` through ${x.drv.toUpperCase()}${x.col?' with '+x.col:''}`:''}${x.d?' · '+x.d:''}${x.v?' · '+x.v:''}${x.auto?' · from the calculator':''}${x.n?'\nNotes: '+x.n:''}`;
+            return`<td class="c"><button type="button" class="tk s-${x.s||'none'}${x.drv?' drv':''}${K.opt.includes(s)?' o':''}" data-step="${s}" title="${esc(tip)}">${g[0]}</button>${this.filt.v&&(x.v||x.d)?`<div class="tk-v">${esc(x.v||'')}${x.d?`<span>${esc(x.d.slice(2))}</span>`:''}</div>`:''}</td>`}).join('')+
+          (K.steps.length?`<td class="tk-p">${pr.done}/${pr.n}${pr.wip.length?' <span class="tk-w" title="In progress">◐</span>':''}</td><td>${pr.redo.length?`<a class="bad" href="#${pr.redo[0]}">↻ ${pr.redo[0].toUpperCase()}</a>`:pr.next?`<a href="#${pr.next}">${pr.next.toUpperCase()}</a>`:'<span class="ok">complete</span>'}</td>`:'')+
           `<td><input data-f="note" value="${esc(r.note||'')}" class="w-note"></td><td><button type="button" class="tk-del" data-del="1" title="${DEL[kind]}">×</button></td></tr>`;
         if(last)h+=nzEdit();
       }
@@ -1739,8 +1798,9 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
   },
   openEdit(id,step){
     const r=this.row(id);if(!r)return;
-    const x=r.st[step]||{s:'',d:'',v:''},dlg=document.getElementById('trackdlg');this.edit={id,step};
-    dlg.querySelector('.td-what').innerHTML=`<b>${esc(this.label(r))}</b><br><a href="#${step}">${esc(this.title(step))}</a>`;
+    if(!this.sk(r,step)){alert(`Add a plate for the ${r.printer} first (Plates, or the Track box of ${step.toUpperCase()}).`);return}
+    const x=this.get(r,step)||{s:'',d:'',v:''},dlg=document.getElementById('trackdlg'),pl=this.PLATED[step]&&this.curPlate(r.printer);this.edit={id,step};
+    dlg.querySelector('.td-what').innerHTML=`<b>${esc(this.label(r))}${pl?' · '+esc(pl.name):''}</b><br><a href="#${step}">${esc(this.title(step))}</a>`;
     dlg.querySelectorAll('input[name=tds]').forEach(el=>el.checked=el.value===(x.s||''));
     dlg.querySelector('[name=tdd]').value=x.d||'';
     const v=dlg.querySelector('[name=tdv]');v.value=x.v||'';v.placeholder=(this.HINT[step]||'key value')+' (optional)';
@@ -1750,8 +1810,8 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
     const {id,step}=this.edit,r=this.row(id);if(!r)return;
     const s=(f.querySelector('input[name=tds]:checked')||{}).value||'';let d=f.querySelector('[name=tdd]').value;const v=f.querySelector('[name=tdv]').value.trim();
     if(s==='done'&&!d)d=this.today();
-    const x=r.st[step]||{};if((x.s||'')===s&&(x.d||'')===d&&(x.v||'')===v)return;   // saved without a change
-    this.record(r,step,!s&&!d&&!v&&!x.n?null:{s,d,v,...(x.n?{n:x.n}:{})});this.touch();
+    const x=this.get(r,step)||{};if((x.s||'')===s&&(x.d||'')===d&&(x.v||'')===v)return;   // saved without a change
+    this.record(r,step,!s&&!d&&!v&&!x.n?null:{s,d,v,...(x.n?{n:x.n}:{}),...(x.c?{c:x.c}:{})});this.touch();
   },
   used(rs){return rs.reduce((n,r)=>n+Object.values(r.st).filter(x=>x.s==='done'||x.s==='redo'||x.v).length,0)},
   drop(ids){this.mem.rows=this.mem.rows.filter(x=>!ids.has(x.id));this.of('type').forEach(r=>{if(r.off)r.off=r.off.filter(id=>this.row(id))})},
@@ -1763,7 +1823,10 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
     if(!confirm(`Delete ${this.filLabel(G[0])} from all nozzles${cs.length?', with its colors':''}?`))return;this.drop(new Set([...G,...cs].map(x=>x.id)));this.touch()},
   remove(r){
     if(r.kind==='type'){if(this.group(r.gid).length===1)this.removeFilament(r.gid);else if(this.exclude(r))this.touch();return}
-    if(r.kind==='machine'){const N=this.of('printer').filter(n=>n.printer===r.printer),ids=new Set([r,...N].map(x=>x.id)),dep=this.mem.rows.filter(x=>ids.has(x.nid)),n=this.used([r,...dep]);
+    if(r.kind==='plate'){const k='@'+r.id,n=this.used([r])+this.mem.rows.reduce((a,x)=>a+Object.keys(x.st||{}).filter(q=>q.endsWith(k)).length,0);
+      if(!confirm(`Delete the ${r.name} on the ${r.printer}${n?` (${n} recorded step${n>1?'s':''} on it)`:''}?`))return;
+      this.mem.rows.forEach(x=>Object.keys(x.st||{}).forEach(q=>{if(q.endsWith(k))delete x.st[q]}));this.drop(new Set([r.id]));this.touch();return}
+    if(r.kind==='machine'){const N=[...this.of('printer'),...this.of('plate')].filter(n=>n.printer===r.printer),ids=new Set([r,...N].map(x=>x.id)),dep=this.mem.rows.filter(x=>ids.has(x.nid)),n=this.used([r,...dep]);
       if(!confirm(`Delete the ${r.printer}${N.length?`, with its nozzles${dep.length?' and the filaments and colors on them':''}`:''}${n?` (${n} recorded step${n>1?'s':''})`:''}?`))return;
       dep.forEach(x=>ids.add(x.id));this.drop(ids);this.touch();return}
     if(r.kind!=='printer'){if(!confirm(`Delete ${this.label(r)}?`))return;this.drop(new Set([r.id]));this.touch();return}
@@ -1775,13 +1838,13 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
   stepPrinter(step){const only=this.ONLY[step];return only?only[0]:window.Bench?Bench.cur:''},
   stepRows(step){const kind=this.kindOf(step),p=this.stepPrinter(step),rs=this.of(kind).filter(r=>!p||r.printer===p);
     return this.sortRows(rs)},
-  pick(step){const kind=this.kindOf(step),rs=this.stepRows(step),c=this.cur[kind];
+  pick(step){const kind=this.kindOf(step),rs=this.stepRows(step),c=kind==='plate'&&this.cur.plate!=='+new'?((this.curPlate(this.stepPrinter(step)||(window.Bench?Bench.cur:''))||{}).id):this.cur[kind];
     if(!rs.length||(c==='+new'&&(kind!=='machine'||this.unlisted(step).length)))return null;
     const keep=rs.find(r=>r.id===c);if(keep)return keep;
-    const open=s=>!s||(s.s!=='done'&&s.s!=='na');
+    const open=x=>x!=='done'&&x!=='na';
     // nothing picked yet: the nozzle in use, else the printer you're working on
     const nz=rs.filter(r=>(kind==='printer'?r.id:r.nid)===this.cur.printer&&this.cur.printer),mine=window.Bench?rs.filter(r=>r.printer===Bench.cur):[],pool=nz.length?nz:mine.length?mine:rs;
-    return pool.find(r=>open(r.st[step]))||pool[0]},
+    return pool.find(r=>open(this.state(r,step)))||pool[0]},
   // filament, color and port rows: four short lists (filament, side, size, flow), each showing only what the lists before it leave
   CASC:[['side','Nozzle side'],['noz','Nozzle size'],['flow','Flow']],
   grpKey(r){return r.kind==='color'?r.cid||this.filKey(r)+'|'+this.low(r.color):r.gid||this.filKey(r)},
@@ -1790,13 +1853,13 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
   cascText(k,v){return k==='side'?v==='L'?'Left':v==='R'?'Right':'Single':k==='noz'?v+' mm':v},
   cascSort(k,vs){return k==='noz'?vs.sort((a,b)=>parseFloat(a)-parseFloat(b)):k==='flow'?vs.sort((a,b)=>(b==='Standard')-(a==='Standard')||a.localeCompare(b)):vs.sort()},
   // status mark for a choice that covers several rows: ✓ when all are done, ◐ when some are started
-  aggGlyph(rs,step){const s=rs.map(x=>(x.st[step]&&x.st[step].s)||'');
+  aggGlyph(rs,step){const s=rs.map(x=>this.state(x,step));
     return this.ST[s.every(v=>v==='na')?'na':s.every(v=>v==='done'||v==='na')?'done':s.every(v=>v==='')?'':s.includes('redo')?'redo':'wip'][0]},
   // the levels in force for a choice of filament: side only when the printer has two nozzles
   cascLevels(gr){return this.CASC.map(x=>x[0]).filter(k=>k!=='side'||gr.some(x=>x.side))},
   // the row these choices name; a choice no longer on offer falls back to the first open one
   cascResolve(step,g,want){const rs=this.stepRows(step);let c=rs.filter(x=>this.grpKey(x)===g);if(!c.length)return null;
-    const open=x=>!x.st[step]||(x.st[step].s!=='done'&&x.st[step].s!=='na'),nz=this.row(this.cur.printer);
+    const open=x=>{const s=this.state(x,step);return s!=='done'&&s!=='na'},nz=this.row(this.cur.printer);
     for(const k of this.cascLevels(c)){const m=c.filter(x=>this.cascVal(x,k)===want[k]);
       if(m.length){c=m;continue}
       // not on offer: the nozzle in use, else the first with this step still open
@@ -1804,7 +1867,7 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
       const v=vs.includes(u)?u:vs.find(v=>c.some(x=>this.cascVal(x,k)===v&&open(x)))||vs[0];c=c.filter(x=>this.cascVal(x,k)===v)}
     return c[0]},
   rowSelect(step,r){const kind=this.kindOf(step),nm=this.ROWNAME[kind],rs=this.stepRows(step);
-    if(kind!=='machine'&&kind!=='printer'&&rs.length){
+    if(kind!=='machine'&&kind!=='printer'&&kind!=='plate'&&rs.length){
       const keys=[...new Set(rs.map(x=>this.grpKey(x)))],g=r&&this.grpKey(r),
         nmg=kind==='color'?'Filament and color':'Filament';
       let h=`<span class="ts-pick"><select data-ts="g" aria-label="${nmg}">`+keys.map(k=>{const gr=rs.filter(x=>this.grpKey(x)===k);
@@ -1815,24 +1878,32 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
           h+=`<select data-ts="${k}" aria-label="${lab}"${vs.length<2?' class="one"':''}>`+vs.map(v=>`<option value="${esc(v)}"${v===cur?' selected':''}>${this.aggGlyph(c.filter(x=>this.cascVal(x,k)===v),step)} ${esc(this.cascText(k,v))}</option>`).join('')+'</select>';
           c=c.filter(x=>this.cascVal(x,k)===cur)}}
       return h+'</span>'}
-    return`<select data-ts="row">`+rs.map(x=>{const g=this.ST[(x.st[step]&&x.st[step].s)||''][0];return`<option value="${x.id}"${r&&x.id===r.id?' selected':''}>${g} ${esc(this.label(x))}</option>`}).join('')+
+    return`<select data-ts="row">`+rs.map(x=>{const g=this.ST[this.state(x,step)][0];return`<option value="${x.id}"${r&&x.id===r.id?' selected':''}>${g} ${esc(this.label(x))}</option>`}).join('')+
       (this.kindOf(step)==='machine'&&!this.unlisted(step).length?'':`<option value="+new"${r?'':' selected'}>+ New ${nm.toLowerCase()}…</option>`)+'</select>'},
   panelHTML(step){
     const kind=this.kindOf(step),K=this.KINDS[kind],rs=this.stepRows(step),r=this.pick(step),only=this.ONLY[step];
     const nm=this.ROWNAME[kind],opt=K.opt.includes(step);
-    let h=`<div class="ts-head"><b>Track ${step.toUpperCase()}</b><span class="ts-sub">${opt?(this.OPTNOTE[step]||'optional step')+' · ':''}one entry per ${nm.toLowerCase()} (Set ${step[0].toUpperCase()})</span><a href="#track">Open the tracker →</a></div>`;
+    const PL=this.PLATED[step]&&kind!=='plate',pP=r?r.printer:this.stepPrinter(step)||(window.Bench?Bench.cur:''),plates=PL?this.plates(pP):[],cp=PL&&this.curPlate(pP),plNew=PL&&!!r&&(!plates.length||!!(this.plNew||{})[step]);
+    let h=`<div class="ts-head"><b>Track ${step.toUpperCase()}</b><span class="ts-sub">${opt?(this.OPTNOTE[step]||'optional step')+' · ':''}one entry per ${nm.toLowerCase()}${PL?' and plate':''} (Set ${step[0].toUpperCase()})</span><a href="#track">Open the tracker →</a></div>`;
     h+=`<div class="ts-row"><label>${nm} ${this.rowSelect(step,r)}</label>`;
-    if(r){const x=r.st[step];h+=`<span class="ts-cur">${x&&(x.s||x.d||x.v)?`<span class="tk s-${x.s||'none'}">${this.ST[x.s||''][0]}</span>${x.auto&&!x.s?'in progress':this.ST[x.s||''][1]}${x.d?' · '+esc(x.d):''}${x.v?' · '+esc(x.v):''}${x.auto?' · from the calculator':''}`:'Not recorded yet'}</span>`}
+    if(PL&&plates.length)h+=`<label>Plate <select data-ts="pl">${this.opts([...plates.map(p=>[p.id,`${r?this.ST[this.state(r,step,p)][0]+' ':''}${p.name}`]),['+new','+ New plate…']],plNew?'+new':cp&&cp.id)}</select></label>`;
+    if(r&&!plNew){const x=this.get(r,step),e=this.eff(r,step);h+=`<span class="ts-cur">${x&&(x.s||x.d||x.v)?`<span class="tk s-${x.s||'none'}">${this.ST[x.s||''][0]}</span>${x.auto&&!x.s?'in progress':this.ST[x.s||''][1]}${x.d?' · '+esc(x.d):''}${x.v?' · '+esc(x.v):''}${x.auto?' · from the calculator':''}`:
+      e&&e.drv?`<span class="tk s-done drv">✓</span>done through ${e.drv.toUpperCase()}${e.col?' with '+esc(e.col):''}${e.d?' · '+esc(e.d):''}${e.v?' · '+esc(e.v):''}`:'Not recorded yet'}</span>`}
     h+='</div>';
+    if(plNew){this.draftOf('plate:'+step).printer=pP;h+=this.formHTML('plate','plate:'+step)+`<p class="ts-msg">${step.toUpperCase()} is recorded per plate${plates.length?'':`: add the plate you print it on (the ${pP} has none listed yet)`}. A loaded OrcaSlicer file adds its plate type by itself.</p>`;return h}
     if(!r){
       h+=this.formHTML(kind,only?kind+':'+step:kind);
       h+=`<p class="ts-msg">${rs.length?'':`No ${this.stepPrinter(step)?this.stepPrinter(step)+' ':''}${nm.toLowerCase()} rows yet. `}Add one, then mark this step complete or skip it.${only?' '+only[1]:''}${!rs.length&&!only&&window.Bench&&this.of(kind).some(x=>x.printer===Bench.other())?` The ${Bench.other()} has ${nm.toLowerCase()} entries: <button type="button" class="ts-link" data-bench-go="${Bench.other()}">Switch to the ${Bench.other()}</button>`:''}</p>`;
     }else{
-      const x=r.st[step]||{},hint=this.HINT[step]||'key value';
+      const x=this.get(r,step)||{},hint=this.HINT[step]||'key value';
       // Set A needs nothing typed: the date is filled in, and a value can be added under Edit
       if(kind!=='machine')h+=`<div class="ts-row"><label>Key value (optional) <input data-ts="v" value="${esc(x.v||'')}" placeholder="${esc(hint)}"></label><label>Date <input type="date" data-ts="d" value="${esc(x.d||this.today())}"></label></div>`;
+      // Set B: the spool color used, so the result also counts for that color (and a color's result for the filament)
+      if(kind==='type'){const cs=this.colorsOf(r.gid),cpk=(this.cpick||{})[step],cv=cpk!==undefined?cpk:x.c||this.curColorCid(r);
+        h+=`<div class="ts-row"><label>Spool color <select data-ts="c"><option value="">not noted</option>${this.opts(cs,cv)}<option value="+"${cv==='+'?' selected':''}>Other color…</option></select></label>${cv==='+'?`<label>Color <input data-ts="cn" placeholder="e.g. Grey" autocomplete="off"></label>`:''}${this.LINK[step]?`<span class="tf-note">Also counts for ${this.LINK[step].toUpperCase()} of this color.</span>`:''}</div>`}
+      else if(kind==='color'&&this.LINKR[step])h+=`<p class="ts-msg">Also counts for ${this.LINKR[step].toUpperCase()} of ${esc(this.filLabel(r))} on this nozzle, if that isn't recorded yet.</p>`;
       h+=`<label class="ts-notes">Notes so far (optional) <textarea data-ts="n" rows="2" placeholder="What you've printed or measured, what's left to do">${esc(x.n||'')}</textarea></label>`;
-      const pr=this.progress(r),nx=pr.redo.find(s=>s!==step)||K.steps.filter(s=>!K.opt.includes(s)).find(s=>s!==step&&!(r.st[s]&&(r.st[s].s==='done'||r.st[s].s==='na')));
+      const pr=this.progress(r),nx=pr.redo.find(s=>s!==step)||K.steps.filter(s=>!K.opt.includes(s)).find(s=>s!==step&&!['done','na'].includes(this.state(r,s)));
       const L=esc(this.label(r));
       h+=`<div class="ts-btns"><button type="button" class="ts-done${x.s==='done'?' on':''}" title="Mark ${step.toUpperCase()} done for ${L}">✓ Complete</button>`+
         `<button type="button" class="ts-wip${x.s==='wip'?' on':''}" title="Mark ${step.toUpperCase()} in progress for ${L}: the key value and notes stay until you complete it">◐ In progress</button>`+
@@ -1841,6 +1912,8 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
         `<button type="button" class="ts-link ts-more" title="Set redo, or edit the value and date">Redo / edit…</button>`+
         `<span class="ts-next">${nx?`Next for this ${nm.split(' ')[0].toLowerCase()}: <a href="#${nx}">${esc(this.title(nx))}</a>`:'<span class="ok">All required steps recorded</span>'}</span></div>`;
       if(this.AUTO[step])h+='<p class="ts-msg">The calculator on this page records its result here by itself.</p>';
+      // per setup: the same step recorded on another nozzle or plate, as a starting point
+      if(!['done','na'].includes(this.state(r,step))){const el=this.elsewhere(r,step);if(el.length)h+=`<p class="ts-msg ts-else">Recorded on another setup: ${el.slice(0,4).map(({x,lab})=>`${esc(lab)}${x.s==='wip'?' (in progress)':''}${x.v?': '+esc(x.v):''}${x.d?' ('+esc(x.d)+')':''}`).join('; ')}${el.length>4?` and ${el.length-4} more`:''}. Not counted here: this setup is calibrated on its own.</p>`}
       if(window.Bench)h+=Bench.otherHTML(step);
       if(only&&this.mem.rows.some(t=>t.kind===kind&&t.printer!==only[0]))h+=`<p class="ts-msg">${only[1]}</p>`;
     }
@@ -1848,18 +1921,28 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
     return h},
   // line above a calculator: which row its result goes to
   forHTML(step){const r=this.explicit(step),p=this.pending[step],nm=this.ROWNAME[this.kindOf(step)].toLowerCase();
-    return`<label>Record the result for ${this.rowSelect(step,r)}</label>${p&&!r?`<b class="bad">Result ready (${esc(p.v)}): choose the ${nm} to record it.</b>`:r&&r.st[step]&&r.st[step].auto?`<span class="ts-cur">${r.st[step].s==='done'?'<span class="ok">recorded</span>':'in progress'}: ${esc(r.st[step].v)}</span>`:''}`},
+    const x=r&&this.get(r,step);return`<label>Record the result for ${this.rowSelect(step,r)}</label>${p&&!r?`<b class="bad">Result ready (${esc(p.v)}): choose the ${nm} to record it.</b>`:x&&x.auto?`<span class="ts-cur">${x.s==='done'?'<span class="ok">recorded</span>':'in progress'}: ${esc(x.v)}</span>`:''}`},
   // notes in a Track box are kept as they are typed: no button needed
-  saveNotes(el,t){const step=el.dataset.step,r=this.pick(step);if(!r)return;
-    const x=r.st[step]||{s:'',d:'',v:''},n=t.value.trim();if((x.n||'')===n)return;const y={...x};if(n)y.n=n;else delete y.n;
+  saveNotes(el,t){const step=el.dataset.step,r=this.pick(step);if(!r||!this.sk(r,step))return;
+    const x=this.get(r,step)||{s:'',d:'',v:''},n=t.value.trim();if((x.n||'')===n)return;const y={...x};if(n)y.n=n;else delete y.n;
     if(n&&!y.s){y.s='wip';if(!y.d)y.d=this.today()}   // notes on a step not started yet: it's in progress
     this.record(r,step,y.s||y.d||y.v||y.n?y:null);this.cur[this.kindOf(step)]=r.id;this.markDirty();clearTimeout(this.nt);this.nt=setTimeout(()=>this.render(true),400)},
   renderPanels(){this.keepFocus(()=>{
     document.querySelectorAll('.tk-step[data-step]').forEach(el=>{el.innerHTML=this.panelHTML(el.dataset.step)});
-    document.querySelectorAll('.tk-for[data-step]').forEach(el=>{el.innerHTML=this.forHTML(el.dataset.step)})})},
+    document.querySelectorAll('.tk-for[data-step]').forEach(el=>{el.innerHTML=this.forHTML(el.dataset.step)})});this.tocMarks()},
+  // the TOC: each step's status for the setup you're working on (printer, nozzle, plate) and the filament or color picked
+  markRow(step){const kind=this.kindOf(step);if(!kind)return null;
+    if(kind==='type'||kind==='color'||kind==='port'){const r=this.row(this.cur[kind]),p=this.stepPrinter(step)||(window.Bench?Bench.cur:'');return r&&r.kind===kind&&(!p||r.printer===p)?r:null}
+    return this.pick(step)},
+  tocMarks(){document.querySelectorAll('#toc a.ti.st[data-p]').forEach(a=>{const step=a.dataset.p,r=this.markRow(step);let m=a.querySelector('.tmk');
+    const st=r&&this.sk(r,step)?this.state(r,step):'';
+    if(!st){if(m)m.remove();return}
+    if(!m){m=document.createElement('span');a.appendChild(m)}
+    const pl=this.PLATED[step]&&this.curPlate(r.printer),e=this.eff(r,step);m.className='tmk s-'+st;m.textContent=this.ST[st][0];
+    m.title=`${this.ST[st][1]}${e&&e.drv?' through '+e.drv.toUpperCase():''} for ${this.label(r)}${pl?' · '+pl.name:''}`})},
   choose(step,id){const kind=this.kindOf(step);this.cur[kind]=id;const r=this.row(id);
     if(r&&kind==='machine'){const n=this.row(this.cur.printer);if(!n||n.printer!==r.printer){const f=this.sortRows(this.of('printer')).find(x=>x.printer===r.printer);if(f)this.cur.printer=f.id}}
-    if(r&&kind==='type')this.useNozzle(r.nid);if(r&&kind==='color')this.cur.type=r.tid||this.cur.type;
+    if(r&&kind==='type')this.useNozzle(r.nid);if(r&&kind==='color')this.cur.type=r.tid||this.cur.type;if(r&&kind==='plate')this.setPlate(r);this.cpick={};
     if(r&&this.pending[step])this.autoApply(r,step,this.pending[step]);
     LOCAL.soon();this.render()},
   initPanels(){
@@ -1883,14 +1966,16 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
         this.offPick(oe,t.classList.contains('off-all')?[...oe.querySelectorAll('[data-off]')].map(c=>c.dataset.off):[]);return}
       if(t.classList.contains('tf-add')){addFrom(form(t));return}
       const el=panel(t);if(!el)return;
-      const step=el.dataset.step,kind=this.kindOf(step),r=this.pick(step);if(!r)return;
+      const step=el.dataset.step,kind=this.kindOf(step),r=this.pick(step);if(!r||!this.sk(r,step))return;
       if(t.classList.contains('ts-more')){this.openEdit(r.id,step);return}
       if(t.classList.contains('ts-clear')){this.record(r,step,null);this.cur[kind]=r.id;this.touch();return}
       const s=t.classList.contains('ts-done')?'done':t.classList.contains('ts-skip')?'na':t.classList.contains('ts-wip')?'wip':null;if(!s)return;
-      const x=r.st[step]||{},vi=el.querySelector('[data-ts=v]'),di=el.querySelector('[data-ts=d]');
+      const x=this.get(r,step)||{},vi=el.querySelector('[data-ts=v]'),di=el.querySelector('[data-ts=d]'),ci=el.querySelector('[data-ts=c]'),cn=el.querySelector('[data-ts=cn]');
+      let c=ci?ci.value:(x.c||'');if(c==='+'){const nm=cn?cn.value.trim():'';if(!nm){if(cn){cn.classList.add('need');cn.focus()}return}c=this.addColor(r.gid,nm).cid;this.cur.type=r.id}
+      this.cpick={};
       const v=vi?vi.value.trim():(x.v||'');let d=di?di.value:(x.s===s&&x.d)||'';if((s==='done'||s==='wip')&&!d)d=this.today();
-      this.cur[kind]=r.id;if(x.s===s&&x.v===v&&x.d===d){this.renderPanels();return}
-      this.record(r,step,{s,d,v,...(x.n?{n:x.n}:{})});this.touch();
+      this.cur[kind]=r.id;if(x.s===s&&x.v===v&&x.d===d&&(x.c||'')===c){this.renderPanels();return}
+      this.record(r,step,{s,d,v,...(x.n?{n:x.n}:{}),...(c?{c}:{})});this.touch();
     });
     document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.tagName==='INPUT'&&form(ev.target)){ev.preventDefault();addFrom(form(ev.target))}});
     document.addEventListener('change',ev=>{
@@ -1899,6 +1984,8 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
       if(fm&&t.dataset.tf){const d=this.draftOf(fm.dataset.key);d[t.dataset.tf]=t.value;if(t.tagName==='SELECT')this.render();return}
       const el=t.closest&&t.closest('.tk-step[data-step],.tk-for[data-step]');
       if(el&&t.dataset.ts==='n'){this.saveNotes(el,t);return}
+      if(el&&t.dataset.ts==='pl'){const step=el.dataset.step;this.plNew=this.plNew||{};if(t.value==='+new')this.plNew[step]=1;else{delete this.plNew[step];this.setPlate(this.row(t.value))}this.cpick={};LOCAL.soon();this.render();return}
+      if(el&&t.dataset.ts==='c'){(this.cpick||(this.cpick={}))[el.dataset.step]=t.value;this.renderPanels();if(t.value==='+'){const n=document.querySelector(`.tk-step[data-step="${el.dataset.step}"] [data-ts=cn]`);if(n)n.focus()}return}
       if(el&&t.closest('.ts-pick')){const pk=t.closest('.ts-pick'),step=el.dataset.step,v=k=>{const s=pk.querySelector(`[data-ts="${k}"]`);return s?s.value:null};
         const g=v('g');if(g==='+new')this.choose(step,'+new');else{const want={};this.CASC.forEach(([k])=>want[k]=v(k));
           // a new filament keeps the side, size and flow you had where it has them
@@ -1931,12 +2018,13 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
       const t=ev.target;
       if(t.dataset.filt==='q'){this.filt.q=t.value;const pos=t.selectionStart;this.render();const n=box.querySelector('[data-filt=q]');n.focus();n.setSelectionRange(pos,pos);return}
       const tr=t.closest('tr[data-r]');if(!tr||!t.dataset.f||t.tagName==='SELECT')return;
-      const r=this.row(tr.dataset.r),f=t.dataset.f;if(r){(f==='note'?[r]:r.kind==='type'?this.group(r.gid):this.of('color').filter(c=>c.cid===r.cid)).forEach(x=>{x[f]=t.value});this.markDirty();this.renderPanels()}
+      const r=this.row(tr.dataset.r),f=t.dataset.f;if(r){(f==='note'||r.kind==='plate'?[r]:r.kind==='type'?this.group(r.gid):this.of('color').filter(c=>c.cid===r.cid)).forEach(x=>{x[f]=t.value});this.markDirty();this.renderPanels()}
     });
     box.addEventListener('change',ev=>{
       const t=ev.target;
       if(t.dataset.filt==='p'){this.filt.p=t.value;this.render();return}
       if(t.dataset.filt==='v'){this.filt.v=t.checked;this.render();return}
+      if(t.dataset.filt==='pl'){this.setPlate(this.row(t.value));LOCAL.soon();this.render();return}
       const oe=t.dataset.off&&t.closest('.tk-offs[data-gid]');if(oe){this.offPick(oe,this.offOf(oe));return}   // kept until Apply
       const tr=t.closest('tr[data-r]');if(!tr||!t.dataset.f)return;
       const r=this.row(tr.dataset.r);if(!r)return;
@@ -2157,7 +2245,7 @@ const BENCH={mem:{cur:'',slots:{}},note:'',SEL:['machine','printer','type','colo
     this.SEL.forEach(k=>{if(TRACK.cur[k])s.sel[k]=TRACK.cur[k]});return JSON.parse(JSON.stringify(s))},
   // steps in progress on a printer: marked by hand, or a calculator with a result not complete yet
   wip(p){const out=[];for(const r of TRACK.mem.rows){if(p&&r.printer!==p)continue;
-      for(const [s,x] of Object.entries(r.st||{}))if(x&&(x.s==='wip'||(x.auto&&!x.s)))out.push({r,s,x})}
+      for(const [k,x] of Object.entries(r.st||{}))if(x&&(x.s==='wip'||(x.auto&&!x.s))){const pl=TRACK.row(k.split('@')[1]);out.push({r,s:TRACK.base(k),x,pl})}}
     return out},
   switchTo(p){if(!TRACK.PRINTERS.includes(p)||p===this.cur)return;LOCAL.flush();
     const was=this.cur,s=this.mem.slots[p],ready=LOCAL.ready;
@@ -2190,7 +2278,7 @@ const BENCH={mem:{cur:'',slots:{}},note:'',SEL:['machine','printer','type','colo
   // tracker page: everything in progress, per printer
   listHTML(){const P=TRACK.PRINTERS.map(p=>[p,this.wip(p)]).filter(([,w])=>w.length);if(!P.length)return'';
     return'<div class="tk-wip"><h2>In progress</h2>'+P.map(([p,w])=>`<div><b>${p}</b> ${p===this.cur?'<span class="tnote">(working on)</span>':`<button type="button" class="ts-link" data-bench-go="${p}">Switch to the ${p}</button>`}<ul>`+
-      TRACK.sortRows(w.map(o=>o.r)).filter((r,i,a)=>a.indexOf(r)===i).flatMap(r=>w.filter(o=>o.r===r)).map(o=>`<li><a href="#${o.s}" data-bench-go="${p}">${esc(TRACK.title(o.s))}</a> · ${esc(TRACK.label(o.r))}${o.x.v?' · '+esc(o.x.v):''}${o.x.n?`<div class="tnote">${esc(o.x.n)}</div>`:''}</li>`).join('')+'</ul></div>').join('')+'</div>'},
+      TRACK.sortRows(w.map(o=>o.r)).filter((r,i,a)=>a.indexOf(r)===i).flatMap(r=>w.filter(o=>o.r===r)).map(o=>`<li><a href="#${o.s}" data-bench-go="${p}">${esc(TRACK.title(o.s))}</a> · ${esc(TRACK.label(o.r))}${o.pl?' · '+esc(o.pl.name):''}${o.x.v?' · '+esc(o.x.v):''}${o.x.n?`<div class="tnote">${esc(o.x.n)}</div>`:''}</li>`).join('')+'</ul></div>').join('')+'</div>'},
   init(){this.cur;this.render();
     document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[data-bench],[data-bench-go]');if(!t)return;
       const p=t.dataset.bench||t.dataset.benchGo;if(t.tagName==='BUTTON')ev.preventDefault();this.switchTo(p)})}
@@ -3742,6 +3830,7 @@ async function trackInfo(bytes) {
   let c; try { c = JSON.parse(txt(ps)); } catch (e) { return null; }
   const A = k => [].concat(c[k] ?? []), m = /^Bambu Lab (A1|X2D)$/.exec(String(c.printer_model || '').trim()); if (!m) return null;
   const o = { printer: m[1], nozzle: String(+A('nozzle_diameter')[0] || 0.4), flows: [0, 1].map(i => A('nozzle_volume_type')[i] || A('nozzle_volume_type')[0] || 'Standard'), side: m[1] === 'X2D' ? 'L' : '' };
+  const bed = String(c.curr_bed_type || '').trim(); if (bed) o.plate = bed;   // the plate type the file is sliced for
   // one filament only: with several, the file doesn't say which one is being calibrated
   let n = A('filament_type').length, k = 0;
   if (n > 1) { const si = find(ents, 'Metadata/slice_info.config'), used = si ? [...new Set([...txt(si).matchAll(/<filament id="(\d+)"/g)].map(x => +x[1]))] : []; if (used.length === 1) { n = 1; k = used[0] - 1; } }
