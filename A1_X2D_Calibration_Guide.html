@@ -304,8 +304,8 @@ h2.optr{border-top:1px solid var(--line);padding-top:22px;margin-top:30px}
 <li><b>Each status is for one setup:</b> the printer in the header, the nozzle and plate in use, and the filament and color picked. A filament step done on one nozzle counts on the printer's other nozzles where it carries over (<a href="#G">Set G</a>): B0, B1, B4 and B5 on every nozzle; B6 on every nozzle with the same extruder (the X2D right nozzle is a Bowden); B4B, B4C, B7, B8, B8A and B9 on every nozzle of the same size; for a color, C1, C3 and C3A on every nozzle. Those show a dotted ✓ and say where the step was done. B2, B3, B10, C2, C4 and C5 are measured on each nozzle. A step recorded on another plate, on the other printer or on a nozzle it doesn't carry to doesn't count: its <i>Track</i> box lists it as a starting point. The table of contents marks each step ✓ done, ◐ in progress, ↻ redo or – not needed for that setup.</li>
 <li><b>Spool color:</b> a Set B <i>Track</i> box asks which color the spool was. B3, B4 and B7 done with a spool of one color count for that color's C2, C3 and C3A, and C2, C3 or C3A done for a color count for the filament's B3, B4 and B7 on the same nozzle. Those cells show a dotted ✓; a step recorded on its own row always comes first.</li>
 <li><b>Printers and nozzles add themselves:</b> load an OrcaSlicer file in any tool (settings file, B2 template, B5 or B6 sliced file …) and its printer, nozzle size and flow type appear here; for B2, B5 and B6 its filament is picked too, or filled in ready to add. Or use <b>+ Add nozzle</b>. One flow type (Standard, High Flow, E3D High Flow) is enough: an X2D nozzle adds left and right with the same one.</li>
-<li><b>Filaments</b> are entered once: manufacturer, material and an optional product name. Tick the printer / nozzle combinations the filament can't be used with (the buttons toggle all of them, one printer, or the X2D's left or right side); it's added to all the others, and to nozzles you add later. <b>Nozzles…</b> next to a filament changes that at any time, and × on a row takes the filament off that nozzle.</li>
-<li><b>Colors</b> are added to every nozzle their filament is used with.</li>
+<li><b>Filaments</b> are entered once: manufacturer, material and an optional product name. Tick the printer / nozzle combinations the filament can't be used with (the buttons toggle all of them, one printer, or the X2D's left or right side); it's added to all the others, and to nozzles you add later. <b>Nozzles…</b> next to a filament changes that at any time, and × on a row takes the filament off that nozzle. A filament is listed once by its name as the tracker shows it: Polymaker · ASA with product <i>Polymaker ASA</i>, <i>ASA</i> or none is the same filament. Adding it again finds the existing entry. If two entries end up with one name (an older entry, or one renamed to match), they're merged into the one added first: rows on the same nozzle join, and where both recorded a step the later one is kept and the other value goes in the row's note. A rename asks first.</li>
+<li><b>Colors</b> are added to every nozzle their filament is used with. A color is listed once per filament, so a second Yellow is merged the same way.</li>
 <li><b>▾ and ▸</b> collapse or expand a printer's nozzles and the nozzles of a filament or color; a collapsed filament or color shows how many are calibrated. <b>Collapse all</b> does it for the whole table, and the guide remembers it. New entries and <i>What's calibrated</i> start collapsed.</li>
 <li><b>Results record themselves:</b> the calculators in B2, B4, B7, C3 and C3A and the adaptive PA builder in B3 mark their step done for the filament shown above them once the result is complete. Something you set by hand is never replaced.</li>
 <li><b>Other steps:</b> press <b>✓ Complete</b> or <b>– Skip</b> in the <i>Track</i> box at the end of the step. Nothing has to be typed; the box remembers the printer and filament for the next step.</li>
@@ -1510,7 +1510,7 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
   label(r){if(r.kind==='machine')return r.printer;if(r.kind==='plate')return`${r.printer} · ${r.name||'Plate'}`;const n=this.nzLabel(r);
     return r.kind==='printer'?n:r.kind==='type'?`${this.filLabel(r)} · ${n}`:r.kind==='color'?`${this.filLabel(r)} · ${r.color||'?'} · ${n}`:`${this.filLabel(r)} → ${n}`},
   title(s){return(typeof TITLES!=='undefined'&&TITLES[s])||s.toUpperCase()},
-  filKey(r){return[r.mfr,r.mat,r.fil].map(x=>this.low(x)).join('|')},
+  filKey(r){return this.low(this.filLabel(r)).replace(/\s+/g,' ')},   // as the list names it: Polymaker · ASA · "Polymaker ASA" is the same as Polymaker · ASA · (none)
   nzKey(r){return[r.printer,r.nozzle,r.side||'',r.flow||'Standard'].join('|')},
   typeRow(r){return this.row(r.tid)},
   // ---- plates: one row per plate type on each printer; the one in use is remembered per printer
@@ -1663,7 +1663,38 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
     R.filter(r=>r.kind==='color'&&!this.row(r.tid)).forEach(r=>{const t=this.of('type').find(x=>x.nid===r.nid&&this.filKey(x)===this.filKey(r));if(t)r.tid=t.id});
     const cb=new Map();this.of('color').forEach(r=>{const t=this.row(r.tid),k=(t?t.gid:this.filKey(r))+'|'+this.low(r.color);if(!r.cid){if(!cb.has(k))cb.set(k,this.id());r.cid=cb.get(k)}else cb.set(k,r.cid)});
     this.of('port').forEach(r=>{if(r.gid)return;const t=this.row(r.tid)||this.of('type').find(x=>this.filKey(x)===this.filKey(r));r.gid=t?t.gid:'';delete r.tid});
-    this.sync()},
+    this.dedupe();this.sync()},
+  // one entry per filament: two the list names alike (added twice, or renamed to match) become the one made first. Rows on the same nozzle join;
+  // a step both recorded keeps the later date and the other value goes in the row's note. A row the first entry isn't used with is kept only if it has records.
+  idTime(id){const n=parseInt(String(id||'').slice(0,-4),36);return isFinite(n)?n:Infinity},
+  joinSt(keep,from){keep.st=keep.st||{};Object.entries(from.st||{}).forEach(([k,x])=>{const y=keep.st[k];if(!y){keep.st[k]=x;return}
+      const [win,lose]=String(x.d||'')>String(y.d||'')?[x,y]:[y,x],v=String(lose.v||'').trim();keep.st[k]=win;
+      if(v&&v!==String(win.v||'').trim())keep.note=[keep.note,`${k.split('@')[0].toUpperCase()} also ${v}${lose.d?' ('+lose.d+')':''}`].filter(Boolean).join(' · ')});
+    const n=String(from.note||'').trim();if(n&&!String(keep.note||'').includes(n))keep.note=[keep.note,n].filter(Boolean).join(' · ')},
+  dedupe(){const gone=this.gone={},drop=new Set(),rec=r=>Object.keys(r.st||{}).length>0,merged=[];
+    const byKey=new Map();[...new Set(this.of('type').map(r=>r.gid))].sort((a,b)=>this.idTime(a)-this.idTime(b)).forEach(gid=>{const k=this.filKey(this.group(gid)[0]);byKey.set(k,[...(byKey.get(k)||[]),gid])});
+    for(const gids of byKey.values()){if(gids.length<2)continue;const keep=gids[0],K=this.group(keep),K0=K[0],off=K0.off||[];merged.push(keep);
+      for(const gid of gids.slice(1)){
+        this.group(gid).forEach(t=>{const k=K.find(x=>x.nid===t.nid),cs=this.of('color').filter(c=>c.tid===t.id);
+          if(k){this.joinSt(k,t);gone[t.id]=k.id;drop.add(t.id);cs.forEach(c=>c.tid=k.id)}
+          else if(off.includes(t.nid)&&!rec(t)&&!cs.some(rec)){gone[t.id]=K0.id;drop.add(t.id);cs.forEach(c=>drop.add(c.id))}
+          else{Object.assign(t,{gid:keep,mfr:K0.mfr,mat:K0.mat,fil:K0.fil});K.push(t)}});
+        this.of('port').filter(p=>p.gid===gid).forEach(p=>p.gid=keep)}}
+    // colors: one per name in a filament, ports: one per filament and nozzle
+    this.groups().forEach(g=>{const T=new Set(this.group(g.gid).map(t=>t.id)),cid=new Map(),seen=new Map();
+      this.of('color').filter(c=>T.has(c.tid)&&!drop.has(c.id)).sort((a,b)=>this.idTime(a.cid)-this.idTime(b.cid)).forEach(c=>{const nm=this.low(c.color);
+        if(!cid.has(nm))cid.set(nm,c.cid);const k=c.tid+'|'+nm,s=seen.get(k);
+        if(s){this.joinSt(s,c);gone[c.id]=s.id;drop.add(c.id);if(!merged.includes(g.gid))merged.push(g.gid)}else{seen.set(k,c);c.cid=cid.get(nm)}})});
+    const ps=new Map();this.of('port').forEach(p=>{if(!p.gid)return;const k=p.gid+'|'+p.nid,s=ps.get(k);if(s){this.joinSt(s,p);gone[p.id]=s.id;drop.add(p.id)}else ps.set(k,p)});
+    if(!drop.size&&!merged.length)return false;
+    this.drop(drop);const nz=this.of('printer').map(n=>n.id);
+    merged.forEach(gid=>{const G=this.group(gid);this.setOff(gid,nz.filter(id=>!G.some(r=>r.nid===id)));const cs=new Map();
+      G.forEach(t=>this.of('color').filter(c=>c.tid===t.id).forEach(c=>{if(!cs.has(c.cid))cs.set(c.cid,c.color)}));
+      G.forEach(t=>cs.forEach((color,cid)=>{if(!this.of('color').some(c=>c.tid===t.id&&c.cid===cid))this.mem.rows.push({id:this.id(),kind:'color',cid,tid:t.id,nid:t.nid,color,note:'',st:{}})}))});
+    this.reid();return true},
+  // ids that dedupe() folded into another row, wherever a choice is kept (the header's setups too)
+  reid(){const g=this.gone||{},fix=o=>{if(o)Object.keys(o).forEach(k=>{const v=o[k];if(typeof v==='string'&&g[v])o[k]=g[v]})};fix(this.cur);
+    if(typeof BENCH!=='undefined'&&BENCH.mem&&BENCH.mem.slots)Object.values(BENCH.mem.slots).forEach(s=>fix(s&&s.sel))},
   // Redo on any nozzle stays redo, else done on any nozzle is done (latest date). Values that differ are all kept, with their nozzle.
   merge(m,step,N){const rank=x=>({redo:3,done:2,na:1})[x.s]||0,X=N.filter(n=>n.st[step]);if(!X.length)return;
     const all=[...(m.st[step]?[m]:[]),...X],best=all.map(n=>n.st[step]).sort((a,b)=>rank(b)-rank(a)||String(b.d||'').localeCompare(String(a.d||'')))[0],vs=new Map();
@@ -2043,6 +2074,7 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
       if(tr&&t.dataset.step){this.openEdit(tr.dataset.r,t.dataset.step);return}
       if(tr&&t.dataset.del){const r=this.row(tr.dataset.r);if(r)this.remove(r)}
     });
+    box.addEventListener('focusin',ev=>{const t=ev.target;if(t.tagName==='INPUT'&&t.dataset.f)t.dataset.was=t.value});
     box.addEventListener('input',ev=>{
       const t=ev.target;
       if(t.dataset.filt==='q'){this.filt.q=t.value;const pos=t.selectionStart;this.render();const n=box.querySelector('[data-filt=q]');n.focus();n.setSelectionRange(pos,pos);return}
@@ -2057,6 +2089,15 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
       const oe=t.dataset.off&&t.closest('.tk-offs[data-gid]');if(oe){this.offPick(oe,this.offOf(oe));return}   // kept until Apply
       const tr=t.closest('tr[data-r]');if(!tr||!t.dataset.f)return;
       const r=this.row(tr.dataset.r);if(!r)return;
+      if(r.kind==='type'&&['mfr','mat','fil'].includes(t.dataset.f)){const o=this.groups().find(g=>g.gid!==r.gid&&this.filKey(g)===this.filKey(r));
+        if(o){if(confirm(`${this.filLabel(o)} is already in the list. Merge the two entries?\n\nRecords join the entry added first. Where both have the same step on a nozzle, the later one is kept and the other value goes in the note.`)){this.dedupe();this.touch()}
+          else{const was=t.dataset.was??'';this.group(r.gid).forEach(x=>{x[t.dataset.f]=was});this.markDirty();this.render()}
+          return}}
+      if(r.kind==='color'&&t.dataset.f==='color'){const T=this.typeRow(r),G=T?new Set(this.group(T.gid).map(x=>x.id)):new Set();
+        if(this.of('color').some(c=>c.cid!==r.cid&&G.has(c.tid)&&this.low(c.color)===this.low(r.color))){
+          if(confirm(`${this.filLabel(r)} already has ${r.color}. Merge the two?`)){this.dedupe();this.touch()}
+          else{const was=t.dataset.was??'';this.of('color').filter(c=>c.cid===r.cid).forEach(x=>{x.color=was});this.markDirty();this.render()}
+          return}}
       if(t.tagName!=='SELECT'){const o=box.querySelector('.tk-ovw');if(o)o.innerHTML=this.overview(this.filt.p);this.lists();return}   // no full redraw: it would swallow the click that left the field
       if(t.dataset.f==='flow'&&this.of('printer').some(x=>x!==r&&this.nzKey(x)===this.nzKey({...r,flow:t.value}))){alert(`${this.nzLabel({...r,flow:t.value})} is already in the list.`);this.render();return}
       if(t.dataset.f==='gid'&&!t.value)return;
@@ -2161,7 +2202,7 @@ const IO={info:null,
     const d=j.data;
     this.work(d,false,()=>{
       TRACK.mem={rows:(d.tracker&&Array.isArray(d.tracker.rows)?JSON.parse(JSON.stringify(d.tracker.rows)):[]).map(r=>Object.assign({st:{}},r)),cur:Object.assign({},d.tracker&&d.tracker.cur)};TRACK.pending={};TRACK.migrate();TRACK.saved()});
-    const b=d.bench||{};BENCH.mem={cur:TRACK.PRINTERS.includes(b.cur)?b.cur:'',slots:JSON.parse(JSON.stringify(b.slots||{}))};delete BENCH.mem.slots[BENCH.cur];BENCH.note='';BENCH.render();
+    const b=d.bench||{};BENCH.mem={cur:TRACK.PRINTERS.includes(b.cur)?b.cur:'',slots:JSON.parse(JSON.stringify(b.slots||{}))};delete BENCH.mem.slots[BENCH.cur];TRACK.reid();BENCH.note='';BENCH.render();
     TRACK.renderPanels();   // the Track boxes list the rows of the printer you're working on, known only now
   },
   // calculator and builder entries; full: fields missing from d go back to their defaults (switching printers)
