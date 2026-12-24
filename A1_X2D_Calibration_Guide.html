@@ -167,6 +167,8 @@ button.tk.s-done.drv,span.tk.s-done.drv{background:#f4faf6;border-style:dotted;f
 #setupdlg{max-width:min(520px,94vw);border:1px solid var(--line);border-radius:10px;padding:18px 20px;box-shadow:0 10px 30px rgba(0,0,0,.18)}#setupdlg h3{margin:0 0 6px}#setupdlg::backdrop{background:rgba(20,30,40,.25)}#setupdlg .dlgbtns{display:flex;justify-content:flex-end;gap:12px;margin-top:12px}#setupdlg .dlgbtns button{padding:6px 14px;border-radius:6px;border:1px solid #0d6b62;background:#0d6b62;color:#fff;cursor:pointer}#setupdlg .su-row{display:flex;align-items:center;gap:10px;margin:8px 0}#setupdlg .su-row>span{width:72px;flex:none;color:var(--mut)}#setupdlg .su-row select{flex:1;min-width:0}#setupdlg .su-row em{color:var(--mut);font-size:13.5px}#setupdlg .dlgbtns{align-items:center}.unexp{white-space:nowrap}#setupdlg .su-trk{margin-right:auto}
 .bar .bench .bw{font-size:11px;margin-left:4px;color:#a86a00}.bar .bench button.on .bw{color:#ffe2a0}
 .bar .bench .bwarn{font-size:12px;color:#b03030;margin-left:4px}
+.bar .bench .bback{font-size:12px;margin-left:6px;white-space:nowrap}.bar .bench .bback button{font-size:12px;margin-left:4px}
+.tk-mrg{margin:0 10px;font-size:13px}
 @media (max-width:760px){.bar .bench .bl,.bar .bench .bwarn{display:none}}@media (max-width:1100px){.bar .rev{display:none}.bar .bench .bl{display:none}}
 @media (max-width:520px){.bar{gap:6px}.bar .rev{display:none}.bar .brand{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bar .lstat:not(.bad){display:none}.bar .bench button{padding:0 6px}.bar .bench button.setup{max-width:34vw}}
 .ts-notes{display:block;margin:6px 0}.ts-notes textarea{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:13px;min-height:44px;margin-top:3px}
@@ -1843,7 +1845,7 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
       const gk=r=>this.foldKey(r),cols={machine:1,plate:2,printer:3,type:4,color:4,port:2}[kind]+(K.steps.length?K.steps.length+4:2);
       for(const [i,r] of rs.entries()){
         const pr=this.progress(r),g=gk(r),first=!g||!i||gk(rs[i-1])!==g,last=!g||i===rs.length-1||gk(rs[i+1])!==g;
-        const G=g&&first?rs.filter(x=>gk(x)===g):[],shut=g&&this.shut[g],nzEdit=()=>kind==='type'&&this.open['nz:'+r.gid]?`<tr class="tk-nzr"><td colspan="${cols}">${this.offHTML(this.nzd[r.gid]||r.off||[],r.gid)}<button type="button" class="tk-nzok" data-nzok="${r.gid}">Apply</button><button type="button" class="tk-delf" data-delf="${r.gid}">Delete this filament</button></td></tr>`:'';
+        const G=g&&first?rs.filter(x=>gk(x)===g):[],shut=g&&this.shut[g],nzEdit=()=>kind==='type'&&this.open['nz:'+r.gid]?`<tr class="tk-nzr"><td colspan="${cols}">${this.offHTML(this.nzd[r.gid]||r.off||[],r.gid)}<button type="button" class="tk-nzok" data-nzok="${r.gid}">Apply</button>${this.mergeHTML(r)}<button type="button" class="tk-delf" data-delf="${r.gid}">Delete this filament</button></td></tr>`:'';
         const count=`${G.length} ${kind==='printer'&&r.printer==='X2D'?`nozzle side${G.length>1?'s':''}`:`nozzle${G.length>1?'s':''}`}`;
         if(kind==='printer'&&first)h+=`<tr class="tk-gh"><td colspan="${cols}">${this.foldBtn(g,r.printer+' nozzles')} <b>${r.printer}</b> <span class="tk-n">${count}</span> ${shut?`<span class="tk-n">${esc([...new Set(G.map(x=>`${x.nozzle} ${x.flow}`))].join(', '))}</span>`:''}</td></tr>`;
         if(shut){if(first&&kind!=='printer')h+=`<tr data-r="${r.id}" class="gf">${CELLS[kind](r,1,true)}<td colspan="${cols-(kind==='type'?3:2)}"><span class="tk-n">${count}</span> ${this.summary(G)}</td></tr>`+nzEdit();continue}
@@ -1882,6 +1884,11 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
   exclude(t){const cs=this.of('color').filter(c=>c.tid===t.id),n=this.used([t,...cs]);
     if(n&&!confirm(`${this.filLabel(t)} isn't used with ${this.nzLabel(t)}? This deletes ${n} recorded step${n>1?'s':''} there.`))return false;
     const off=[...new Set([...(t.off||[]),t.nid])],gid=t.gid;this.drop(new Set([t,...cs].map(x=>x.id)));this.setOff(gid,off);return true},
+  // one filament listed under two names: the other's rows, colors and records join this one (the same step on a nozzle: the later is kept, the other goes in the note)
+  mergeHTML(r){const me=this.low(r.mat||''),G=this.groups().filter(g=>g.gid!==r.gid).sort((a,b)=>(this.low(b.mat||'')===me)-(this.low(a.mat||'')===me)||this.filLabel(a).localeCompare(this.filLabel(b)));
+    return G.length?`<label class="tk-mrg">Merge into <select data-mrg="${r.gid}"><option value="">choose a filament</option>${G.map(g=>`<option value="${g.gid}">${esc(this.filLabel(g))}</option>`).join('')}</select></label>`:''},
+  mergeFil(gid,into){const A=this.group(gid),B=this.group(into);if(!A.length||!B.length||gid===into)return false;const b=B[0];
+    A.forEach(t=>{t.mfr=b.mfr;t.mat=b.mat;t.fil=b.fil});this.sync();this.dedupe();delete this.open['nz:'+gid];delete this.open['nz:'+into];this.touch();return true},
   removeFilament(gid){const G=this.group(gid);if(!G.length)return;const T=new Set(G.map(t=>t.id)),cs=this.of('color').filter(c=>T.has(c.tid));
     if(!confirm(`Delete ${this.filLabel(G[0])} from all nozzles${cs.length?', with its colors':''}?`))return;this.drop(new Set([...G,...cs].map(x=>x.id)));this.touch()},
   remove(r){
@@ -2010,10 +2017,12 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
     if(r&&this.pending[step])this.autoApply(r,step,this.pending[step]);
     LOCAL.soon();this.render()},
   // a step opened from a row of the table: that row becomes the one picked, on its printer
-  goRow(id,step){const r=this.row(id),kind=this.kindOf(step);if(!r||!kind||r.kind!==kind)return;
-    if(window.Bench&&r.printer&&r.printer!==Bench.cur&&this.PRINTERS.includes(r.printer))Bench.switchTo(r.printer);
+  goRow(id,step){const r=this.row(id),kind=this.kindOf(step);if(!r||!kind||r.kind!==kind)return true;
+    if(window.Bench&&r.printer&&r.printer!==Bench.cur&&this.PRINTERS.includes(r.printer)){const was=Bench.cur;
+      if(!confirm(`${this.label(r)} is on the ${r.printer}. You're working on the ${was}.\n\nSwitch to the ${r.printer} to open ${this.title(step)}? The ${was}'s entries and picks are kept, and come back when you switch back.`))return false;
+      Bench.switchTo(r.printer);Bench.back=was}
     const nz=r.kind==='printer'?r.id:r.nid;if(nz&&this.row(nz))this.useNozzle(nz);
-    if(r.kind==='plate')this.cur.plate=r.id;this.choose(step,r.id)},
+    if(r.kind==='plate')this.cur.plate=r.id;this.choose(step,r.id);return true},
   initPanels(){
     for(const [kind,K] of Object.entries(this.KINDS))for(const step of K.steps){
       const pg=document.getElementById('p-'+step);if(!pg)continue;
@@ -2081,7 +2090,7 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
       if(t.dataset.nzok){this.applyOff(t.dataset.nzok,t.closest('td').querySelector('.tk-offs'));return}
       if(t.dataset.delf){this.removeFilament(t.dataset.delf);return}
       if(tr&&t.dataset.step){this.openEdit(tr.dataset.r,t.dataset.step);return}
-      const go=tr&&t.closest('a[href^="#"]');if(go){this.goRow(tr.dataset.r,go.getAttribute('href').slice(1));return}
+      const go=tr&&t.closest('a[href^="#"]');if(go){if(!this.goRow(tr.dataset.r,go.getAttribute('href').slice(1)))ev.preventDefault();return}
       if(tr&&t.dataset.del){const r=this.row(tr.dataset.r);if(r)this.remove(r)}
     });
     box.addEventListener('focusin',ev=>{const t=ev.target;if(t.tagName==='INPUT'&&t.dataset.f)t.dataset.was=t.value});
@@ -2096,6 +2105,9 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
       if(t.dataset.filt==='p'){this.filt.p=t.value;this.render();return}
       if(t.dataset.filt==='v'){this.filt.v=t.checked;this.render();return}
       if(t.dataset.filt==='pl'){this.setPlate(this.row(t.value));LOCAL.soon();this.render();return}
+      if(t.dataset.mrg){const a=this.group(t.dataset.mrg)[0],b=t.value&&this.group(t.value)[0];if(!a||!b)return;
+        const n=x=>this.group(x.gid).reduce((s,r)=>s+Object.keys(r.st||{}).length,0);
+        if(confirm(`Merge ${this.filLabel(a)} into ${this.filLabel(b)}?\n\nIts nozzle rows, colors and records (${n(a)}) join ${this.filLabel(b)}, and the name ${this.filLabel(a)} goes away. Where both have the same step on a nozzle, the later one is kept and the other value goes in the note.`))this.mergeFil(a.gid,b.gid);else t.value='';return}
       const oe=t.dataset.off&&t.closest('.tk-offs[data-gid]');if(oe){this.offPick(oe,this.offOf(oe));return}   // kept until Apply
       const tr=t.closest('tr[data-r]');if(!tr||!t.dataset.f)return;
       const r=this.row(tr.dataset.r);if(!r)return;
@@ -2118,7 +2130,7 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
     dlg.querySelector('.cancel').onclick=()=>dlg.close();
     dlg.querySelector('.td-today').onclick=()=>{f.querySelector('[name=tdd]').value=this.today()};
     dlg.querySelector('.td-clear').onclick=()=>{f.querySelectorAll('input[name=tds]').forEach(el=>el.checked=el.value==='');f.querySelector('[name=tdd]').value='';f.querySelector('[name=tdv]').value=''};
-    dlg.addEventListener('click',ev=>{if(ev.target.tagName!=='A')return;const e=this.edit;dlg.close();if(e)this.goRow(e.id,e.step)});
+    dlg.addEventListener('click',ev=>{if(ev.target.tagName!=='A')return;const e=this.edit;dlg.close();if(e&&!this.goRow(e.id,e.step))ev.preventDefault()});
     this.render();
   }
 };
@@ -2318,7 +2330,7 @@ window.EntryLocal=LOCAL;
 
 // ---------------- working on both printers at once. Each printer keeps its own copy of every calculator and builder entry
 // and of the rows picked in the Track boxes; the switch in the header stores one and puts the other back. Tracker rows are shared.
-const BENCH={mem:{cur:'',slots:{}},note:'',SEL:['machine','printer','type','color','port'],
+const BENCH={mem:{cur:'',slots:{}},note:'',back:'',SEL:['machine','printer','type','color','port'],
   get cur(){if(!this.mem.cur){const m=TRACK.row(TRACK.cur.machine),n=TRACK.row(TRACK.cur.printer);this.mem.cur=(m&&m.printer)||(n&&n.printer)||'X2D'}return this.mem.cur},
   other(){return TRACK.PRINTERS.find(p=>p!==this.cur)},
   snap(){const s={blob:MVS.mem,dims:DIMS.mem,flow:FLOW.mem,tools:IO.tools(),orca:window.OrcaSettings?window.OrcaSettings.saved():null,sel:{}};
@@ -2329,7 +2341,7 @@ const BENCH={mem:{cur:'',slots:{}},note:'',SEL:['machine','printer','type','colo
     return out},
   switchTo(p){if(!TRACK.PRINTERS.includes(p)||p===this.cur)return;LOCAL.flush();
     const was=this.cur,s=this.mem.slots[p],ready=LOCAL.ready;
-    this.mem.slots[was]=this.snap();delete this.mem.slots[p];this.mem.cur=p;this.note='';LOCAL.ready=false;
+    this.mem.slots[was]=this.snap();delete this.mem.slots[p];this.mem.cur=p;this.note='';this.back='';LOCAL.ready=false;
     try{
       // a file loaded into a tool belongs to the printer it was loaded for
       document.querySelectorAll('.toolbox input[type=file]').forEach(el=>{if(el.files&&el.files.length){el.value='';el.dispatchEvent(new Event('change',{bubbles:true}))}});
@@ -2358,6 +2370,7 @@ const BENCH={mem:{cur:'',slots:{}},note:'',SEL:['machine','printer','type','colo
     const parts=[[p,0],[nz?`${nz.nozzle} ${nz.flow||'Standard'}${nz.printer==='X2D'?(nz.side==='R'?' right':' left'):''}`:'no nozzle',!nz],[pl?pl.name:'no plate',!pl],[ty?TRACK.filLabel(ty)+(co?' · '+co.color:''):'no filament',!ty]];
     const t=`Working on: ${parts.map(x=>x[0]).join(' · ')}. Click to change.\n`+(w.length?`In progress on the ${p}: ${w.map(o=>o.s.toUpperCase()).join(', ')}`:`Nothing in progress on the ${p}`)+(wo.length?`\nIn progress on the ${this.other()}: ${wo.map(o=>o.s.toUpperCase()).join(', ')}`:'');
     el.innerHTML=`<span class="bl">Working on</span><button type="button" class="setup" data-setup="1" title="${esc(t)}" aria-haspopup="dialog">${parts.map(([x,none])=>`<span${none?' class="none"':''}>${esc(x)}</span>`).join('<i>·</i>')}${w.length?`<span class="bw">◐ ${w.length}</span>`:''}</button>`+
+      (this.back&&this.back!==p?`<span class="bback">Switched from the ${esc(this.back)} <button type="button" data-bench="${esc(this.back)}" title="Put the ${esc(this.back)} back as you left it">Back to the ${esc(this.back)}</button></span>`:'')+
       (this.note?`<span class="bwarn" title="${esc(`You're working on the ${this.cur}. To keep this file's entries with the ${this.note}, switch to the ${this.note} and load the file again.`)}">File is for the ${esc(this.note)}</span>`:'')},
   // the chooser behind the header: four short lists, changed in place
   setupHTML(){const {p,nz,pl,ty,co}=this.setup(),o=TRACK.opts.bind(TRACK);
