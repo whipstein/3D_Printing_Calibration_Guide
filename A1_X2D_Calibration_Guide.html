@@ -2009,6 +2009,11 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
     if(r&&kind==='type')this.useNozzle(r.nid);if(r&&kind==='color')this.cur.type=r.tid||this.cur.type;if(r&&kind==='plate')this.setPlate(r);this.cpick={};
     if(r&&this.pending[step])this.autoApply(r,step,this.pending[step]);
     LOCAL.soon();this.render()},
+  // a step opened from a row of the table: that row becomes the one picked, on its printer
+  goRow(id,step){const r=this.row(id),kind=this.kindOf(step);if(!r||!kind||r.kind!==kind)return;
+    if(window.Bench&&r.printer&&r.printer!==Bench.cur&&this.PRINTERS.includes(r.printer))Bench.switchTo(r.printer);
+    const nz=r.kind==='printer'?r.id:r.nid;if(nz&&this.row(nz))this.useNozzle(nz);
+    if(r.kind==='plate')this.cur.plate=r.id;this.choose(step,r.id)},
   initPanels(){
     for(const [kind,K] of Object.entries(this.KINDS))for(const step of K.steps){
       const pg=document.getElementById('p-'+step);if(!pg)continue;
@@ -2076,6 +2081,7 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
       if(t.dataset.nzok){this.applyOff(t.dataset.nzok,t.closest('td').querySelector('.tk-offs'));return}
       if(t.dataset.delf){this.removeFilament(t.dataset.delf);return}
       if(tr&&t.dataset.step){this.openEdit(tr.dataset.r,t.dataset.step);return}
+      const go=tr&&t.closest('a[href^="#"]');if(go){this.goRow(tr.dataset.r,go.getAttribute('href').slice(1));return}
       if(tr&&t.dataset.del){const r=this.row(tr.dataset.r);if(r)this.remove(r)}
     });
     box.addEventListener('focusin',ev=>{const t=ev.target;if(t.tagName==='INPUT'&&t.dataset.f)t.dataset.was=t.value});
@@ -2112,7 +2118,7 @@ const TRACK={mem:{rows:[],cur:{}},dirty:false,box:null,edit:null,filt:{p:'',q:''
     dlg.querySelector('.cancel').onclick=()=>dlg.close();
     dlg.querySelector('.td-today').onclick=()=>{f.querySelector('[name=tdd]').value=this.today()};
     dlg.querySelector('.td-clear').onclick=()=>{f.querySelectorAll('input[name=tds]').forEach(el=>el.checked=el.value==='');f.querySelector('[name=tdd]').value='';f.querySelector('[name=tdv]').value=''};
-    dlg.addEventListener('click',ev=>{if(ev.target.tagName==='A')dlg.close()});
+    dlg.addEventListener('click',ev=>{if(ev.target.tagName!=='A')return;const e=this.edit;dlg.close();if(e)this.goRow(e.id,e.step)});
     this.render();
   }
 };
