@@ -4413,11 +4413,11 @@ function firstedge(box) {
 function firstnarrow(box) {
   const R = T.FLN.rows;
   box.innerHTML = `<h4>Narrow-area plate builder</h4>
-  <p class="tnote">One-layer pieces (under 1 g each), one row per way of giving the first layer more plastic, each with its settings as per-object settings and its row name raised one layer on the bar at the back. From the left, each piece has ribs 1.5, 2, 2.5, 3, 4 and 6 mm wide, then a pad with a voronoi patch at the front: ten holes of different sizes, eight with rounded corners and the webs between them as wide as you enter below (1.25 mm by default), and two round ones that come closest to their neighbours at single points, 1.3 to 2 mm across, so gap fill there is threads along the webs and dots at those pinches, as on a voronoi part; and a plain area behind it; a 2 × 2 mm post 20 layers high in the back left corner lifts it off the plate. <i>BOT</i> puts the ratio in the bottom surface flow ratio, as the first plate did; <i>FIRST</i> puts it in the first layer flow ratio instead, which also reaches the walls and gap fill; <i>EF</i> is FIRST with the elephant foot compensation below; the last row is FIRST with the other wall generator: <i>ARACHNE</i>, or <i>CLASSIC</i> if your process uses Arachne. Every row has its wall generator set, the others the one in your process, so the plate doesn't depend on it. Enter the first layer height and layer height of your process preset; everything else comes from your presets.</p>
+  <p class="tnote">One-layer pieces (under 1 g each), one row per way of giving the first layer more plastic, each with its settings as per-object settings and its row name raised one layer on the bar at the back. From the left, each piece has ribs 1.5, 2, 2.5, 3, 4 and 6 mm wide, then a pad with a voronoi patch at the front: ten holes of different sizes, eight with rounded corners and the webs between them as wide as you enter below (1.25 mm by default), and two round ones that come closest to their neighbours at single points, 1.3 to 2 mm across, so gap fill there is threads along the webs and dots at those pinches, as on a voronoi part; and a plain area behind it; a 2 × 2 mm post 20 layers high in the back left corner lifts it off the plate. <i>BOT</i> puts the ratio in the bottom surface flow ratio, as the first plate did; <i>FIRST</i> puts it in the first layer flow ratio instead, which also reaches the walls and gap fill; <i>EF</i> is FIRST with the elephant foot compensation below, less than your process's (0 by default); the last row is FIRST with the other wall generator: <i>ARACHNE</i>, or <i>CLASSIC</i> if your process uses Arachne. Every row has its wall generator set, the others the one in your process, so the plate doesn't depend on it. Enter the first layer height and layer height of your process preset; everything else comes from your presets.</p>
   <label>Flow ratio (step 3) <input data-k="r" value="1.10"></label>
   <label>Wall generator in your process <select data-k="gen"><option value="classic">Classic</option><option value="arachne">Arachne</option></select></label> <span class="genmsg tnote"></span>
   <div>${R.map(([k, , d]) => `<label><input type="checkbox" data-row="${k}"${k === 'alt' ? '' : ' checked'} style="width:auto"> <span data-rowname="${k}">${d}</span></label>`).join(' ')}</div>
-  <label>Elephant foot compensation for EF, mm <input data-k="ef" value="0"></label>
+  <label>Elephant foot compensation for EF, mm <input data-k="ef" value="0"></label> <span class="efmsg tnote"></span>
   <label>Web width of the voronoi patch, mm <input data-k="web" value="${T.FLN.web}"></label>
   <label>First layer height mm <input data-k="h" value="0.2"></label>
   <label>Layer height mm <input data-k="L" value="0.2"></label>
@@ -4429,6 +4429,7 @@ function firstnarrow(box) {
   // the process's wall generator: from the settings file when it is loaded, else as picked here
   box.addEventListener('oschange', () => show());
   const fileGen = () => { const g = OS.cur && OS.cur.cfg && [].concat(OS.cur.cfg.wall_generator)[0]; return T.FLN.gens[g] ? g : null; };
+  const fileEF = () => { const v = OS.cur && OS.cur.cfg && parseFloat([].concat(OS.cur.cfg.elefant_foot_compensation)[0]); return isFinite(v) ? v : null; };
   function show() {
     const fg = fileGen(), sel = q('[data-k=gen]'); if (fg) sel.value = fg; sel.disabled = !!fg;
     const gen = sel.value, other = T.FLN.gens[T.FLN.gens[gen][2]];
@@ -4444,6 +4445,13 @@ function firstnarrow(box) {
     if (!(num('L') >= 0.05 && num('L') <= 0.4)) errs.push('Layer height must be 0.05–0.4 mm, the same as in your process preset.');
     if (rs.length) plate = `${T.FLN.W} × ${rs.length * (T.FLN.D + 8) - 8} mm, ${rs.length} piece${rs.length > 1 ? 's' : ''}`;
     if (!errs.length && !rs.includes('bot')) warn.push('Without BOT, the plate has no piece printed the way your first plate was.');
+    // EF is FIRST with less elephant foot compensation than the process: compare with the settings file when one is loaded
+    const pe = fileEF(), ef = num('ef');
+    q('.efmsg').textContent = pe == null ? '(less than in your process: Process → Quality → Precision → Elephant foot compensation; 0 turns it off)' : `(your process: ${pe} mm; use less, 0 turns it off)`;
+    if (rs.includes('ef') && pe != null && ef >= 0 && ef <= 0.5) {
+      if (pe === 0) warn.push('Your process has no elephant foot compensation, so EF would print like FIRST: leave the EF row out.');
+      else if (ef >= pe) warn.push(`EF is meant to draw the first layer\'s outline in less than your process does (${pe} mm), to show whether that closes the gaps. At ${ef} mm it draws it in ${ef === pe ? 'as much' : 'further'}, which opens them: use less, 0 by default.`);
+    }
     q('.plan1').innerHTML = (errs.length ? `<div class="err">${errs.join('<br>')}</div>` : `<p class="tnote">Plate ${plate}.</p>`) + (warn.length ? `<div class="warn">${warn.join('<br>')}</div>` : '');
     return !errs.length;
   }
