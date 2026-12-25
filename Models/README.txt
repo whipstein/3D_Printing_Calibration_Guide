@@ -11,7 +11,7 @@ First_Layer_Patch_30x30x0p20_mm.stl        Set A: A2, A5
   don't adjust the gap to make a caliper read 0.20.
 
 Measurement_Cross_40mm.stl
-Measurement_Cross_150mm.stl                 Set B: B7 without a CaliLantern, C5, E3
+Measurement_Cross_150mm.stl                 Set B: B8 without a CaliLantern, C5, E3
   Plus-shaped, arms 10 mm wide, 6 mm tall; X and Y engraved on top.
   Outside jaws fully seated on the two flat end faces of each arm, X and Y
   separately, 3-5 readings each. The 0.6 mm chamfer at the bottom of each
@@ -21,9 +21,9 @@ Measurement_Cross_150mm.stl                 Set B: B7 without a CaliLantern, C5,
 
 Flare_Block_30x30x10_mm.stl
 Verification_Block_30x30x10_mm.stl
-Verification_Ring_OD30_ID20_H10_mm.stl      (no longer used in B7)
-  B7 now takes contour and holes from the CaliLantern and the Orca Tolerance
-  Test, and elephant foot from the gauge plate that the guide's B7 builder makes.
+Verification_Ring_OD30_ID20_H10_mm.stl      (no longer used in B8)
+  B8 now takes contour and holes from the CaliLantern and the Orca Tolerance
+  Test, and elephant foot from the gauge plate that the guide's B8 builder makes.
 
 Verification_Z_Pillar_10x10x20_mm.stl
 Verification_Z_Pillar_10x10x80_mm.stl      Set A: A8 (optional)
@@ -45,7 +45,7 @@ Orca Tolerance Test (built in): Prepare > right-click plate > Add Handy Model.
 
 CN3D_Shrinkage_Bar_150mm.stl
 CN3D_Shrinkage_Bar_200mm.stl
-CN3D_Shrinkage_Bar_270mm.stl                Set B: B7, C3A shrinkage (CC BY-NC-SA 4.0, CN3D)
+CN3D_Shrinkage_Bar_270mm.stl                Set B: B8, C3A shrinkage (CC BY-NC-SA 4.0, CN3D)
   https://docs.cn3d.eu/en/calibration/shrinkage. 150 x 25, 200 x 30, 270 x 35, all
   4 mm thick. Measure the straight end faces at mid-height.
 
@@ -53,12 +53,12 @@ Surface_Finish_Speed_Test_ordnerino.stl     Set F: F1 (CC BY-NC 4.0, ordnerino)
   https://www.printables.com/model/749906-surface-finish-speed-test. 107 x 56 x 30.
   Geometry only: set the speeds as F1 describes.
 
-Overhang_Test_tomi3d.3mf                    Set B: B8A overhangs (CC BY-NC 4.0, tomi3d)
+Overhang_Test_tomi3d.3mf                    Set B: B9A overhangs (CC BY-NC 4.0, tomi3d)
   https://www.printables.com/model/126029-overhang-test, as downloaded. 103 x 103 x 55, four sides,
   10 to 80 deg from vertical in 10 deg steps, steeper toward the top.
 
 Bridge_Test_0.5-10_DanZbo.stl (+ Beginner_0.5-3, Pro_3.5-6.5, Expert_7-10)
-                                            Set B: B8A bridges (CC BY 4.0, DanZbo)
+                                            Set B: B9A bridges (CC BY 4.0, DanZbo)
   https://www.printables.com/model/109216-bridge-test-fast-low-cost-ender-3.
   Full test 106 x 100 x 8, or one of its three parts.
 
@@ -78,13 +78,13 @@ Variable_Retraction_Test_vietquocnguyen.stl Set B: B6 (CC BY, Viet Nguyen)
   designer's Retraction_Test_v2.stl). 20 x 170 x 15.4, five pillars with
   10/20/40/80 mm gaps; optional check of longer travels at the chosen length.
 
-Support_Removal_Test_UncleJessy.3mf         Set B: B9 supports (public domain, Uncle Jessy)
+Support_Removal_Test_UncleJessy.3mf         Set B: B10 supports (public domain, Uncle Jessy)
   https://www.printables.com/model/1038477-support-removal-test-no-more-stuck-supports
   (the designer's Test All Options.3mf). 11 plates, support top Z distance
   0.20-0.40 mm per object. Holds the designer's Elegoo presets: use the geometry
   with your own presets and check each copy keeps its override.
 
-Ironing_Flow_Calibration_TreeFiddy_60mms.3mf No longer used: flow only; the B8 plate builder tests speed and flow (CC BY 4.0, Tree Fiddy)
+Ironing_Flow_Calibration_TreeFiddy_60mms.3mf No longer used: flow only; the B9 plate builder tests speed and flow (CC BY 4.0, Tree Fiddy)
   https://www.printables.com/model/1356734-orca-slicer-basic-ironing-calibration
   (the designer's ironing-flow-calibration-universal-60mms.3mf). Five copies,
   ironing flow 5/10/15/20/25% at 60 mm/s per object.
