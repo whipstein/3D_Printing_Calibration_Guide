@@ -5,7 +5,12 @@ All dimensions in millimetres. Import into your current printer/filament/process
 presets at 100% scale. The STLs contain geometry only.
 
 First_Layer_Patch_30x30x0p20_mm.stl        Set A: A2, A5
-  30 x 30 x 0.20. First layer height 0.20, exactly ONE layer in Preview.
+First_Layer_Patch_50x50x0p20_mm.stl        Set A: A2, A5 (same patch, 50 x 50)
+  30 x 30 (or 50 x 50) x 0.20, with a 2 x 2 mm post 4.00 high in the back
+  left corner (20 layers at 0.20) to lift the patch off the plate. First
+  layer height 0.20: the square is exactly ONE layer in Preview, the post
+  starts on layer 2. A small inner-wall loop under the post on layer 1 is
+  normal.
   No raft (Raft layers = 0), brim or ironing. Start at bed center; five
   positions only to check bed coverage. Judge joined lines and adhesion;
   don't adjust the gap to make a caliper read 0.20.
