@@ -15,6 +15,14 @@ First_Layer_Patch_50x50x0p20_mm.stl        Set A: A2, A5 (same patch, 50 x 50)
   positions only to check bed coverage. Judge joined lines and adhesion;
   don't adjust the gap to make a caliper read 0.20.
 
+PA_Check_Piece_47x22x10_mm.stl              Set B: B3 (and C2)
+  47 x 22 x 10 block: a 60 degree point, a 150 degree corner either side of
+  it, four square outside corners, one inside corner, and a back wall bowed
+  out 2 mm. Print with the K you chose and your production settings. Seam
+  position Aligned hides the seam in the inside corner; set it to Back on
+  the piece and it runs up the middle of the bowed back wall. Bulging corners: K up a step; a gap after the corners
+  or a seam opening into a groove: K down a step.
+
 Measurement_Cross_40mm.stl
 Measurement_Cross_150mm.stl                 Set B: B8 without a CaliLantern, C5, E3
   Plus-shaped, arms 10 mm wide, 6 mm tall; X and Y engraved on top.
