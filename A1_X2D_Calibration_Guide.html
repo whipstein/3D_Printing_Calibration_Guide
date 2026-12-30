@@ -98,7 +98,7 @@ figcaption .cred{display:block;color:var(--mut);font-size:11.5px;margin-top:4px}
 @media (max-width:860px){.toolbox .grid{grid-template-columns:1fr}}
 .ti.sub{padding-left:46px;font-size:12.5px;color:var(--mut)}
 .calcbox .grp{margin:6px 0 10px}.calcbox .cnote{font-size:13px;color:var(--mut);margin:0 0 6px}
-.calcbox button.clr{font:inherit;font-size:13px;padding:3px 10px;border:1px solid #c3ced6;border-radius:5px;background:#fff;cursor:pointer;margin-left:10px}
+.calcbox button.clr{font:inherit;font-size:13px;padding:3px 10px;border:1px solid #c3ced6;border-radius:5px;background:#fff;cursor:pointer;margin-left:10px}.calcbox button.rm{font:inherit;font-size:13px;line-height:1;padding:1px 6px;border:1px solid #c3ced6;border-radius:4px;background:#fff;color:var(--mut);cursor:pointer}.calcbox .runs{font-size:13px;margin:0 0 6px;padding:6px 10px;background:#eef6f3;border-radius:6px}.calcbox .runs button.clr{margin-left:6px}
 .toolbox .tplbox{background:#fff;border:1px solid #cfe2dc;border-radius:6px;padding:8px 10px;margin:6px 0 10px}
 .toolbox .tplbox button{padding:2px 8px;font-size:13px}
 :root{--e:#9a4a1c}.tE{background:var(--e)}.cn.sE{background:var(--e)}.sE .tag{background:var(--e)}
@@ -455,7 +455,7 @@ h2.optr{border-top:1px solid var(--line);padding-top:22px;margin-top:30px}
 <p>Polymaker PLA Pro on the X2D at 230 °C (top of the maker's range), chosen for speed. That is a reasonable choice when you print fast; confirm stringing in B6.</p>
 <h3>Pitfalls</h3>
 <ul><li>The tower is printed slowly. A temperature that looks best slowly may be too cold at production speed; B2 checks that.</li>
-<li>Appearance isn't strength. If parts are structural, include a snap test.</li></ul></div><h3>Sources</h3><ul class="src"><li><a class="ext" href="https://github.com/OrcaSlicer/OrcaSlicer/wiki/temp_calib" target="_blank" rel="noopener">OrcaSlicer wiki: Temperature calibration</a></li><li><a class="ext" href="https://www.thingiverse.com/thing:2729076" target="_blank" rel="noopener">gaaZolee: Smart compact temperature calibration tower (Thingiverse 2729076, CC BY-SA): the tower OrcaSlicer generates</a></li><li><a class="ext" href="https://www.cnckitchen.com/blog/extrusion-system-benchmark-tool-for-fast-prints" target="_blank" rel="noopener">CNC Kitchen: Extrusion system benchmark tool</a></li></ul><p class="more"><a href="#b1">← Back to step by step</a></p><div class="pn"><a class="prev" href="#b0">← B0 · Prepare the filament preset</a><a class="next" href="#b2">B2 · Max volumetric speed (CNC Kitchen blob test) →</a></div></section><section class="page" id="p-b2" data-page="b2"><div class="crumb"><span class="cg">Filament</span> › <a href="#B">Set B · New filament type</a> › B2</div><h1><span class="tag tB">B2</span> Max volumetric speed (CNC Kitchen blob test)</h1><div class="tabs"><a href="#B">Overview</a><a class="on" href="#b2">Step by step</a><a class="" href="#b2-more">Background</a></div><div class="sum"><b>In short:</b> Extrude 200 mm blobs at rising flow, weigh each, find where delivery drops below 95%, set MVS 10–20% lower.</div><details class="spbox" data-sp="b2" open><summary>Starting point</summary><div class="sp-body"></div></details><div class="blk"><div class="bn">1</div><div class="bb"><h2>Print</h2><p>No model. Use the <b>blob G-code generator</b> below. For each filament: download the 200 × 200 × 0.2 mm base cube, slice it in OrcaSlicer with that filament and export the plate sliced file; the generator keeps that slice's start and end code and settings and replaces the cube with the blobs. That is how your original blob file was made.</p><div class="toolbox" data-anchor="gen" data-tool="blobgen"></div></div></div><div class="blk"><div class="bn">2</div><div class="bb"><h2>Set up the test</h2><table class=""><tr><th>Where</th><th>Setting</th><th>Value</th></tr><tr><td>Generator</td><td>Nozzle temperature(s)</td><td>Filled in from the template when you load it; should be your B1 value. Up to three, comma-separated, for side-by-side columns. A yellow warning shows if the template's temperature isn't among them</td></tr><tr><td>Generator</td><td>Flows</td><td>From well below to past the expected limit (e.g., 10, 20, 25 … 50), then a second run with finer steps around the drop. The material buttons (<i>Typical starting ranges</i>) hold a range for a 0.4 mm nozzle and the material's usual density; the fields fill in from the filament in the header until you pick another material or type your own</td></tr><tr><td>Generator</td><td>Template</td><td>Your sliced base cube for the filament under test (load it each time you open the page; nothing is saved)</td></tr><tr><td>Generator</td><td>Bed temperature</td><td>Blank keeps the template's (from your filament preset)</td></tr><tr><td>Generator</td><td>Blob length / rise / prime / pause</td><td>200 mm / 10 mm / 20 mm / 3 s. Before each blob the printer waits for the nozzle to return to temperature, then pauses 3 s</td></tr><tr><td>Printer</td><td>A1 or X2D</td><td>Whichever printer you sliced the base cube for. X2D: left (main) nozzle</td></tr><tr><td>Printer</td><td>Plate</td><td>Clean textured PEI; blobs land in a column at X 108, up to six 35 mm apart. More than six flows are shared out over two to four columns (7 flows: 4 + 3), and each temperature gets its own; the plan table shows each column</td></tr></table></div></div><div class="blk"><div class="bn">3</div><div class="bb"><h2>Evaluate and measure</h2><ol><li>Open the downloaded file in OrcaSlicer. It opens in Preview, already sliced, with the filament from your template slice selected. <b>Don't change any preset</b>: that throws the slice away. Click <b>Print plate</b>, map filament 1 to the slot holding that spool, and send.</li><li>Keep blobs in order as you remove them: columns left to right, each from front to back, lowest flow first (the order in the plan table).</li><li>Cool, then weigh each blob on a 0.001 g scale.</li><li>Enter the masses in the calculator below (the flows are kept in this browser; on another computer, load the test file there first to restore them): delivery D = blob mass ÷ lowest-flow blob mass.</li><li>Q95 = highest flow with D ≥ 0.95. Repeat the two blobs on either side of it to confirm.</li></ol><h3 class="wl">What to look for</h3><div class="figs"><figure class="wide"><svg viewBox="0 0 520 230" class="dg" font-family="sans-serif" font-size="12"><rect x="302" y="20" width="31.5" height="171" fill="#d8efe6"/><line x1="50" y1="74" x2="482" y2="74" stroke="#b03030" stroke-dasharray="5 4"/><text x="482" y="69" text-anchor="end" fill="#b03030">95% delivery</text><polyline points="95,29 140,29 185,29.89999999999995 230,30.800000000000026 275,33.5 320,38.0 365,73.10000000000005 410,113.60000000000005 455,173" fill="none" stroke="#0b6a8a" stroke-width="2.5"/><circle cx="95" cy="29" r="3.5" fill="#0b6a8a"/><circle cx="140" cy="29" r="3.5" fill="#0b6a8a"/><circle cx="185" cy="29.89999999999995" r="3.5" fill="#0b6a8a"/><circle cx="230" cy="30.800000000000026" r="3.5" fill="#0b6a8a"/><circle cx="275" cy="33.5" r="3.5" fill="#0b6a8a"/><circle cx="320" cy="38.0" r="3.5" fill="#0b6a8a"/><circle cx="365" cy="73.10000000000005" r="3.5" fill="#0b6a8a"/><circle cx="410" cy="113.60000000000005" r="3.5" fill="#0b6a8a"/><circle cx="455" cy="173" r="3.5" fill="#0b6a8a"/><line x1="365" y1="74" x2="365" y2="191" stroke="#b03030"/><text x="369" y="182" fill="#b03030">Q95 ≈ 35</text><text x="317.75" y="146" text-anchor="middle" fill="#0d6b62" font-size="11" font-weight="700">MVS</text><text x="317.75" y="159" text-anchor="middle" fill="#0d6b62" font-size="10">28–31.5</text><line x1="50" y1="191" x2="482" y2="191" stroke="#567"/><line x1="50" y1="20" x2="50" y2="191" stroke="#567"/><text x="50" y="206" text-anchor="middle" font-size="11">0</text><text x="140" y="206" text-anchor="middle" font-size="11">10</text><text x="230" y="206" text-anchor="middle" font-size="11">20</text><text x="320" y="206" text-anchor="middle" font-size="11">30</text><text x="410" y="206" text-anchor="middle" font-size="11">40</text><text x="45" y="33" text-anchor="end" font-size="11">100%</text><text x="45" y="78" text-anchor="end" font-size="11">95%</text><text x="45" y="123" text-anchor="end" font-size="11">90%</text><text x="45" y="168" text-anchor="end" font-size="11">85%</text><text x="266" y="223" text-anchor="middle" font-size="12">commanded flow, mm³/s</text></svg><figcaption>Blob test result: delivery stays near 100%, then falls. Q95 is the last flow at or above 95%; MVS sits 10–20% below it (green). Values are your PLA Pro example.<span class="cred">Diagram drawn for this guide</span></figcaption></figure><figure class=""><img src="https://raw.githubusercontent.com/OrcaSlicer/OrcaSlicer_WIKI/main/images/MVF/mvf_measurement_point.png" alt="max flow tower" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'offline',textContent:'Image loads from the OrcaSlicer wiki when you are online'}))"><figcaption>Fallback (no scale): Orca max-flow tower. Sheen change low down is not the limit; take the height where walls start to deteriorate.<span class="cred"><a href="https://github.com/OrcaSlicer/OrcaSlicer/wiki/volumetric_speed_calib" target="_blank" rel="noopener">OrcaSlicer wiki: max volumetric speed</a></span></figcaption></figure></div></div></div><div class="blk"><div class="bn">4</div><div class="bb"><h2>Update settings</h2><table class=""><tr><th>Where</th><th>Setting</th><th>New value</th></tr><tr><td>Filament → Volumetric speed limitation</td><td>Max volumetric speed</td><td>0.80 × Q95 (best surface) up to 0.90 × Q95 (if a fast part proves it)</td></tr><tr><td>Set B record</td><td>Q95, temperature, margin</td><td>Write down</td></tr></table></div></div><div class="calcbox" data-anchor="calc" data-calc="mvs"></div><div class="pass"><span class="k">Pass</span> Fast real part at the new MVS: full walls, no thin or matte patches.</div><p class="more"><a href="#b2-more">Background: what this step does and how to read the result →</a></p><div class="pn"><a class="prev" href="#b1">← B1 · Nozzle temperature</a><a class="next" href="#b3">B3 · Flow dynamics (pressure advance) →</a></div></section><section class="page" id="p-b2-more" data-page="b2-more"><div class="crumb"><span class="cg">Filament</span> › <a href="#B">Set B · New filament type</a> › B2</div><h1><span class="tag tB">B2</span> Max volumetric speed (CNC Kitchen blob test)</h1><div class="tabs"><a href="#B">Overview</a><a class="" href="#b2">Step by step</a><a class="on" href="#b2-more">Background</a></div><div class="l3">
+<li>Appearance isn't strength. If parts are structural, include a snap test.</li></ul></div><h3>Sources</h3><ul class="src"><li><a class="ext" href="https://github.com/OrcaSlicer/OrcaSlicer/wiki/temp_calib" target="_blank" rel="noopener">OrcaSlicer wiki: Temperature calibration</a></li><li><a class="ext" href="https://www.thingiverse.com/thing:2729076" target="_blank" rel="noopener">gaaZolee: Smart compact temperature calibration tower (Thingiverse 2729076, CC BY-SA): the tower OrcaSlicer generates</a></li><li><a class="ext" href="https://www.cnckitchen.com/blog/extrusion-system-benchmark-tool-for-fast-prints" target="_blank" rel="noopener">CNC Kitchen: Extrusion system benchmark tool</a></li></ul><p class="more"><a href="#b1">← Back to step by step</a></p><div class="pn"><a class="prev" href="#b0">← B0 · Prepare the filament preset</a><a class="next" href="#b2">B2 · Max volumetric speed (CNC Kitchen blob test) →</a></div></section><section class="page" id="p-b2" data-page="b2"><div class="crumb"><span class="cg">Filament</span> › <a href="#B">Set B · New filament type</a> › B2</div><h1><span class="tag tB">B2</span> Max volumetric speed (CNC Kitchen blob test)</h1><div class="tabs"><a href="#B">Overview</a><a class="on" href="#b2">Step by step</a><a class="" href="#b2-more">Background</a></div><div class="sum"><b>In short:</b> Extrude 200 mm blobs at rising flow, weigh each, find where delivery drops below 95%, set MVS 10–20% lower.</div><details class="spbox" data-sp="b2" open><summary>Starting point</summary><div class="sp-body"></div></details><div class="blk"><div class="bn">1</div><div class="bb"><h2>Print</h2><p>No model. Use the <b>blob G-code generator</b> below. For each filament: download the 200 × 200 × 0.2 mm base cube, slice it in OrcaSlicer with that filament and export the plate sliced file; the generator keeps that slice's start and end code and settings and replaces the cube with the blobs. That is how your original blob file was made.</p><div class="toolbox" data-anchor="gen" data-tool="blobgen"></div></div></div><div class="blk"><div class="bn">2</div><div class="bb"><h2>Set up the test</h2><table class=""><tr><th>Where</th><th>Setting</th><th>Value</th></tr><tr><td>Generator</td><td>Nozzle temperature(s)</td><td>Filled in from the template when you load it; should be your B1 value. Up to three, comma-separated, for side-by-side columns. A yellow warning shows if the template's temperature isn't among them</td></tr><tr><td>Generator</td><td>Flows</td><td>From well below to past the expected limit (e.g., 10, 20, 25 … 50), then a second run with finer steps around the drop: the calculator adds the second run's flows to the first and keeps the blobs you've weighed. The material buttons (<i>Typical starting ranges</i>) hold a range for a 0.4 mm nozzle and the material's usual density; the fields fill in from the filament in the header until you pick another material or type your own</td></tr><tr><td>Generator</td><td>Template</td><td>Your sliced base cube for the filament under test (load it each time you open the page; nothing is saved)</td></tr><tr><td>Generator</td><td>Bed temperature</td><td>Blank keeps the template's (from your filament preset)</td></tr><tr><td>Generator</td><td>Blob length / rise / prime / pause</td><td>200 mm / 10 mm / 20 mm / 3 s. Before each blob the printer waits for the nozzle to return to temperature, then pauses 3 s</td></tr><tr><td>Printer</td><td>A1 or X2D</td><td>Whichever printer you sliced the base cube for. X2D: left (main) nozzle</td></tr><tr><td>Printer</td><td>Plate</td><td>Clean textured PEI; blobs land in a column at X 108, up to six 35 mm apart. More than six flows are shared out over two to four columns (7 flows: 4 + 3), and each temperature gets its own; the plan table shows each column</td></tr></table></div></div><div class="blk"><div class="bn">3</div><div class="bb"><h2>Evaluate and measure</h2><ol><li>Open the downloaded file in OrcaSlicer. It opens in Preview, already sliced, with the filament from your template slice selected. <b>Don't change any preset</b>: that throws the slice away. Click <b>Print plate</b>, map filament 1 to the slot holding that spool, and send.</li><li>Keep blobs in order as you remove them: columns left to right, each from front to back, lowest flow first (the order in the plan table).</li><li>Cool, then weigh each blob on a 0.001 g scale.</li><li>Enter the masses in the calculator below (the flows are kept in this browser; on another computer, load the test file there first to restore them): delivery D = blob mass ÷ lowest-flow blob mass.</li><li>Q95 = highest flow with D ≥ 0.95. Repeat the two blobs on either side of it to confirm.</li><li>More flows (a finer run around the drop, the repeats, or higher flows when every blob passed): generate a file with only those flows. The calculator adds them to the ones you've weighed, marked with their run, and averages a flow weighed twice. The baseline stays the lowest flow weighed, so print the new run with the same spool and temperature; adding the lowest flow to it checks that the baseline still holds. <b>×</b> removes a flow, and <i>Start over</i> keeps only the new run. A file for another filament or printer asks before it's added.</li></ol><h3 class="wl">What to look for</h3><div class="figs"><figure class="wide"><svg viewBox="0 0 520 230" class="dg" font-family="sans-serif" font-size="12"><rect x="302" y="20" width="31.5" height="171" fill="#d8efe6"/><line x1="50" y1="74" x2="482" y2="74" stroke="#b03030" stroke-dasharray="5 4"/><text x="482" y="69" text-anchor="end" fill="#b03030">95% delivery</text><polyline points="95,29 140,29 185,29.89999999999995 230,30.800000000000026 275,33.5 320,38.0 365,73.10000000000005 410,113.60000000000005 455,173" fill="none" stroke="#0b6a8a" stroke-width="2.5"/><circle cx="95" cy="29" r="3.5" fill="#0b6a8a"/><circle cx="140" cy="29" r="3.5" fill="#0b6a8a"/><circle cx="185" cy="29.89999999999995" r="3.5" fill="#0b6a8a"/><circle cx="230" cy="30.800000000000026" r="3.5" fill="#0b6a8a"/><circle cx="275" cy="33.5" r="3.5" fill="#0b6a8a"/><circle cx="320" cy="38.0" r="3.5" fill="#0b6a8a"/><circle cx="365" cy="73.10000000000005" r="3.5" fill="#0b6a8a"/><circle cx="410" cy="113.60000000000005" r="3.5" fill="#0b6a8a"/><circle cx="455" cy="173" r="3.5" fill="#0b6a8a"/><line x1="365" y1="74" x2="365" y2="191" stroke="#b03030"/><text x="369" y="182" fill="#b03030">Q95 ≈ 35</text><text x="317.75" y="146" text-anchor="middle" fill="#0d6b62" font-size="11" font-weight="700">MVS</text><text x="317.75" y="159" text-anchor="middle" fill="#0d6b62" font-size="10">28–31.5</text><line x1="50" y1="191" x2="482" y2="191" stroke="#567"/><line x1="50" y1="20" x2="50" y2="191" stroke="#567"/><text x="50" y="206" text-anchor="middle" font-size="11">0</text><text x="140" y="206" text-anchor="middle" font-size="11">10</text><text x="230" y="206" text-anchor="middle" font-size="11">20</text><text x="320" y="206" text-anchor="middle" font-size="11">30</text><text x="410" y="206" text-anchor="middle" font-size="11">40</text><text x="45" y="33" text-anchor="end" font-size="11">100%</text><text x="45" y="78" text-anchor="end" font-size="11">95%</text><text x="45" y="123" text-anchor="end" font-size="11">90%</text><text x="45" y="168" text-anchor="end" font-size="11">85%</text><text x="266" y="223" text-anchor="middle" font-size="12">commanded flow, mm³/s</text></svg><figcaption>Blob test result: delivery stays near 100%, then falls. Q95 is the last flow at or above 95%; MVS sits 10–20% below it (green). Values are your PLA Pro example.<span class="cred">Diagram drawn for this guide</span></figcaption></figure><figure class=""><img src="https://raw.githubusercontent.com/OrcaSlicer/OrcaSlicer_WIKI/main/images/MVF/mvf_measurement_point.png" alt="max flow tower" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'offline',textContent:'Image loads from the OrcaSlicer wiki when you are online'}))"><figcaption>Fallback (no scale): Orca max-flow tower. Sheen change low down is not the limit; take the height where walls start to deteriorate.<span class="cred"><a href="https://github.com/OrcaSlicer/OrcaSlicer/wiki/volumetric_speed_calib" target="_blank" rel="noopener">OrcaSlicer wiki: max volumetric speed</a></span></figcaption></figure></div></div></div><div class="blk"><div class="bn">4</div><div class="bb"><h2>Update settings</h2><table class=""><tr><th>Where</th><th>Setting</th><th>New value</th></tr><tr><td>Filament → Volumetric speed limitation</td><td>Max volumetric speed</td><td>0.80 × Q95 (best surface) up to 0.90 × Q95 (if a fast part proves it)</td></tr><tr><td>Set B record</td><td>Q95, temperature, margin</td><td>Write down</td></tr></table></div></div><div class="calcbox" data-anchor="calc" data-calc="mvs"></div><div class="pass"><span class="k">Pass</span> Fast real part at the new MVS: full walls, no thin or matte patches.</div><p class="more"><a href="#b2-more">Background: what this step does and how to read the result →</a></p><div class="pn"><a class="prev" href="#b1">← B1 · Nozzle temperature</a><a class="next" href="#b3">B3 · Flow dynamics (pressure advance) →</a></div></section><section class="page" id="p-b2-more" data-page="b2-more"><div class="crumb"><span class="cg">Filament</span> › <a href="#B">Set B · New filament type</a> › B2</div><h1><span class="tag tB">B2</span> Max volumetric speed (CNC Kitchen blob test)</h1><div class="tabs"><a href="#B">Overview</a><a class="" href="#b2">Step by step</a><a class="on" href="#b2-more">Background</a></div><div class="l3">
 <h3>What this step does</h3>
 <p>The hotend can only melt plastic so fast. Above that rate the extruder still pushes, but less material comes out than commanded: thin walls, gaps, weak parts. Max volumetric speed (MVS) caps the slicer so no feature asks for more than the hotend can deliver.</p>
 <h3>Why weigh instead of look</h3>
@@ -1195,64 +1195,121 @@ const MVS={boxes:[],mem:null,
   def(){return{when:null,margin:0.8,groups:[]}},
   get(){return this.load()||this.def()},
   set(st){this.save(st);this.boxes.forEach(b=>this.render(b))},
+  has:r=>String(r.m==null?'':r.m).trim()!=='',
+  // runs printed so far; entries from before runs were kept count as run 1
+  runs(st){return st.runs&&st.runs.length?st.runs:(st.groups.length?[{n:1,src:st.when||''}]:[])},
+  // one point per flow (blobs weighed more than once are averaged), lowest flow is the baseline
+  analyze(g){
+    const by=new Map();
+    g.rows.forEach(r=>{const q=+r.q,m=num({value:r.m});if(!isFinite(q)||!isFinite(m))return;const a=by.get(q)||[];a.push(m);by.set(q,a)});
+    const P=[...by].map(([q,a])=>({q,m:a.reduce((x,y)=>x+y,0)/a.length,n:a.length})).sort((a,b)=>a.q-b.q);
+    if(P.length<2)return{P};
+    const base=P[0].m;let q95=null,drop=false;
+    for(const p of P){if(p.m/base>=0.95)q95=p.q;else{drop=true;break}}
+    return{P,base,q95,drop};
+  },
   render(box){
-    const st=this.get();
-    let h=`<h4>Blob test calculator</h4><p class="cnote">${st.when?`Flows from ${esc(st.when)}. `:''}Entries are kept in this browser and restored when you reopen the guide. On another computer or browser, load the test file to restore its temperatures and flows.</p><label class="file">Test file <input type="file" accept=".3mf,.gcode.3mf" class="ldf"></label> <span class="ldm"></span>`;
+    const st=this.get(),runs=this.runs(st),multi=runs.length>1;
+    const from=multi?`Run ${runs.map(r=>r.n+(r.src?': '+esc(r.src):'')).join('; run ')}. `:(st.when?`Flows from ${esc(st.when)}. `:'');
+    let h=`<h4>Blob test calculator</h4><p class="cnote">${from}Entries are kept in this browser and restored when you reopen the guide. Generating or loading another test file adds its flows to these; weighed blobs are kept. On another computer or browser, load the test files to restore their temperatures and flows.</p><label class="file">Test file <input type="file" accept=".3mf,.gcode.3mf" class="ldf"></label> <span class="ldm"></span>`;
+    const L=st.last;
+    if(L&&L.kept)h+=`<div class="runs">Run ${L.n} added: ${L.added} new flow${L.added===1?'':'s'}${L.reused?`, ${L.reused} already listed and not yet weighed`:''}. The ${L.kept} blob${L.kept===1?'':'s'} you weighed before ${L.kept===1?'is':'are'} kept; ${L.base?'the baseline blob of this run is averaged with the earlier one':'the new blobs are compared with the lowest-flow blob weighed before (same spool and temperature)'}. <button type="button" class="clr fresh">Start over with only run ${L.n}</button></div>`;
     st.groups.forEach((g,gi)=>{
-      h+=`<div class="grp"><b>${g.temp?esc(g.temp)+' °C':'Test'}</b><table><tr><th>Commanded flow (mm³/s)</th><th>Blob mass (g)</th><th>Delivery</th></tr>`+
-        g.rows.map((r,ri)=>`<tr><td class="q" data-q="${r.q}">${esc(r.q)}</td><td><input data-g="${gi}" data-r="${ri}" data-f="m" value="${r.m}" placeholder="g"></td><td class="d"></td></tr>`).join('')+
+      h+=`<div class="grp"><b>${g.temp?esc(g.temp)+' °C':'Test'}</b><table><tr><th>Commanded flow (mm³/s)</th>${multi?'<th>Run</th>':''}<th>Blob mass (g)</th><th>Delivery</th><th></th></tr>`+
+        g.rows.map((r,ri)=>`<tr><td class="q" data-q="${r.q}">${esc(r.q)}</td>${multi?`<td>${r.run||1}</td>`:''}<td><input data-g="${gi}" data-r="${ri}" data-f="m" value="${esc(r.m)}" placeholder="g"></td><td class="d"></td><td><button type="button" class="rm" data-g="${gi}" data-r="${ri}" title="Remove this flow" aria-label="Remove ${esc(r.q)} mm³/s">×</button></td></tr>`).join('')+
         `</table><div class="res"></div></div>`;
     });
     if(!st.groups.length)h+=`<div class="res">No flows yet. Generate the test file in the generator above (flows are copied here), or load a test file you generated earlier.</div>`;
-    h+=`<label>Margin <input class="mg" value="${st.margin}"></label>`+(st.groups.length?` <button type="button" class="clr">Clear weights</button>`:'');
+    h+=`<label>Margin <input class="mg" value="${esc(st.margin)}"></label>`+(st.groups.length?` <button type="button" class="clr wipe">Clear weights</button>`:'');
     box.innerHTML=h;
     const calc=()=>{
+      const S=this.get(),mg=num(box.querySelector('.mg'));
       box.querySelectorAll('.grp').forEach((gEl,gi)=>{
-        const R=[...gEl.querySelectorAll('tr')].slice(1).map(r=>({q:+r.querySelector('[data-q]').dataset.q,m:num(r.querySelector('[data-f=m]')),d:r.querySelector('.d')})).filter(r=>isFinite(r.q));
-        R.sort((x,y)=>x.q-y.q);const v=R.filter(r=>isFinite(r.m));R.forEach(r=>r.d.textContent='');
-        const res=gEl.querySelector('.res');
-        if(v.length<2){res.textContent='Enter at least two blob masses.';return}
-        const base=v[0].m;let q95=null,ok=true;
-        v.forEach(r=>{const D=r.m/base;r.d.textContent=(D*100).toFixed(1)+'%';r.d.style.color=D>=0.95?'#0d6b62':'#b03030';if(ok&&D>=0.95)q95=r.q;else ok=false});
-        const mg=num(box.querySelector('.mg'));
-        res.innerHTML=q95===v[v.length-1].q?`All blobs ≥ 95% up to ${q95} mm³/s — extend the test to find the drop.`:
-          `Q95 ≈ ${f(q95,1)} mm³/s (baseline ${f(base)} g at ${v[0].q} mm³/s) → MVS = ${f(q95*mg,1)} mm³/s at ×${mg} &nbsp;(range ${f(q95*0.8,1)}–${f(q95*0.9,1)})`;
+        const g=S.groups[gi],A=this.analyze(g),res=gEl.querySelector('.res'),D=[...gEl.querySelectorAll('td.d')];
+        D.forEach(d=>d.textContent='');
+        if(A.P.length<2){res.textContent=A.P.length&&A.P[0].n>1?'Enter blob masses for at least two flows.':'Enter at least two blob masses.';return}
+        g.rows.forEach((r,ri)=>{const m=num({value:r.m});if(!isFinite(m))return;const x=m/A.base;D[ri].textContent=(x*100).toFixed(1)+'%';D[ri].style.color=x>=0.95?'#0d6b62':'#b03030'});
+        const avg=A.P.some(p=>p.n>1)?' Flows weighed more than once use the average.':'';
+        res.innerHTML=(!A.drop?`All blobs ≥ 95% up to ${A.q95} mm³/s — extend the test to find the drop.`:
+          `Q95 ≈ ${f(A.q95,1)} mm³/s (baseline ${f(A.base)} g at ${A.P[0].q} mm³/s) → MVS = ${f(A.q95*mg,1)} mm³/s at ×${mg} &nbsp;(range ${f(A.q95*0.8,1)}–${f(A.q95*0.9,1)})`)+avg;
       });
     };
     box.oninput=ev=>{
       const t=ev.target,st2=this.get();
-      if(t.dataset.f){const r=st2.groups[+t.dataset.g].rows[+t.dataset.r];r[t.dataset.f]=t.value;}
+      if(t.dataset.f){const r=st2.groups[+t.dataset.g].rows[+t.dataset.r];r[t.dataset.f]=t.value;delete st2.last;const n=box.querySelector('.runs');if(n)n.remove();}
       if(t.classList.contains('mg'))st2.margin=t.value;
       this.save(st2);calc();if(box.closest('#p-b2'))TRACK.auto('b2',this.result());
       this.boxes.forEach(b=>{if(b!==box)this.render(b)});
     };
+    box.onclick=ev=>{
+      const t=ev.target;if(t.tagName!=='BUTTON')return;
+      const st2=this.get();
+      if(t.classList.contains('rm')){
+        const g=st2.groups[+t.dataset.g],r=g.rows[+t.dataset.r];
+        if(this.has(r)&&!confirm(`Remove the ${r.q} mm³/s blob (${r.m} g)?`))return;
+        g.rows.splice(+t.dataset.r,1);if(!g.rows.length)st2.groups.splice(+t.dataset.g,1);
+        delete st2.last;this.set(st2);if(box.closest('#p-b2'))TRACK.auto('b2',this.result());return;
+      }
+      if(t.classList.contains('fresh')){
+        const L=st2.last;if(!L||!confirm(`Remove every blob that isn't in run ${L.n}, with its weight?`))return;
+        this.set(this.fresh(L.temps,L.flows,L.src,st2.margin,(this.runs(st2).find(r=>r.n===L.n)||{}).who));return;
+      }
+      if(t.classList.contains('wipe')){if(!confirm('Clear all blob weights?'))return;st2.groups.forEach(g=>g.rows.forEach(r=>r.m=''));delete st2.last;this.set(st2)}
+    };
     box.querySelector('.ldf').onchange=async ev=>{
-      const fl=ev.target.files[0],m=box.querySelector('.ldm');if(!fl)return;
+      const fl=ev.target.files[0],m=box.querySelector('.ldm');if(!fl)return;ev.target.value='';
       try{const T=window.CalTools,ents=await T.unzip(new Uint8Array(await fl.arrayBuffer()));
         const g=ents.find(e=>/^Metadata\/plate_\d+\.gcode$/.test(e.name));if(!g)throw new Error('no sliced plate in this file');
         const txt=new TextDecoder().decode(g.data.subarray?g.data.subarray(0,400000):g.data);
         const h=/; \[flow test\] generated by[^\n]*temps \[([^\]]*)\] C, flows \[([^\]]*)\]/.exec(txt);
         if(!h)throw new Error('not a blob test file generated by this guide');
         const temps=h[1].split(',').map(s=>+s.trim()),flows=h[2].split(',').map(s=>+s.trim());
-        if(this.fromGenerator(temps,flows,fl.name))m.textContent='';
+        let who={};try{const ps=ents.find(e=>e.name==='Metadata/project_settings.config'),c=JSON.parse(new TextDecoder().decode(ps.data));who={filament:[].concat(c.filament_settings_id||[])[0]||'',printer:c.printer_model||''}}catch(e){}
+        const r=this.fromGenerator(temps,flows,fl.name,true,who);
+        // render() replaced this box, so write the note into the new one
+        const m2=box.querySelector('.ldm');if(m2)m2.textContent=r&&r.same?'This file is already in the calculator.':'';
       }catch(e){m.textContent='Could not read it: '+e.message}
     };
-    if(box.querySelector('.clr'))box.querySelector('.clr').onclick=()=>{if(!confirm('Clear all blob weights?'))return;const st2=this.get();st2.groups.forEach(g=>g.rows.forEach(r=>r.m=''));this.set(st2)};
     calc();
   },
   // Q95 and MVS per temperature; done once every test shows where delivery drops
   result(){const st=this.get(),mg=num({value:st.margin}),out=[];let done=true;
-    st.groups.forEach(g=>{const v=g.rows.map(r=>({q:+r.q,m:num({value:r.m})})).filter(r=>isFinite(r.q)&&isFinite(r.m)).sort((a,b)=>a.q-b.q);
-      if(!v.length)return;if(v.length<2){done=false;return}
-      let q=null,drop=false;for(const r of v){if(r.m/v[0].m>=0.95)q=r.q;else{drop=true;break}}
-      if(!drop||v.length<g.rows.length)done=false;
-      out.push(`${st.groups.length>1&&g.temp?g.temp+' °C: ':''}Q95 ${f(q,1)} / MVS ${f(q*mg,1)}`)});
+    st.groups.forEach(g=>{const A=this.analyze(g);
+      if(!A.P.length)return;if(A.P.length<2){done=false;return}
+      if(!A.drop||g.rows.some(r=>!this.has(r)))done=false;
+      out.push(`${st.groups.length>1&&g.temp?g.temp+' °C: ':''}Q95 ${f(A.q95,1)} / MVS ${f(A.q95*mg,1)}`)});
     return out.length?{v:out.join(', '),done}:null},
-  fromGenerator(temps,flows,src){
-    const st=this.get(),has=st.groups.some(g=>g.rows.some(r=>String(r.m).trim()!==''));
-    if(has&&!confirm('Replace the flows in the calculator? Weights you already entered will be cleared.'))return false;
-    this.set({when:src?esc(src):'the file generated '+new Date().toLocaleString(),margin:st.margin||0.8,groups:temps.map(t=>({temp:String(t),rows:flows.map(q=>({q,m:''}))}))});
-    return true;
+  fresh(temps,flows,src,margin,who){return{when:src,margin:margin||0.8,runs:[{n:1,src,key:temps.join(',')+'|'+flows.join(','),who:who||{}}],groups:temps.map(t=>({temp:String(t),rows:flows.map(q=>({q,m:'',run:1}))}))}},
+  // a new test file: with nothing weighed yet it replaces the flows; otherwise its flows are added
+  // as the next run and every weighed blob stays (a flow listed and not yet weighed is reused)
+  fromGenerator(temps,flows,src,loaded,who){
+    const st=this.get(),label=src?String(src):'the file generated '+new Date().toLocaleString();
+    const kept=st.groups.reduce((n,g)=>n+g.rows.filter(r=>this.has(r)).length,0);
+    const W={filament:String((who&&who.filament)||'').replace(/^\(#\d+\)\s*/,''),printer:String((who&&who.printer)||'').replace(/^Bambu Lab\s*/i,'')};
+    const name=w=>[w.printer,w.filament].filter(Boolean).join(', ');
+    const start=()=>{this.set(this.fresh(temps,flows,label,st.margin,W));return{added:flows.length*temps.length,kept:0}};
+    if(!kept)return start();
+    const runs=this.runs(st),key=temps.join(',')+'|'+flows.join(',');
+    // the same file loaded again (on this computer, or after Import) adds nothing
+    if(loaded&&runs.some(r=>r.src===label&&r.key===key))return{same:true};
+    // a run for another filament or printer (a new color's C5 spot check, say) is a new test unless you say otherwise
+    const used=new Set(st.groups.flatMap(g=>g.rows.map(r=>r.run||1))),prev=runs.filter(r=>used.has(r.n)).map(r=>r.who).filter(w=>w&&(w.filament||w.printer)).pop();
+    if(prev&&(W.filament||W.printer)&&((W.filament&&prev.filament&&W.filament!==prev.filament)||(W.printer&&prev.printer&&W.printer!==prev.printer))&&
+      confirm(`The ${kept} blob${kept===1?'':'s'} in the blob calculator ${kept===1?'is':'are'} for ${name(prev)}; this test is for ${name(W)}.\n\nOK: start a new test for ${name(W)} (the old weights are cleared; a result already in the tracker stays).\nCancel: add these flows to the existing test.`))return start();
+    const n=Math.max(...runs.map(r=>r.n))+1;let added=0,reused=0;
+    const lows=st.groups.map(g=>this.analyze(g).P[0]).filter(Boolean).map(p=>p.q);
+    st.groups.forEach(g=>g.rows.forEach(r=>{if(!r.run)r.run=1}));
+    temps.forEach(t=>{
+      let g=st.groups.find(x=>String(x.temp)===String(t));
+      if(!g){g={temp:String(t),rows:[]};st.groups.push(g)}
+      flows.forEach(q=>{const e=g.rows.find(r=>+r.q===+q&&!this.has(r));if(e){e.run=n;reused++}else{g.rows.push({q,m:'',run:n});added++}});
+      g.rows.sort((a,b)=>a.q-b.q||a.run-b.run);
+    });
+    st.runs=runs.concat([{n,src:label,key,who:W}]);
+    // base: the new run reprints the lowest flow, so the baseline can be compared across runs
+    st.last={n,temps,flows,src:label,added,reused,kept,base:flows.some(q=>lows.includes(+q))};
+    this.set(st);
+    return{added,kept};
   }
 };
 window.BlobState=MVS;
@@ -4245,8 +4302,8 @@ function blobgen(box) {
         const pr = (r.info.printer || 'X2D').replace(/^Bambu Lab\s*/i, '').replace(/[^A-Za-z0-9]+/g, '');
         const name = `Blob_${pr}_${fil}_${p.temps.join('-')}C_${Math.min(...p.flows)}-${Math.max(...p.flows)}.gcode.3mf`;
         download(r.bytes, name);
-        const ok = window.BlobState && window.BlobState.fromGenerator(p.temps, p.flows);
-        msg.innerHTML = 'Downloaded ' + esc(name) + (ok ? ' · flows copied to the <a href="#b2:calc">calculator below</a>' : '');
+        const r2 = window.BlobState && window.BlobState.fromGenerator(p.temps, p.flows, name, false, { filament: r.info.filament, printer: r.info.printer });
+        msg.innerHTML = 'Downloaded ' + esc(name) + (r2 ? (r2.kept ? ` · flows added to the <a href="#b2:calc">calculator below</a>; the ${r2.kept} blob${r2.kept === 1 ? '' : 's'} you weighed are kept` : ' · flows copied to the <a href="#b2:calc">calculator below</a>') : '');
       } catch (e) { msg.textContent = 'Error: ' + e.message; }
     }
   });
