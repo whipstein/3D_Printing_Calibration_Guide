@@ -24,7 +24,7 @@ PA_Check_Piece_47x22x10_mm.stl              Set B: B3 (and C2)
   or a seam opening into a groove: K down a step.
 
 Measurement_Cross_40mm.stl
-Measurement_Cross_150mm.stl                 Set B: B8 without a CaliLantern, C5, E3
+Measurement_Cross_150mm.stl                 Set B: B6 without a CaliLantern, C5, E3
   Plus-shaped, arms 10 mm wide, 6 mm tall; X and Y engraved on top.
   Outside jaws fully seated on the two flat end faces of each arm, X and Y
   separately, 3-5 readings each. The 0.6 mm chamfer at the bottom of each
@@ -34,9 +34,9 @@ Measurement_Cross_150mm.stl                 Set B: B8 without a CaliLantern, C5,
 
 Flare_Block_30x30x10_mm.stl
 Verification_Block_30x30x10_mm.stl
-Verification_Ring_OD30_ID20_H10_mm.stl      (no longer used in B8)
-  B8 now takes contour and holes from the CaliLantern and the Orca Tolerance
-  Test, and elephant foot from the gauge plate that the guide's B8 builder makes.
+Verification_Ring_OD30_ID20_H10_mm.stl      (no longer used in B6)
+  B6 now takes contour and holes from the CaliLantern and the Orca Tolerance
+  Test, and elephant foot from the gauge plate that the guide's B6 builder makes.
 
 Verification_Z_Pillar_10x10x20_mm.stl
 Verification_Z_Pillar_10x10x80_mm.stl      Set A: A8 (optional)
@@ -58,7 +58,7 @@ Orca Tolerance Test (built in): Prepare > right-click plate > Add Handy Model.
 
 CN3D_Shrinkage_Bar_150mm.stl
 CN3D_Shrinkage_Bar_200mm.stl
-CN3D_Shrinkage_Bar_270mm.stl                Set B: B8, C3A shrinkage (CC BY-NC-SA 4.0, CN3D)
+CN3D_Shrinkage_Bar_270mm.stl                Set B: B6, C3A shrinkage (CC BY-NC-SA 4.0, CN3D)
   https://docs.cn3d.eu/en/calibration/shrinkage. 150 x 25, 200 x 30, 270 x 35, all
   4 mm thick. Measure the straight end faces at mid-height.
 
@@ -75,18 +75,18 @@ Bridge_Test_0.5-10_DanZbo.stl (+ Beginner_0.5-3, Pro_3.5-6.5, Expert_7-10)
   https://www.printables.com/model/109216-bridge-test-fast-low-cost-ender-3.
   Full test 106 x 100 x 8, or one of its three parts.
 
-Retraction_Test.stl                         Set B: B6 retraction (CC BY-NC 4.0, Nir Dobovizki)
+Retraction_Test.stl                         Set B: B5 retraction (CC BY-NC 4.0, Nir Dobovizki)
   20 mm square from the Fast over/under retraction test,
   https://www.printables.com/model/548788-fast-overunder-retraction-test.
-  20 x 20 x 20, 2 mm base, four 5 x 5 corner pillars; built into the B6 plate
+  20 x 20 x 20, 2 mm base, four 5 x 5 corner pillars; built into the B5 plate
   builder (copies labeled with raised values, plate prints by object).
 
-Retraction_Test_Short.stl                   Set B: B6 retraction (CC BY-NC 4.0, modified from
+Retraction_Test_Short.stl                   Set B: B5 retraction (CC BY-NC 4.0, modified from
                                             Nir Dobovizki's square above)
   The same square, 20 x 20 x 12 with 10 mm pillars, for a quicker print. Also
-  built in: pick Short under Square in the B6 plate builder.
+  built in: pick Short under Square in the B5 plate builder.
 
-Variable_Retraction_Test_vietquocnguyen.stl Set B: B6 (CC BY, Viet Nguyen)
+Variable_Retraction_Test_vietquocnguyen.stl Set B: B5 (CC BY, Viet Nguyen)
   Variable Retraction Test, https://www.thingiverse.com/thing:3318756 (the
   designer's Retraction_Test_v2.stl). 20 x 170 x 15.4, five pillars with
   10/20/40/80 mm gaps; optional check of longer travels at the chosen length.
@@ -103,12 +103,12 @@ Ironing_Flow_Calibration_TreeFiddy_60mms.3mf No longer used: flow only; the B9 p
   ironing flow 5/10/15/20/25% at 60 mm/s per object.
 
 SmartTempTower_Floor_Plain_10mm.stl
-SmartTempTower_Stand_1p4mm.stl              Set B: B5 cooling (CC BY-SA, gaaZolee)
+SmartTempTower_Stand_1p4mm.stl              Set B: B7 cooling (CC BY-SA, gaaZolee)
   Plain floor (44.5 x 10 x 10) and stand (42.9 x 28.2 x 1.4) of the Smart compact
   temperature calibration tower by gaaZolee, https://www.thingiverse.com/thing:2729076,
   licensed CC BY-SA. Floor converted to STL from the designer's TempFloor_base.step.
   Each floor: stepped overhang 60/45/30/25 deg, bridge, stringing cone, rounded
-  overhang. The B5 tower builder has both built in and stacks one floor per value
+  overhang. The B7 tower builder has both built in and stacks one floor per value
   with the value raised on the front (left as sliced: the stand).
 
 Input_shaping_Frequency_test.stl             Set F: F1A (reference only; OrcaSlicer model, AGPL-3.0)
