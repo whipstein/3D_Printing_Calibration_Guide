@@ -4,13 +4,22 @@ the rest are linked in the steps: download them into third_party/ (see ../THIRD_
 All dimensions in millimetres. Import into your current printer/filament/process
 presets at 100% scale. The STLs contain geometry only.
 
-First_Layer_Patch_30x30x0p20_mm.stl        Set A: A2, A5
-First_Layer_Patch_50x50x0p20_mm.stl        Set A: A2, A5 (same patch, 50 x 50)
-  30 x 30 (or 50 x 50) x 0.20, with a 2 x 2 mm post 4.00 high in the back
-  left corner (20 layers at 0.20) to lift the patch off the plate. First
-  layer height 0.20: the square is exactly ONE layer in Preview, the post
-  starts on layer 2. A small inner-wall loop under the post on layer 1 is
-  normal.
+First_Layer_Patch_30x30x0p10_mm.stl        Set A: A2, A5; Set G: G1 (0.2 nozzle)
+First_Layer_Patch_50x50x0p10_mm.stl          the same, 50 x 50
+First_Layer_Patch_30x30x0p20_mm.stl        Set A: A2, A5; Set G: G1 (0.4 nozzle)
+First_Layer_Patch_50x50x0p20_mm.stl          the same, 50 x 50
+First_Layer_Patch_30x30x0p30_mm.stl        Set A: A2, A5; Set G: G1 (0.6 nozzle)
+First_Layer_Patch_50x50x0p30_mm.stl          the same, 50 x 50
+First_Layer_Patch_30x30x0p40_mm.stl        Set A: A2, A5; Set G: G1 (0.8 nozzle)
+First_Layer_Patch_50x50x0p40_mm.stl          the same, 50 x 50
+  30 x 30 (or 50 x 50), one first layer thick: 0.10 / 0.20 / 0.30 / 0.40 mm,
+  the first layer height of Bambu's A1 and X2D process presets for the
+  0.2 / 0.4 / 0.6 / 0.8 mm nozzle. A post in the back left corner lifts the
+  patch off the plate: 2 x 2 x 4 mm (0.10: 40 layers; 0.20: 20 layers),
+  3 x 3 x 6 mm (0.30) and 4 x 4 x 8 mm (0.40), 20 layers each.
+  First layer height = the patch thickness: the square is exactly ONE layer
+  in Preview, the post starts on layer 2. A small inner-wall loop under the
+  post on layer 1 is normal.
   No raft (Raft layers = 0), brim or ironing. Start at bed center; five
   positions only to check bed coverage. Judge joined lines and adhesion;
   don't adjust the gap to make a caliper read 0.20.
