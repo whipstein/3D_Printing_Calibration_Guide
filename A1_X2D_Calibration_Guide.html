@@ -1585,26 +1585,28 @@ const PAMAX={boxes:[],mem:{},D:{q:'',n:'0.4',h:'0.2',a:'',bw:false,fr:'1',ow:''}
 // ---------------- speed ladder (B4): the flow tile at rising speeds checks B2's margin
 // OrcaSlicer (2.5.4, CalibUtils generate_max_speed_parameter_value) prints the flow tiles with its own line, 1.2 × the nozzle
 // wide and half the nozzle high, and caps the top surface and internal solid infill speeds so the +0.05 tile runs at the
-// filament's max volumetric speed: MVS ÷ (A × (F + 0.05) ÷ F), about MVS ÷ (1.05 A).
-const LADDER={boxes:[],mem:{},D:{lo:'0.40',hi:'0.80',st:'0.05',mvs:'',pass:''},PICK:0.35,RUN:5,AMAX:10000,
+// filament's max volumetric speed: MVS ÷ (A × (F + 0.05) ÷ F), F the filament's flow ratio. The ladder's speeds are
+// row flow ÷ A: what a real print does with the max volumetric speed set to that flow (the tile's flow ratio cancels out).
+const LADDER={boxes:[],mem:{},D:{lo:'0.40',hi:'0.80',st:'0.05',mvs:'',fr:'',pass:''},PICK:0.35,RUN:5,AMAX:10000,
   // Q95 from the blob test for Working on (the first temperature that shows the drop), the nozzle from Working on
-  auto(){const o={q:'',t:'',temps:0,n:'',lab:'',test:false};
+  auto(){const o={q:'',t:'',temps:0,n:'',lab:'',test:false,fr:''};
     try{const c=MVS.ctx(),st=MVS.get();o.lab=c.label;o.test=!!st.groups.length;o.temps=st.groups.length;
       if(c.nz&&parseFloat(c.nz.nozzle)>0)o.n=String(parseFloat(c.nz.nozzle));
-      for(const g of st.groups){const A=MVS.analyze(g);if(A.drop&&A.q95){o.q=String(A.q95);o.t=g.temp||'';break}}}catch(e){}
+      for(const g of st.groups){const A=MVS.analyze(g);if(A.drop&&A.q95){o.q=String(A.q95);o.t=g.temp||'';break}}
+      if(c.ty){const x=TRACK.get(c.ty,'b4'),m=String((x&&x.v)||'').match(/(\d+(?:[.,]\d+)?)/),v=m?parseFloat(m[1].replace(',','.')):NaN;if(v>0.5&&v<1.5)o.fr=String(v)}}catch(e){}
     return o},
-  val(k,a){const m=this.mem[k];if(m!=null&&String(m).trim()!=='')return m;if(k==='q')return a.q;if(k==='n')return a.n||'0.4';return this.D[k]},
-  res(){const a=this.auto(),g=k=>num({value:this.val(k,a)}),q=g('q'),n=g('n'),lo=g('lo'),hi=g('hi'),st=g('st'),mvs=g('mvs'),pass=g('pass');
+  val(k,a){const m=this.mem[k];if(m!=null&&String(m).trim()!=='')return m;if(k==='q')return a.q;if(k==='n')return a.n||'0.4';if(k==='fr')return a.fr||'1';return this.D[k]},
+  res(){const a=this.auto(),g=k=>num({value:this.val(k,a)}),q=g('q'),n=g('n'),lo=g('lo'),hi=g('hi'),st=g('st'),mvs=g('mvs'),pass=g('pass'),fr=g('fr')>0?g('fr'):1;
     const w=1.2*n,h=n/2,A=h*(w-h*(1-Math.PI/4));
     if(!(n>0))return{a,err:'Enter the nozzle.'};
     if(!(q>0))return{a,w,h,A,err:'Enter Q95 from B2.'};
     if(!(lo>0&&hi>=lo&&st>0))return{a,w,h,A,q,err:'Enter the multipliers: from, to and step.'};
     const row=m=>{const Q=m*q,v=Math.round(Q/A);return{m,Q,v,acc:Math.ceil(v*v/(2*this.RUN)/500)*500}};
     const rows=[];for(let i=0;i<=40;i++){const m=+(lo+i*st).toFixed(3);if(m>hi+1e-9)break;rows.push(row(m))}
-    return{a,w,h,A,q,n,pick:row(this.PICK),rows,orca:mvs>0?Math.floor(mvs/(A*1.05)):0,mvs:mvs>0?mvs:0,pass:pass>0?pass:0}},
+    return{a,w,h,A,q,n,pick:row(this.PICK),rows,orca:mvs>0?Math.floor(mvs*fr/(A*(fr+0.05))):0,mvs:mvs>0?mvs:0,fr,pass:pass>0?pass:0}},
   render(box){
     const a=this.auto(),v=k=>esc(this.mem[k]??'');
-    box.innerHTML=`<h4>Speed ladder</h4><p class="cnote ldsrc"></p><label>Q95 (B2) <input data-lk="q" value="${v('q')}" placeholder="${esc(a.q||'mm³/s')}"></label><label>Nozzle <input data-lk="n" value="${v('n')}" placeholder="${esc(a.n||'0.4')}"> mm</label><label>Max volumetric speed now <input data-lk="mvs" value="${v('mvs')}" placeholder="optional"> mm³/s</label><br><label>Multipliers from <input data-lk="lo" value="${esc(this.val('lo',a))}"></label><label>to <input data-lk="hi" value="${esc(this.val('hi',a))}"></label><label>step <input data-lk="st" value="${esc(this.val('st',a))}"></label><div class="lad"></div><div class="sub"><label>Fastest tile still joined and level: multiplier <input data-lk="pass" value="${v('pass')}" placeholder="e.g. 0.50"></label><div class="res ldres"></div></div>`;
+    box.innerHTML=`<h4>Speed ladder</h4><p class="cnote ldsrc"></p><label>Q95 (B2) <input data-lk="q" value="${v('q')}" placeholder="${esc(a.q||'mm³/s')}"></label><label>Nozzle <input data-lk="n" value="${v('n')}" placeholder="${esc(a.n||'0.4')}"> mm</label><label>Max volumetric speed now <input data-lk="mvs" value="${v('mvs')}" placeholder="optional"> mm³/s</label><label>Flow ratio <input data-lk="fr" value="${v('fr')}" placeholder="${esc(a.fr||'1')}"></label><br><label>Multipliers from <input data-lk="lo" value="${esc(this.val('lo',a))}"></label><label>to <input data-lk="hi" value="${esc(this.val('hi',a))}"></label><label>step <input data-lk="st" value="${esc(this.val('st',a))}"></label><div class="lad"></div><div class="sub"><label>Fastest tile still joined and level: multiplier <input data-lk="pass" value="${v('pass')}" placeholder="e.g. 0.50"></label><div class="res ldres"></div></div>`;
     const calc=()=>{const r=this.res(),A=r.a,el=box.querySelector('.lad'),out=box.querySelector('.ldres'),src=box.querySelector('.ldsrc');
       const typedQ=this.mem.q!=null&&String(this.mem.q).trim()!=='';
       src.textContent=typedQ?'Q95 as you entered it.':A.q?`Q95 from the blob test for ${A.lab}${A.temps>1&&A.t?` (the ${A.t} °C column)`:''}, picked in Working on (top).`
@@ -1612,13 +1614,13 @@ const LADDER={boxes:[],mem:{},D:{lo:'0.40',hi:'0.80',st:'0.05',mvs:'',pass:''},P
       const line=r.A?`The test's own line: ${f(r.w,3)} × ${f(r.h,2)} mm, ${f(r.A,4)} mm³ per mm, whatever your process prints. Speed = flow ÷ ${f(r.A,4)}.`:'';
       if(r.err){el.innerHTML=(line?`<p class="cnote">${esc(line)}</p>`:'')+`<div class="res">${esc(r.err)}</div>`;out.textContent='';return}
       let o=`<p class="cnote">${esc(line)}</p>`;
-      if(r.orca)o+=`<p>Left alone, OrcaSlicer prints every tile at <b>${r.orca} mm/s</b>: about ${f(r.orca*r.A,1)} mm³/s, ${f(r.orca*r.A/r.q,2)} × Q95.</p>`;
+      if(r.orca)o+=`<p>Left alone, OrcaSlicer prints every tile at <b class="ldorca">${r.orca} mm/s</b> (flow ratio ${f(r.fr,3)}${this.mem.fr!=null&&String(this.mem.fr).trim()!==''?'':A.fr?', from the tracker':', enter yours'}), so that the +0.05 tile lands on your max volumetric speed. The 0 tile then runs at about ${f(r.orca*r.A,1)} mm³/s, ${f(r.orca*r.A/r.q,2)} × Q95: slower than the row for ${f(r.mvs,1)} mm³/s, which is the speed a real print uses at that limit.</p>`;
       o+=`<p>Pick the flow ratio with both speeds at <b class="ldpick">${r.pick.v} mm/s</b> (${this.PICK} × Q95 = ${f(r.pick.Q,1)} mm³/s; TPU: 20–30 mm/s).</p>`;
       const hiacc=r.rows.some(x=>x.acc>this.AMAX);
       o+=`<table class="ldt"><tr><th>Tile</th><th>× Q95</th><th>Flow, mm³/s</th><th>Both speeds, mm/s</th><th>Acceleration, at least</th></tr>`+
         [Object.assign({k:'Pick (reference)'},r.pick)].concat(r.rows.map((x,i)=>Object.assign({k:String(i+1)},x))).map(x=>
         `<tr><td>${x.k}</td><td>${x.m.toFixed(2)}</td><td>${f(x.Q,1)}</td><td>${x.v}</td><td>${x.acc>this.AMAX?`<span style="color:#b03030">${x.acc}</span>`:x.acc}</td></tr>`).join('')+`</table>`;
-      o+=`<p class="cnote">Acceleration: what reaches the speed within ${this.RUN} mm. Raise <i>Top surface acceleration</i> and <i>Internal solid infill acceleration</i> on a copy only where your process's are lower.${hiacc?` Red: more than the A1's ${this.AMAX.toLocaleString('en-US').replace(',',' ')} mm/s²; that tile may not reach its speed, so read Preview → Actual Speed and judge it by the speed it reaches.`:''} Flows leave out the tile's own flow ratio, a few percent, the same on every copy.</p>`;
+      o+=`<p class="cnote">Acceleration: what reaches the speed within ${this.RUN} mm. Raise <i>Top surface acceleration</i> and <i>Internal solid infill acceleration</i> on a copy only where your process's are lower.${hiacc?` Red: more than the A1's ${this.AMAX.toLocaleString('en-US').replace(',',' ')} mm/s²; that tile may not reach its speed, so read Preview → Actual Speed and judge it by the speed it reaches.`:''} Each speed is what a real print uses with the max volumetric speed set to that row's flow; the flow ratio doesn't change it.</p>`;
       el.innerHTML=o;
       if(!r.pass){out.innerHTML='';return}
       const mv=r.pass*r.q,canB2=!typedQ&&A.q&&A.test;
