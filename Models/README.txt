@@ -67,7 +67,7 @@ Orca Tolerance Test (built in): Prepare > right-click plate > Add Handy Model.
 
 CN3D_Shrinkage_Bar_150mm.stl
 CN3D_Shrinkage_Bar_200mm.stl
-CN3D_Shrinkage_Bar_270mm.stl                Set B: B6, C3A shrinkage (CC BY-NC-SA 4.0, CN3D)
+CN3D_Shrinkage_Bar_270mm.stl                Set B: B6 shrinkage (CC BY-NC-SA 4.0, CN3D)
   https://docs.cn3d.eu/en/calibration/shrinkage. 150 x 25, 200 x 30, 270 x 35, all
   4 mm thick. Measure the straight end faces at mid-height.
 

@@ -22,7 +22,7 @@ Every step has three levels: an overview (what to do, pass criterion, what to sa
 
 Built-in tools:
 
-- **B2 flow tower calculator:** for OrcaSlicer's max flowrate tower, printed coarse then fine: gives each tower's range, turns the height of the first bad layer into a flow and the max volumetric speed (÷ flow ratio, 20 % margin), and records it in the tracker.
+- **B2 / C3A flow tower calculator:** for OrcaSlicer's max flowrate tower, printed coarse then fine for a filament (B2) and fine only for each of its colors (C3A): gives each tower's range, turns the height of the first bad layer into a flow and the max volumetric speed (÷ flow ratio, 20 % margin), and records it in the tracker.
 - **B2 blob test (CNC Kitchen method, the alternative with a 0.001 g scale):** generates a ready-to-print `.gcode.3mf` from your own sliced base-cube template, then turns blob weights into a max volumetric speed.
 - **B5 retraction plate:** copies of the retraction square with each value raised on the part, printed by object; its post-processor applies a different retraction length to each copy and marks every change in the G-code.
 - **F1A band tower:** VFA / ringing by speed, written as vase-mode G-code.
