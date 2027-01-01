@@ -24,7 +24,7 @@ First_Layer_Patch_50x50x0p40_mm.stl          the same, 50 x 50
   positions only to check bed coverage. Judge joined lines and adhesion;
   don't adjust the gap to make a caliper read 0.20.
 
-PA_Check_Piece_47x22x10_mm.stl              Set B: B3 (and C2)
+PA_Check_Piece_47x22x10_mm.stl              Set B: B3 (and C3)
   47 x 22 x 10 block: a 60 degree point, a 150 degree corner either side of
   it, four square outside corners, one inside corner, and a back wall bowed
   out 2 mm. Print with the K you chose and your production settings. Seam
@@ -33,7 +33,7 @@ PA_Check_Piece_47x22x10_mm.stl              Set B: B3 (and C2)
   or a seam opening into a groove: K down a step.
 
 Measurement_Cross_40mm.stl
-Measurement_Cross_150mm.stl                 Set B: B6 without a CaliLantern, C5, E3
+Measurement_Cross_150mm.stl                 Set B: B6 without a CaliLantern, E3
   Plus-shaped, arms 10 mm wide, 6 mm tall; X and Y engraved on top.
   Outside jaws fully seated on the two flat end faces of each arm, X and Y
   separately, 3-5 readings each. The 0.6 mm chamfer at the bottom of each
